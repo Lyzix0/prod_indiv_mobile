@@ -112,14 +112,14 @@ fun BottomNavigationBar(navController: NavController) {
                         .padding(horizontal = 24.dp, vertical = 8.dp),
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally,
-                           verticalArrangement = Arrangement.Center
+                        verticalArrangement = Arrangement.Center
                     ) {
                         Icon(
                             imageVector = navItem.image,
                             contentDescription = navItem.title,
                             tint = animatedContentColor,
                         )
-                        Text(text = navItem.title, fontSize = 10.sp,
+                        Text(text = navItem.title, fontSize = 9.sp,
                             fontWeight = FontWeight.Medium,
                             color = animatedContentColor
                         )
