@@ -29,15 +29,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.currentBackStackEntryAsState
+import com.example.prodfinalind.domain.Destinations
 
-
-object Destinations {
-    const val MY_REQUESTS = "myRequests"
-    const val LOANS = "loans"
-}
 
 object NavBarItems {
     val BarItems = listOf(
@@ -67,7 +64,11 @@ fun BottomNavigationBar(navController: NavController) {
 
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
+    NavigationUi(navController, currentDestination)
+}
 
+@Composable
+fun NavigationUi(navController: NavController, currentDestination: NavDestination?) {
     // ui сгенирила нейронка
     Box(
         modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp),
@@ -103,10 +104,21 @@ fun BottomNavigationBar(navController: NavController) {
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null
                         ) {
-                            navController.navigate(navItem.route) {
-                                popUpTo(navController.graph.findStartDestination().id) { saveState = true }
-                                launchSingleTop = true
-                                restoreState = true
+                            val isSelected = currentDestination?.hierarchy?.any { it.route == navItem.route } == true
+
+                            // при нажатии на ту же самую кнопку навигации состояние переходит в изначальное
+                            if (isSelected) {
+                                navController.navigate(navItem.route) {
+                                    popUpTo(navItem.route) { inclusive = true }
+                                }
+                            } else {
+                                navController.navigate(navItem.route) {
+                                    popUpTo(navController.graph.findStartDestination().id) {
+                                        saveState = true
+                                    }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
                             }
                         }
                         .padding(horizontal = 24.dp, vertical = 8.dp),
