@@ -1,5 +1,6 @@
 package com.example.prodfinalind.ui.pages
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,19 +13,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.prodfinalind.ui.theme.LoanHubTypography
+import com.example.prodfinalind.domain.LoanItem
 
-
-data class LoanItem(
-    val title: String,
-    val detail: String,
-)
 
 @Composable
-@Preview
-fun LoansPage() {
+fun LoansPage(onOpen: () -> Unit) {
     Box(modifier = Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
         Column() {
             Text("Кредиты", style = LoanHubTypography.titleLarge,
@@ -42,7 +37,7 @@ fun LoansPage() {
 
             Column() {
                 for (x in loans) {
-                    LoanRow(x)
+                    LoanRow(x, onOpen)
                 }
             }
         }
@@ -50,15 +45,16 @@ fun LoansPage() {
 }
 
 @Composable
-fun LoanRow(loan: LoanItem) {
+fun LoanRow(loan: LoanItem, onOpen: () -> Unit) {
     Column {
         HorizontalDivider(thickness = 1.dp, color = Color.LightGray,
             modifier = Modifier.padding(horizontal = 16.dp))
 
         Row(modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 16.dp, horizontal = 16.dp),
-            verticalAlignment = Alignment.CenterVertically
+            .padding(vertical = 16.dp, horizontal = 16.dp)
+            .clickable { onOpen() },
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 text = loan.title, style = LoanHubTypography.bodyMedium,

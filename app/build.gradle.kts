@@ -47,6 +47,8 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.material.icons.core)
     implementation(libs.androidx.animation)
+    implementation(libs.material3)
+    implementation(libs.androidx.navigation3.ui)
     testImplementation(libs.junit)
     testImplementation(libs.jupiter.junit.jupiter)
     androidTestImplementation(libs.androidx.junit)
