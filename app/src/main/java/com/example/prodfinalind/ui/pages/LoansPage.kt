@@ -1,0 +1,74 @@
+package com.example.prodfinalind.ui.pages
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.example.prodfinalind.ui.theme.LoanHubTypography
+
+
+data class LoanItem(
+    val title: String,
+    val detail: String,
+)
+
+@Composable
+@Preview
+fun LoansPage() {
+    Box(modifier = Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
+        Column() {
+            Text("Кредиты", style = LoanHubTypography.titleLarge,
+                modifier = Modifier.padding(bottom = 24.dp))
+
+            Text("Выберите кредит", style = LoanHubTypography.titleSmall,
+                modifier = Modifier.padding(bottom = 16.dp))
+
+            val loans = listOf(
+                LoanItem("Потребительский кредит", "Подробнее"),
+                LoanItem("Ипотека", "Подробнее"),
+                LoanItem("Автокредит", "Подробнее"),
+                LoanItem("Кредитная карта", "Подробнее")
+            )
+
+            Column() {
+                for (x in loans) {
+                    LoanRow(x)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun LoanRow(loan: LoanItem) {
+    Column {
+        HorizontalDivider(thickness = 1.dp, color = Color.LightGray,
+            modifier = Modifier.padding(horizontal = 16.dp))
+
+        Row(modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 16.dp, horizontal = 16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = loan.title, style = LoanHubTypography.bodyMedium,
+                modifier = Modifier.weight(1f)
+            )
+
+            Text(
+                text = loan.detail, style = LoanHubTypography.labelMedium,
+                modifier = Modifier.padding(horizontal = 16.dp)
+            )
+        }
+    }
+}
