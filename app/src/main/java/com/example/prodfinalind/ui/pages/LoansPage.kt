@@ -16,26 +16,27 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.example.prodfinalind.ui.theme.LoanHubTypography
 import com.example.prodfinalind.domain.LoanItem
+import com.example.prodfinalind.domain.LoanType
 
+
+val loans = listOf(
+    LoanItem("Потребительский кредит", LoanType.CONSUMER),
+    LoanItem("Ипотека", LoanType.MORTGAGE),
+    LoanItem("Автокредит", LoanType.CAR_LOAN),
+    LoanItem("Кредитная карта", LoanType.CREDIT_CARD)
+)
 
 @Composable
-fun LoansPage(onOpen: () -> Unit) {
+fun LoansPage(onOpen: (LoanType) -> Unit) {
     Box(modifier = Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
-        Column() {
+        Column {
             Text("Кредиты", style = LoanHubTypography.titleLarge,
                 modifier = Modifier.padding(bottom = 24.dp))
 
             Text("Выберите кредит", style = LoanHubTypography.titleSmall,
                 modifier = Modifier.padding(bottom = 16.dp))
 
-            val loans = listOf(
-                LoanItem("Потребительский кредит", "Подробнее"),
-                LoanItem("Ипотека", "Подробнее"),
-                LoanItem("Автокредит", "Подробнее"),
-                LoanItem("Кредитная карта", "Подробнее")
-            )
-
-            Column() {
+            Column {
                 for (x in loans) {
                     LoanRow(x, onOpen)
                 }
@@ -45,7 +46,7 @@ fun LoansPage(onOpen: () -> Unit) {
 }
 
 @Composable
-fun LoanRow(loan: LoanItem, onOpen: () -> Unit) {
+fun LoanRow(loan: LoanItem, onOpen: (LoanType) -> Unit) {
     Column {
         HorizontalDivider(thickness = 1.dp, color = Color.LightGray,
             modifier = Modifier.padding(horizontal = 16.dp))
@@ -53,7 +54,7 @@ fun LoanRow(loan: LoanItem, onOpen: () -> Unit) {
         Row(modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 16.dp, horizontal = 16.dp)
-            .clickable { onOpen() },
+            .clickable { onOpen(loan.type) },
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
@@ -62,7 +63,7 @@ fun LoanRow(loan: LoanItem, onOpen: () -> Unit) {
             )
 
             Text(
-                text = loan.detail, style = LoanHubTypography.labelMedium,
+                text = "Подробнее", style = LoanHubTypography.labelMedium,
                 modifier = Modifier.padding(horizontal = 16.dp)
             )
         }
