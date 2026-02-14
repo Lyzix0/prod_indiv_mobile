@@ -15,31 +15,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.example.prodfinalind.domain.LoanApplicationInput
+import com.example.prodfinalind.domain.LoanFields.getFieldsByType
 import com.example.prodfinalind.domain.LoanType
 import com.example.prodfinalind.ui.theme.LoanHubTypography
 
-data class LoanApplicationInput(
-    val name: String
-)
-
-val loanFields = listOf(
-    LoanApplicationInput("ФИО"), LoanApplicationInput("Серия и номер паспорта"),
-    LoanApplicationInput("Кем выдан"), LoanApplicationInput("Дата выдачи"),
-    LoanApplicationInput("Код подразделения"), LoanApplicationInput("ИНН"),
-    LoanApplicationInput("Адрес постоянной регистрации"), LoanApplicationInput("СНИЛС"),
-    LoanApplicationInput("Email"), LoanApplicationInput("Номер мобильного телефона"),
-    LoanApplicationInput("Название организации"), LoanApplicationInput("ИНН работодателя"),
-    LoanApplicationInput("Ежемесячный доход"), LoanApplicationInput("Желаемая сумма кредита"),
-    LoanApplicationInput("Срок")
-)
 
 @Composable
 fun LoanApplication(loanType: LoanType) {
-    Column {
+    Column(Modifier.padding(bottom = 50.dp)) {
         Text(text = loanType.name, style=LoanHubTypography.titleLarge,
-            modifier = Modifier.padding(bottom=10.dp))
+            modifier = Modifier.padding(bottom=20.dp))
 
-        for (x in loanFields) {
+        for (x in getFieldsByType(loanType)) {
             InputRow(x)
         }
     }
