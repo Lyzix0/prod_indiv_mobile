@@ -3,13 +3,9 @@ package com.example.prodfinalind.ui
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
@@ -18,6 +14,7 @@ import androidx.navigation.compose.composable
 import com.example.prodfinalind.domain.Destinations
 import com.example.prodfinalind.ui.navigation.BottomNavigationBar
 import com.example.prodfinalind.ui.navigation.LoanNavigation
+import com.example.prodfinalind.ui.pages.MyApplications
 
 
 @Composable
@@ -38,7 +35,7 @@ fun LoanHubApp(navController: NavHostController,
                 fadeOut(animationSpec = tween(tweenTransition))
             },
         ) {
-            composable(Destinations.MY_REQUESTS) { DetailsScreen() }
+            composable(Destinations.MY_REQUESTS) { MyApplications() }
 
             // перемещается к навигации кредитов а там уже сохраняется состояние backstack)))
             composable(Destinations.LOANS) { LoanNavigation() }
@@ -49,13 +46,4 @@ fun LoanHubApp(navController: NavHostController,
     }
 }
 
-@Composable
-fun DetailsScreen() {
-    Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ) {
-        Text("Второй экран")
-    }
-}
 
