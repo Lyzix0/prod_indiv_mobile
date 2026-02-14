@@ -80,64 +80,74 @@ fun NavigationUi(navController: NavController, currentDestination: NavDestinatio
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             NavBarItems.BarItems.forEach { navItem ->
+                val isSelected =
+                    currentDestination?.hierarchy?.any { it.route == navItem.route } == true
+                NavigationBarUi(currentDestination, navController, navItem, isSelected)
+            }
+        }
+    }
+}
+
+@Composable
+fun NavigationBarUi(
+    currentDestination: NavDestination?,
+    navController: NavController,
+    navItem: BarItem,
+    isSelected: Boolean
+) {
+    val animationDuration = 300
+
+    val animatedBgColor by animateColorAsState(
+        targetValue = if (isSelected) Color(0xFFE0E0E0) else Color.Transparent,
+        animationSpec = tween(durationMillis = animationDuration),
+        label = "bgColor"
+    )
+
+    val animatedContentColor by animateColorAsState(
+        targetValue = if (isSelected) Color(0xFF007BFF) else Color.Black,
+        animationSpec = tween(durationMillis = animationDuration),
+        label = "contentColor"
+    )
+
+    Box(contentAlignment = Alignment.Center,
+        modifier = Modifier
+            .clip(CircleShape)
+            .background(animatedBgColor)
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null
+            ) {
                 val isSelected = currentDestination?.hierarchy?.any { it.route == navItem.route } == true
 
-                val animationDuration = 300
-
-                val animatedBgColor by animateColorAsState(
-                    targetValue = if (isSelected) Color(0xFFE0E0E0) else Color.Transparent,
-                    animationSpec = tween(durationMillis = animationDuration),
-                    label = "bgColor"
-                )
-
-                val animatedContentColor by animateColorAsState(
-                    targetValue = if (isSelected) Color(0xFF007BFF) else Color.Black,
-                    animationSpec = tween(durationMillis = animationDuration),
-                    label = "contentColor"
-                )
-
-                Box(contentAlignment = Alignment.Center,
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .background(animatedBgColor)
-                        .clickable(
-                            interactionSource = remember { MutableInteractionSource() },
-                            indication = null
-                        ) {
-                            val isSelected = currentDestination?.hierarchy?.any { it.route == navItem.route } == true
-
-                            // при нажатии на ту же самую кнопку навигации состояние переходит в изначальное
-                            if (isSelected) {
-                                navController.navigate(navItem.route) {
-                                    popUpTo(navItem.route) { inclusive = true }
-                                }
-                            } else {
-                                navController.navigate(navItem.route) {
-                                    popUpTo(navController.graph.findStartDestination().id) {
-                                        saveState = true
-                                    }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            }
+                // при нажатии на ту же самую кнопку навигации состояние переходит в изначальное
+                if (isSelected) {
+                    navController.navigate(navItem.route) {
+                        popUpTo(navItem.route) { inclusive = true }
+                    }
+                } else {
+                    navController.navigate(navItem.route) {
+                        popUpTo(navController.graph.findStartDestination().id) {
+                            saveState = true
                         }
-                        .padding(horizontal = 24.dp, vertical = 8.dp),
-                ) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center
-                    ) {
-                        Icon(
-                            imageVector = navItem.image,
-                            contentDescription = navItem.title,
-                            tint = animatedContentColor,
-                        )
-                        Text(text = navItem.title, fontSize = 9.sp,
-                            fontWeight = FontWeight.Medium,
-                            color = animatedContentColor
-                        )
+                        launchSingleTop = true
+                        restoreState = true
                     }
                 }
             }
+            .padding(horizontal = 24.dp, vertical = 8.dp),
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Icon(
+                imageVector = navItem.image,
+                contentDescription = navItem.title,
+                tint = animatedContentColor,
+            )
+            Text(text = navItem.title, fontSize = 9.sp,
+                fontWeight = FontWeight.Medium,
+                color = animatedContentColor
+            )
         }
     }
 }

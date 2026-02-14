@@ -47,6 +47,7 @@ fun LoansPage(onOpen: (LoanType) -> Unit) {
 
 @Composable
 fun LoanRow(loan: LoanItem, onOpen: (LoanType) -> Unit) {
+    // строчка с названием кредита
     Column {
         HorizontalDivider(thickness = 1.dp, color = Color.LightGray,
             modifier = Modifier.padding(horizontal = 16.dp))
