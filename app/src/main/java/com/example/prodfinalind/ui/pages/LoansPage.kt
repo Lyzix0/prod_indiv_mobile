@@ -28,7 +28,7 @@ val loans = listOf(
 
 @Composable
 fun LoansPage(onOpen: (LoanType) -> Unit) {
-    Box(modifier = Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
+    Box(modifier = Modifier.fillMaxSize()) {
         Column {
             Text("Кредиты", style = LoanHubTypography.titleLarge,
                 modifier = Modifier.padding(bottom = 24.dp))

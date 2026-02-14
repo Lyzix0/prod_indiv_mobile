@@ -23,7 +23,7 @@ import com.example.prodfinalind.ui.navigation.LoanNavigation
 @Composable
 fun LoanHubApp(navController: NavHostController,
                startDestination: String = Destinations.MY_REQUESTS) {
-    Column(Modifier.padding(top = 80.dp, start=5.dp, end=5.dp)) {
+    Column(Modifier.padding(top = 80.dp, start=14.dp, end=5.dp)) {
         val tweenTransition = 120
 
         NavHost(
@@ -43,6 +43,8 @@ fun LoanHubApp(navController: NavHostController,
             // перемещается к навигации кредитов а там уже сохраняется состояние backstack)))
             composable(Destinations.LOANS) { LoanNavigation() }
         }
+
+        // навигация нижняя
         BottomNavigationBar(navController = navController)
     }
 }
