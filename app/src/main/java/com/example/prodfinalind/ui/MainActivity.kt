@@ -6,6 +6,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.compose.rememberNavController
+import com.example.prodfinalind.BuildConfig
+import com.example.prodfinalind.data.SuggestRequest
 import com.example.prodfinalind.data.UserTips
 import kotlinx.coroutines.launch
 import retrofit2.Retrofit
@@ -21,16 +23,25 @@ class MainActivity : AppCompatActivity() {
             .addConverterFactory(GsonConverterFactory.create())
             .build()
 
-        val apiService: UserTips = retrofit.create(UserTips::class.java)
-        lifecycleScope.launch {
-            val response = apiService.getData("",
-                "Валиев Максим Подзалупин")
+        val apiService = retrofit.create(UserTips::class.java)
 
-            if (response.isSuccessful) {
-                val resultString = response.body()?.string()
-                println("Успех: $resultString")
-            } else {
-                println("Ошибка API: ${response.code()} ${response.errorBody()?.string()}")
+        val queryText = "Викт"
+
+        lifecycleScope.launch {
+            try {
+                val fullToken = "Token ${BuildConfig.DADATA_API_KEY}"
+
+                val response = apiService.getData(token = fullToken,
+                    body = SuggestRequest(query = queryText))
+
+                if (response.isSuccessful) {
+                    val result = response.body()?.string()
+                    println(result)
+                } else {
+                    println("Ошибка: ${response.code()} ${response.errorBody()?.string()}")
+                }
+            } catch (e: Exception) {
+                println("Ошибка сети: ${e.message}")
             }
         }
 
