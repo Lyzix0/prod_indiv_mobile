@@ -1,9 +1,11 @@
 package com.example.prodfinalind.ui.pages
 
+import android.annotation.SuppressLint
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -17,6 +19,7 @@ import com.example.prodfinalind.ui.theme.LoanHubTypography
 
 // экран чтобы смотреть данные по кредитный заявке (и подтвердить лол)
 @Composable
+@SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 fun ShowLoanConfirm(
     loanType: LoanType, formData: Map<String, String>,
     onConfirm: () -> Unit, onBack: () -> Unit
@@ -25,48 +28,35 @@ fun ShowLoanConfirm(
 
     Scaffold(
         bottomBar = {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 26.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            Row(modifier = Modifier.fillMaxWidth().padding(end=26.dp, start=26.dp, bottom=10.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                // назад
-                OutlinedButton(onClick = onBack, modifier = Modifier.weight(1f),
-                    shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp)
-                ) {
-                    Text("Назад")
+                OutlinedButton(onClick = onBack, modifier = Modifier.weight(0.3f)) {
+                    Text(text = "<-")
                 }
-
-                // депнуть кредит
-                Button(onClick = onConfirm, modifier = Modifier.weight(1f),
-                    shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp)
+                Button(
+                    onClick = { onConfirm() }, modifier = Modifier.weight(1f),
+                    shape = RoundedCornerShape(12.dp)
                 ) {
-                    Text("Всё верно")
+                    Text("Отправить")
                 }
             }
         }
-    ) { innerPadding ->
+    ) {
         Column(
-            modifier = Modifier
-                .padding(innerPadding)
-                .fillMaxSize()
+            modifier = Modifier.fillMaxSize().padding(bottom = 90.dp)
         ) {
             Text(text = "Проверьте данные", style = LoanHubTypography.titleLarge,
-                modifier = Modifier.padding(bottom = 24.dp))
+                modifier = Modifier.padding(bottom = 26.dp))
 
             // таблица йоу
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
+                modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState())
                     .border(1.dp, Color.LightGray)
             ) {
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(Color.LightGray.copy(alpha = 0.2f)) // Немного выделим шапку
-                        .padding(8.dp)
+                    modifier = Modifier.fillMaxWidth()
+                        .background(Color.LightGray.copy(alpha = 0.2f)).padding(8.dp)
                 ) {
                     Text(text = "Поле", modifier = Modifier.weight(1f),
                         style = LoanHubTypography.labelLarge, fontWeight = FontWeight.Bold)
@@ -80,18 +70,15 @@ fun ShowLoanConfirm(
                 allFields.forEach { field ->
                     val value = formData[field.name]?.ifBlank { "—" } ?: "—"
 
-                    Row(modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(8.dp),
+                    Row(modifier = Modifier.fillMaxWidth().padding(8.dp),
                         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
                     ) {
                         Text(text = field.name, modifier = Modifier.weight(1f),
                             style = LoanHubTypography.bodySmall)
 
-                        Box(modifier = Modifier
-                            .width(1.dp)
-                            .height(20.dp)
+                        Box(modifier = Modifier.width(1.dp).height(20.dp)
                             .background(Color.LightGray))
+
                         Spacer(Modifier.width(8.dp))
 
                         Text(text = value, modifier = Modifier.weight(1f),

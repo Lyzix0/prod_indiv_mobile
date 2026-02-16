@@ -1,7 +1,8 @@
 package com.example.prodfinalind.ui.navigation
 
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -12,6 +13,8 @@ import com.example.prodfinalind.domain.LoanType
 import com.example.prodfinalind.ui.pages.LoanApplication
 import com.example.prodfinalind.ui.pages.LoansPage
 import com.example.prodfinalind.ui.pages.ShowLoanConfirm
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.prodfinalind.domain.LoanViewModel
 
 
 sealed class Screen(val route: String) {
@@ -26,21 +29,49 @@ sealed class Screen(val route: String) {
 }
 
 @Composable
-fun LoanNavigation() {
+fun LoanNavigation(viewModel: LoanViewModel = viewModel()) {
     val navController = rememberNavController()
-    val formData = remember { mutableMapOf<String, String>() }
+    val formData = viewModel.formData
+    val animationDuration = 400
 
     NavHost(
         navController = navController,
-        startDestination = Screen.Loans.route
+        startDestination = Screen.Loans.route,
+
+        // анимации свайпа
+
+        enterTransition = {
+            slideIntoContainer(
+                towards = AnimatedContentTransitionScope.SlideDirection.Left,
+                animationSpec = tween(animationDuration)
+            )
+        },
+        exitTransition = {
+            slideOutOfContainer(
+                towards = AnimatedContentTransitionScope.SlideDirection.Left,
+                animationSpec = tween(animationDuration)
+            )
+        },
+        popEnterTransition = {
+            slideIntoContainer(
+                towards = AnimatedContentTransitionScope.SlideDirection.Right,
+                animationSpec = tween(animationDuration)
+            )
+        },
+        popExitTransition = {
+            slideOutOfContainer(
+                towards = AnimatedContentTransitionScope.SlideDirection.Right,
+                animationSpec = tween(animationDuration)
+            )
+        }
     ) {
         composable(Screen.Loans.route) {
             LoansPage(onOpen = { loanType ->
+                viewModel.clearData()
                 navController.navigate(Screen.EnterLoanData.createRoute(loanType, 0))
             })
         }
 
-        // заполнение формы
         composable(
             route = Screen.EnterLoanData.route,
             arguments = listOf(
@@ -68,7 +99,6 @@ fun LoanNavigation() {
             )
         }
 
-        // предпросмотр заявки
         composable(
             route = Screen.Summary.route,
             arguments = listOf(navArgument("loanType") { type = NavType.StringType })

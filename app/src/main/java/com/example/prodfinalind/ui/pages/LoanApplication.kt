@@ -74,13 +74,13 @@ fun LoanApplication(
                 Text(text = "<-")
             }
 
-            // кнопка пролжения или отправки
+            // кнопка пролжения
             Button(
                 onClick = { onNextPage() },
                 modifier = Modifier.weight(1f),
                 shape = RoundedCornerShape(12.dp)
             ) {
-                Text(text = if (pageNumber < pages.size - 1) "Продолжить" else "Отправить")
+                Text("Продолжить")
             }
         }
     }
