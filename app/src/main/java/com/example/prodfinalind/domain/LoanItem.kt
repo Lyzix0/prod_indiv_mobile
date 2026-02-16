@@ -1,63 +1,108 @@
 package com.example.prodfinalind.domain
 
 data class LoanItem(
-    // услуга или кредит
     val title: String,
     val type: LoanType,
 )
 
-data class LoanApplicationInput(
-    // внутрянка поля ввода (дополняемо)
+data class LoanInput(
     val name: String
 )
 
+data class LoanApplicationPage(
+    val title: String, // Заголовок страницы (например, "Паспортные данные")
+    val inputs: List<LoanInput>
+)
+
+data class LoanApplication(
+    val pages: List<LoanApplicationPage>
+)
 
 object LoanFields {
-    // поля заполнения заявки
-    val consumer = listOf(
-        "ФИО", "Серия и номер паспорта", "Кем выдан", "Дата выдачи",
-        "Код подразделения", "ИНН", "Адрес постоянной регистрации",
-        "СНИЛС", "Email", "Номер мобильного телефона",
-        "Название организации", "ИНН работодателя", "Ежемесячный доход",
-        "Желаемая сумма кредита", "Срок"
-    ).map(::LoanApplicationInput)
+    // --- ОБЩИЕ БЛОКИ ПОЛЕЙ ---
+    private val personalInfo = listOf(
+        LoanInput("ФИО"),
+        LoanInput("Номер мобильного телефона"),
+        LoanInput("Email")
+    )
 
-    val creditCard = listOf(
-        "ФИО", "Серия и номер паспорта", "Кем выдан", "Дата выдачи",
-        "Код подразделения", "ИНН", "Адрес постоянной регистрации",
-        "СНИЛС", "Почтовый индекс", "Номер мобильного телефона",
-        "Название организации", "ИНН работодателя", "Ежемесячный доход"
-    ).map(::LoanApplicationInput)
+    private val passportInfo = listOf(
+        LoanInput("Серия и номер паспорта"),
+        LoanInput("Дата выдачи"),
+        LoanInput("Код подразделения"),
+        LoanInput("Кем выдан")
+    )
 
-    val mortgage = listOf(
-        "ФИО", "Серия и номер паспорта", "Кем выдан", "Дата выдачи",
-        "Код подразделения", "ИНН", "Адрес постоянной регистрации",
-        "СНИЛС", "Email", "Номер мобильного телефона",
-        "Название организации", "ИНН работодателя", "Ежемесячный доход",
-        "Адрес объекта покупки", "Желаемая сумма ипотечного кредита", "Срок"
-    ).map(::LoanApplicationInput)
+    private val addressAndSnils = listOf(
+        LoanInput("ИНН"),
+        LoanInput("СНИЛС"),
+        LoanInput("Адрес постоянной регистрации")
+    )
 
-    val auto = listOf(
-        "Фамилия", "Имя", "Отчество", "Серия и номер паспорта",
-        "Кем выдан", "Дата выдачи", "Код подразделения", "ИНН",
-        "Адрес постоянной регистрации", "СНИЛС", "Email",
-        "Номер мобильного телефона", "Название организации",
-        "ИНН работодателя", "Ежемесячный доход", "Марка автомобиля",
-        "Желаемая сумма кредита", "Срок"
-    ).map(::LoanApplicationInput)
+    private val employmentInfo = listOf(
+        LoanInput("Название организации"),
+        LoanInput("ИНН работодателя"),
+        LoanInput("Ежемесячный доход")
+    )
 
-    fun getFieldsByType(type: LoanType): List<LoanApplicationInput> {
+    // потребительский кредит
+    private val consumerLoan = LoanApplication(listOf(
+        LoanApplicationPage("Личная информация", personalInfo),
+        LoanApplicationPage("Паспортные данные", passportInfo),
+        LoanApplicationPage("Занятость и документы", addressAndSnils + employmentInfo),
+        LoanApplicationPage("Параметры кредита", listOf(
+            LoanInput("Желаемая сумма кредита"),
+            LoanInput("Срок (в месяцах)")
+        ))
+    ))
+
+    // кредитная карта
+    private val creditCard = LoanApplication(listOf(
+        LoanApplicationPage("Контактные данные", personalInfo),
+        LoanApplicationPage("Удостоверение личности", passportInfo),
+        LoanApplicationPage("Адрес регистрации", addressAndSnils),
+        LoanApplicationPage("Финансовые сведения", employmentInfo + LoanInput("Желаемый лимит по карте"))
+    ))
+
+    // ипотека
+    private val mortgage = LoanApplication(listOf(
+        LoanApplicationPage("Данные заемщика", personalInfo),
+        LoanApplicationPage("Паспорт", passportInfo),
+        LoanApplicationPage("Работа и налоги", addressAndSnils + employmentInfo),
+        LoanApplicationPage("Объект недвижимости", listOf(
+            LoanInput("Адрес объекта недвижимости"),
+            LoanInput("Стоимость недвижимости"),
+            LoanInput("Первоначальный взнос"),
+            LoanInput("Срок ипотеки (лет)")
+        ))
+    ))
+
+    // автокредит
+    private val carLoan = LoanApplication(listOf(
+        LoanApplicationPage("Личные данные", personalInfo),
+        LoanApplicationPage("Паспортные данные", passportInfo),
+        LoanApplicationPage("Информация о доходе", employmentInfo),
+        LoanApplicationPage("Данные об автомобиле", listOf(
+            LoanInput("Марка и модель автомобиля"),
+            LoanInput("Год выпуска"),
+            LoanInput("Стоимость авто"),
+            LoanInput("Желаемая сумма кредита")
+        ))
+    ))
+
+    fun getFieldsByType(type: LoanType): LoanApplication {
         return when (type) {
-            LoanType.CONSUMER -> consumer
+            LoanType.CONSUMER -> consumerLoan
             LoanType.CREDIT_CARD -> creditCard
             LoanType.MORTGAGE -> mortgage
-            LoanType.CAR_LOAN -> auto
+            LoanType.CAR_LOAN -> carLoan
         }
     }
 }
 
-
-enum class LoanType {
-    // тип выбираемого кредита (услуги)
-    CONSUMER, MORTGAGE, CAR_LOAN, CREDIT_CARD
+enum class LoanType(val displayName: String) {
+    CONSUMER("Потребительский"),
+    MORTGAGE("Ипотека"),
+    CAR_LOAN("Автокредит"),
+    CREDIT_CARD("Кредитная карта")
 }

@@ -12,6 +12,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
@@ -20,53 +21,95 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
-import com.example.prodfinalind.domain.LoanApplicationInput
+import com.example.prodfinalind.domain.LoanInput
 import com.example.prodfinalind.domain.LoanFields.getFieldsByType
 import com.example.prodfinalind.domain.LoanType
 import com.example.prodfinalind.ui.theme.LoanHubTypography
 
 @Composable
-fun LoanApplication(loanType: LoanType) {
-    Column(Modifier.padding(horizontal = 8.dp)
-        .padding(bottom = 50.dp)
-        .verticalScroll(rememberScrollState())) {
+fun LoanApplication(
+    loanType: LoanType, pageNumber: Int,
+    onNextPage: () -> Unit, onBackPage: () -> Unit,
+    formData: MutableMap<String, String>
+) {
+    val pages = getFieldsByType(loanType).pages
+    val currentPage = pages.getOrNull(pageNumber)
+    Column(modifier = Modifier.fillMaxSize()) {
+        Column(
+            Modifier
+                .padding(bottom = 50.dp)
+                .verticalScroll(rememberScrollState())
+                .weight(1f)
+        ) {
+            // заголовок кредита`
+            Text(
+                text = loanType.displayName, style = LoanHubTypography.titleLarge,
+                modifier = Modifier.padding(bottom = 24.dp)
+            )
 
-        Text(text = loanType.name, style=LoanHubTypography.titleLarge,
-            modifier = Modifier.padding(vertical = 20.dp))
+            // название страницы
+            Text(
+                text = currentPage?.title ?: "",
+                style = LoanHubTypography.titleSmall,
+                modifier = Modifier.padding(bottom = 16.dp)
+            )
 
-        for (x in getFieldsByType(loanType)) {
-            InputRow(x)
+
+            currentPage?.inputs?.forEach { input ->
+                InputRow(
+                    loanField = input, value = formData[input.name] ?: "",
+                    onValueChange = { newValue -> formData[input.name] = newValue }
+                )
+            }
+
+            Spacer(Modifier.height(20.dp))
+        }
+
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(end=26.dp, start=26.dp, bottom=10.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            // назад
+            OutlinedButton(onClick = onBackPage, modifier = Modifier.weight(0.3f)) {
+                Text(text = "<-")
+            }
+
+            // кнопка пролжения или отправки
+            Button(
+                onClick = { onNextPage() },
+                modifier = Modifier.weight(1f),
+                shape = RoundedCornerShape(12.dp)
+            ) {
+                Text(text = if (pageNumber < pages.size - 1) "Продолжить" else "Отправить")
+            }
         }
     }
 }
 
 @Composable
-fun InputRow(loanField: LoanApplicationInput) {
-    val state = rememberTextFieldState(initialText = "")
+fun InputRow(loanField: LoanInput, value: String, onValueChange: (String) -> Unit) {
+    val state = rememberTextFieldState(initialText = value)
+
+    LaunchedEffect(state.text) { onValueChange(state.text.toString()) }
+
     val isFilled = state.text.isNotEmpty()
 
     Column {
         HorizontalDivider(thickness = 1.dp, color = Color.LightGray)
-
-        Row(modifier = Modifier.fillMaxWidth().padding(end=10.dp),
-            verticalAlignment = Alignment.CenterVertically,
+        Row(modifier = Modifier.fillMaxWidth().padding(end = 10.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
             TextField(
                 state = state,
-                placeholder = {
-                    Text(text = loanField.name, style = LoanHubTypography.labelMedium)
-                },
+                placeholder = { Text(text = loanField.name, style = LoanHubTypography.labelMedium) },
                 modifier = Modifier.fillMaxWidth().weight(1f),
                 textStyle = LoanHubTypography.bodySmall,
                 lineLimits = TextFieldLineLimits.SingleLine,
                 colors = TextFieldDefaults.colors(
                     focusedContainerColor = Color.Transparent,
                     unfocusedContainerColor = Color.Transparent,
-                    disabledContainerColor = Color.Transparent,
                     focusedIndicatorColor = Color.Transparent,
-                    unfocusedIndicatorColor = Color.Transparent,
-                    errorIndicatorColor = Color.Transparent,
-                    disabledIndicatorColor = Color.Transparent
+                    unfocusedIndicatorColor = Color.Transparent
                 )
             )
             DashedScanIcon(isFilled = isFilled)
