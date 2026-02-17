@@ -1,12 +1,15 @@
 package com.example.prodfinalind.domain
 
+import com.example.prodfinalind.data.SuggestionType
+
 data class LoanItem(
     val title: String,
     val type: LoanType,
 )
 
 data class LoanInput(
-    val name: String
+    val name: String,
+    val tipType: SuggestionType = SuggestionType.NONE // подсказки пользователю
 )
 
 data class LoanApplicationPage(
@@ -21,9 +24,9 @@ data class LoanApplication(
 object LoanFields {
     // --- ОБЩИЕ БЛОКИ ПОЛЕЙ ---
     private val personalInfo = listOf(
-        LoanInput("ФИО"),
-        LoanInput("Номер мобильного телефона"),
-        LoanInput("Email")
+        LoanInput("ФИО", SuggestionType.FIO),
+        LoanInput("Номер мобильного телефона", SuggestionType.PHONE),
+        LoanInput("Email", SuggestionType.EMAIL)
     )
 
     private val passportInfo = listOf(

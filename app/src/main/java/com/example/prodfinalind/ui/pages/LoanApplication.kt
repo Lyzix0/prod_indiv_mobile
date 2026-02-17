@@ -21,10 +21,18 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.prodfinalind.data.SuggestionRepository
+import com.example.prodfinalind.data.SuggestionType
 import com.example.prodfinalind.domain.LoanInput
 import com.example.prodfinalind.domain.LoanFields.getFieldsByType
 import com.example.prodfinalind.domain.LoanType
+import com.example.prodfinalind.domain.LoanViewModel
+import com.example.prodfinalind.ui.RetrofitClient
 import com.example.prodfinalind.ui.theme.LoanHubTypography
+import kotlinx.coroutines.delay
 
 @Composable
 fun LoanApplication(
@@ -32,6 +40,9 @@ fun LoanApplication(
     onNextPage: () -> Unit, onBackPage: () -> Unit,
     formData: MutableMap<String, String>
 ) {
+    // подсказочки
+    val suggestionsViewModel: LoanViewModel = viewModel()
+
     val pages = getFieldsByType(loanType).pages
     val currentPage = pages.getOrNull(pageNumber)
     Column(modifier = Modifier.fillMaxSize()) {
@@ -58,7 +69,10 @@ fun LoanApplication(
             currentPage?.inputs?.forEach { input ->
                 InputRow(
                     loanField = input, value = formData[input.name] ?: "",
-                    onValueChange = { newValue -> formData[input.name] = newValue }
+                    onValueChange = { newValue -> formData[input.name] = newValue},
+                    onQueryChange = { query, type ->
+                        suggestionsViewModel.loadSuggestions(query, type)
+                    }
                 )
             }
 
@@ -87,10 +101,21 @@ fun LoanApplication(
 }
 
 @Composable
-fun InputRow(loanField: LoanInput, value: String, onValueChange: (String) -> Unit) {
+fun InputRow(loanField: LoanInput, value: String,
+             onValueChange: (String) -> Unit,
+             onQueryChange: (String, SuggestionType) -> Unit
+) {
     val state = rememberTextFieldState(initialText = value)
 
-    LaunchedEffect(state.text) { onValueChange(state.text.toString()) }
+    LaunchedEffect(state.text) {
+        val newText = state.text.toString()
+        onValueChange(newText)
+
+        if (loanField.tipType != SuggestionType.NONE && newText.length > 2) {
+            delay(1000)
+            onQueryChange(newText, loanField.tipType)
+        }
+    }
 
     val isFilled = state.text.isNotEmpty()
 

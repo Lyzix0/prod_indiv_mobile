@@ -11,10 +11,26 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.example.prodfinalind.data.UserTipsApi
 import com.example.prodfinalind.domain.Destinations
 import com.example.prodfinalind.ui.navigation.BottomNavigationBar
 import com.example.prodfinalind.ui.navigation.LoanNavigation
 import com.example.prodfinalind.ui.pages.MyApplications
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
+
+
+object RetrofitClient {
+    private const val BASE_URL = "https://suggestions.dadata.ru/suggestions/api/"
+
+    val api: UserTipsApi by lazy {
+        Retrofit.Builder()
+            .baseUrl(BASE_URL)
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+            .create(UserTipsApi::class.java)
+    }
+}
 
 
 @Composable
