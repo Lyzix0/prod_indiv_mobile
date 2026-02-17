@@ -1,0 +1,9 @@
+package com.example.prodfinalind.data
+
+// тип подсказки (нужно для loanItem)
+enum class SuggestionType(val path: String) {
+    FIO("fio"),
+    EMAIL("email"),
+    PHONE("email"),
+    NONE("")
+}

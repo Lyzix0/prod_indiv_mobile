@@ -21,16 +21,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.prodfinalind.data.SuggestionRepository
 import com.example.prodfinalind.data.SuggestionType
 import com.example.prodfinalind.domain.LoanInput
 import com.example.prodfinalind.domain.LoanFields.getFieldsByType
 import com.example.prodfinalind.domain.LoanType
 import com.example.prodfinalind.domain.LoanViewModel
-import com.example.prodfinalind.ui.RetrofitClient
 import com.example.prodfinalind.ui.theme.LoanHubTypography
 import kotlinx.coroutines.delay
 
@@ -112,7 +108,7 @@ fun InputRow(loanField: LoanInput, value: String,
         onValueChange(newText)
 
         if (loanField.tipType != SuggestionType.NONE && newText.length > 2) {
-            delay(1000)
+            delay(500)
             onQueryChange(newText, loanField.tipType)
         }
     }
