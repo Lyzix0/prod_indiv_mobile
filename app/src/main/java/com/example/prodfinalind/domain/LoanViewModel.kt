@@ -15,14 +15,16 @@ class LoanViewModel : ViewModel() {
     private val repository = SuggestionRepository(RetrofitTipClient.api)
 
     val formData = mutableStateMapOf<String, String>()
-    var suggestions by mutableStateOf<List<String>>(emptyList())
+    var suggestion by mutableStateOf<String?>(null)
 
     fun loadSuggestions(query: String, type: SuggestionType) {
         viewModelScope.launch {
             val result = repository.fetch(type, query)
-            // TODO допилить парсинг json
-            println(result)
-//            suggestions = parseJson(result)
+            suggestion = if (result != query) {
+                result
+            } else {
+                null
+            }
         }
     }
 

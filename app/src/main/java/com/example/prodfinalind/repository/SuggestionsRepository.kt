@@ -4,6 +4,9 @@ import com.example.prodfinalind.BuildConfig
 import com.example.prodfinalind.data.SuggestRequest
 import com.example.prodfinalind.data.SuggestionType
 import com.example.prodfinalind.data.UserTipsApi
+import com.google.gson.JsonObject
+import okhttp3.ResponseBody
+import org.json.JSONObject
 
 // репозиторий для подсказочек еее
 class SuggestionRepository(private val api: UserTipsApi) {
@@ -16,10 +19,24 @@ class SuggestionRepository(private val api: UserTipsApi) {
             )
 
             return if (response.isSuccessful) {
-                response.body()?.string()
+                parseJson(response.body())
             } else {
                 null
             }
+        }
+        catch (e: Exception) {
+            return null
+        }
+    }
+
+    private fun parseJson(body: ResponseBody?): String? {
+        val json = JSONObject(body!!.string())
+
+        try {
+            val suggestions = json.getJSONArray("suggestions")
+            val firstValue = JSONObject(suggestions[0].toString()).getString("value")
+
+            return firstValue
         }
         catch (e: Exception) {
             return null

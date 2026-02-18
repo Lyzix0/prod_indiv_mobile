@@ -28,7 +28,6 @@ import com.example.prodfinalind.domain.LoanFields.getFieldsByType
 import com.example.prodfinalind.domain.LoanType
 import com.example.prodfinalind.domain.LoanViewModel
 import com.example.prodfinalind.ui.theme.LoanHubTypography
-import kotlinx.coroutines.delay
 
 @Composable
 fun LoanApplication(
@@ -65,7 +64,12 @@ fun LoanApplication(
             currentPage?.inputs?.forEach { input ->
                 InputRow(
                     loanField = input, value = formData[input.name] ?: "",
-                    onValueChange = { newValue -> formData[input.name] = newValue},
+                    suggestion = suggestionsViewModel.suggestion,
+                    onValueChange = {
+                        newValue -> formData[input.name] = newValue
+                        if (input.tipType != SuggestionType.NONE) {
+                            suggestionsViewModel.loadSuggestions(newValue, input.tipType)
+                        }},
                     onQueryChange = { query, type ->
                         suggestionsViewModel.loadSuggestions(query, type)
                     }
@@ -97,9 +101,11 @@ fun LoanApplication(
 }
 
 @Composable
-fun InputRow(loanField: LoanInput, value: String,
-             onValueChange: (String) -> Unit,
-             onQueryChange: (String, SuggestionType) -> Unit
+fun InputRow(
+    loanField: LoanInput, value: String,
+    onValueChange: (String) -> Unit,
+    onQueryChange: (String, SuggestionType) -> Unit,
+    suggestion: String?,
 ) {
     val state = rememberTextFieldState(initialText = value)
 
@@ -108,7 +114,6 @@ fun InputRow(loanField: LoanInput, value: String,
         onValueChange(newText)
 
         if (loanField.tipType != SuggestionType.NONE && newText.length > 2) {
-            delay(200)
             onQueryChange(newText, loanField.tipType)
         }
     }
@@ -117,14 +122,14 @@ fun InputRow(loanField: LoanInput, value: String,
 
     Column {
         HorizontalDivider(thickness = 1.dp, color = Color.LightGray)
-        Row(modifier = Modifier.fillMaxWidth().padding(end = 10.dp),
+        Row(modifier = Modifier.fillMaxWidth().padding(end = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             TextField(
                 state = state,
                 placeholder = { Text(text = loanField.name, style = LoanHubTypography.labelMedium) },
                 modifier = Modifier.fillMaxWidth().weight(1f),
-                textStyle = LoanHubTypography.bodySmall,
+                textStyle = LoanHubTypography.bodyMedium,
                 lineLimits = TextFieldLineLimits.SingleLine,
                 colors = TextFieldDefaults.colors(
                     focusedContainerColor = Color.Transparent,
@@ -134,6 +139,20 @@ fun InputRow(loanField: LoanInput, value: String,
                 )
             )
             DashedScanIcon(isFilled = isFilled)
+        }
+
+        // ПОКАЗЫВАЕМ ПОДСКАЗКУ, ЕСЛИ ОНА ЕСТЬ
+        if (!suggestion.isNullOrBlank() && state.text.isNotEmpty() && suggestion != state.text.toString()) {
+            TextButton(
+                onClick = {
+                    // При клике на подсказку — подставляем её в поле
+                    // Здесь нужно быть аккуратным: state.edit { replace(...) }
+                    // или просто обновить через LaunchedEffect
+                },
+                modifier = Modifier.padding(start = 16.dp)
+            ) {
+                Text(text = "Возможно: $suggestion", color = Color.Gray)
+            }
         }
     }
 }
