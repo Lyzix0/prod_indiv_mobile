@@ -108,7 +108,7 @@ fun InputRow(loanField: LoanInput, value: String,
         onValueChange(newText)
 
         if (loanField.tipType != SuggestionType.NONE && newText.length > 2) {
-            delay(500)
+            delay(200)
             onQueryChange(newText, loanField.tipType)
         }
     }

@@ -32,7 +32,7 @@ sealed class Screen(val route: String) {
 fun LoanNavigation(viewModel: LoanViewModel = viewModel()) {
     val navController = rememberNavController()
     val formData = viewModel.formData
-    val animationDuration = 400
+    val animationDuration = 500
 
     NavHost(
         navController = navController,
