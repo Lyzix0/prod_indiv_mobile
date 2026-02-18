@@ -4,6 +4,7 @@ package com.example.prodfinalind.data
 enum class SuggestionType(val path: String) {
     FIO("fio"),
     EMAIL("email"),
-    PHONE("email"),
+    ADDRESS("address"),
+    PARTY("party"), // компании
     NONE("")
 }

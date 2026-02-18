@@ -46,7 +46,7 @@ object LoanFields {
     // --- ОБЩИЕ БЛОКИ ПОЛЕЙ ---
     private val personalInfo = listOf(
         LoanInput("ФИО", SuggestionType.FIO),
-        LoanInput("Номер мобильного телефона", SuggestionType.PHONE),
+        LoanInput("Номер мобильного телефона"),
         LoanInput("Email", SuggestionType.EMAIL)
     )
 
@@ -60,11 +60,11 @@ object LoanFields {
     private val addressAndSnils = listOf(
         LoanInput("ИНН"),
         LoanInput("СНИЛС"),
-        LoanInput("Адрес постоянной регистрации")
+        LoanInput("Адрес постоянной регистрации", SuggestionType.ADDRESS)
     )
 
     private val employmentInfo = listOf(
-        LoanInput("Название организации"),
+        LoanInput("Название организации", SuggestionType.PARTY),
         LoanInput("ИНН работодателя"),
         LoanInput("Ежемесячный доход")
     )
@@ -94,7 +94,7 @@ object LoanFields {
         LoanApplicationPage("Паспорт", passportInfo),
         LoanApplicationPage("Работа и налоги", addressAndSnils + employmentInfo),
         LoanApplicationPage("Объект недвижимости", listOf(
-            LoanInput("Адрес объекта недвижимости"),
+            LoanInput("Адрес объекта недвижимости", SuggestionType.ADDRESS),
             LoanInput("Стоимость недвижимости"),
             LoanInput("Первоначальный взнос"),
             LoanInput("Срок ипотеки (лет)")

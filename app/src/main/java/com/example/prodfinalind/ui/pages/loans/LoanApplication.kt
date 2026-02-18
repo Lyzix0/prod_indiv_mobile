@@ -1,7 +1,8 @@
-package com.example.prodfinalind.ui.pages
+package com.example.prodfinalind.ui.pages.loans
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -13,14 +14,22 @@ import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Popup
+import androidx.compose.ui.window.PopupProperties
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.prodfinalind.data.SuggestionType
 import com.example.prodfinalind.domain.LoanInput
@@ -64,15 +73,12 @@ fun LoanApplication(
             currentPage?.inputs?.forEach { input ->
                 InputRow(
                     loanField = input, value = formData[input.name] ?: "",
-                    suggestion = suggestionsViewModel.suggestion,
                     onValueChange = {
                         newValue -> formData[input.name] = newValue
                         if (input.tipType != SuggestionType.NONE) {
-                            suggestionsViewModel.loadSuggestions(newValue, input.tipType)
+                            suggestionsViewModel.loadSuggestions(newValue, input.tipType, input.name)
                         }},
-                    onQueryChange = { query, type ->
-                        suggestionsViewModel.loadSuggestions(query, type)
-                    }
+                    suggestion = suggestionsViewModel.suggestions[input.name],
                 )
             }
 
@@ -104,18 +110,14 @@ fun LoanApplication(
 fun InputRow(
     loanField: LoanInput, value: String,
     onValueChange: (String) -> Unit,
-    onQueryChange: (String, SuggestionType) -> Unit,
     suggestion: String?,
 ) {
-    val state = rememberTextFieldState(initialText = value)
+    val state = rememberTextFieldState(initialText = value) // текст
+    var isFocused by remember { mutableStateOf(false) } // фокусировка над input
 
     LaunchedEffect(state.text) {
         val newText = state.text.toString()
         onValueChange(newText)
-
-        if (loanField.tipType != SuggestionType.NONE && newText.length > 2) {
-            onQueryChange(newText, loanField.tipType)
-        }
     }
 
     val isFilled = state.text.isNotEmpty()
@@ -128,7 +130,10 @@ fun InputRow(
             TextField(
                 state = state,
                 placeholder = { Text(text = loanField.name, style = LoanHubTypography.labelMedium) },
-                modifier = Modifier.fillMaxWidth().weight(1f),
+                modifier = Modifier.fillMaxWidth().weight(1f)
+                    .onFocusChanged { focusState -> // меняем при смене фокусировки
+                    isFocused = focusState.isFocused
+                },
                 textStyle = LoanHubTypography.bodyMedium,
                 lineLimits = TextFieldLineLimits.SingleLine,
                 colors = TextFieldDefaults.colors(
@@ -141,17 +146,30 @@ fun InputRow(
             DashedScanIcon(isFilled = isFilled)
         }
 
-        // ПОКАЗЫВАЕМ ПОДСКАЗКУ, ЕСЛИ ОНА ЕСТЬ
-        if (!suggestion.isNullOrBlank() && state.text.isNotEmpty() && suggestion != state.text.toString()) {
-            TextButton(
-                onClick = {
-                    // При клике на подсказку — подставляем её в поле
-                    // Здесь нужно быть аккуратным: state.edit { replace(...) }
-                    // или просто обновить через LaunchedEffect
-                },
-                modifier = Modifier.padding(start = 16.dp)
+        // ПОКАЗЫВАЕМ ПОДСКАЗКУ, ЕСЛИ ОНА ЕСТЬ и фокус сохранен
+        if (isFocused && !suggestion.isNullOrBlank()) {
+            // подсказка отображается сверху над вводом
+            Popup(alignment = Alignment.BottomStart,
+                offset = IntOffset(x = -10, y = -120), // смещение
+                properties = PopupProperties(focusable = false)
             ) {
-                Text(text = "Возможно: $suggestion", color = Color.Gray)
+                Surface(
+                    shape = RoundedCornerShape(8.dp), color = Color.White,
+                    tonalElevation = 8.dp, shadowElevation = 4.dp,
+                    modifier = Modifier.padding(horizontal = 16.dp)
+                        .clickable {
+                            state.edit { // при клике меняем текст
+                                replace(0, length, suggestion)
+                            }
+                        }
+                ) {
+                    Row(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(text = suggestion, style = LoanHubTypography.labelSmall,
+                            color = Color.Black)
+                    }
+                }
             }
         }
     }
@@ -161,8 +179,7 @@ fun InputRow(
 fun DashedScanIcon(isFilled: Boolean, modifier: Modifier = Modifier) {
     // ui сгенерирован нейронкой
     Box(
-        modifier = modifier
-            .size(44.dp)
+        modifier = modifier.size(44.dp)
             .background(
                 color = if (isFilled) Color(0xFFE8F5E9) else Color.LightGray,
                 shape = RoundedCornerShape(12.dp)
@@ -170,10 +187,8 @@ fun DashedScanIcon(isFilled: Boolean, modifier: Modifier = Modifier) {
         contentAlignment = Alignment.Center
     ) {
         if (isFilled) {
-            Icon(
-                imageVector = Icons.Rounded.Check,
-                contentDescription = "Заполнено",
-                tint = Color(0xFF4CAF50),
+            Icon(imageVector = Icons.Rounded.Check,
+                contentDescription = "Заполнено", tint = Color(0xFF4CAF50),
                 modifier = Modifier.size(24.dp)
             )
         } else {

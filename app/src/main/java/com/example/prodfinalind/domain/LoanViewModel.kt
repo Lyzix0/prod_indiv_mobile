@@ -1,9 +1,6 @@
 package com.example.prodfinalind.domain
 
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.prodfinalind.data.SuggestionType
@@ -15,12 +12,15 @@ class LoanViewModel : ViewModel() {
     private val repository = SuggestionRepository(RetrofitTipClient.api)
 
     val formData = mutableStateMapOf<String, String>()
-    var suggestion by mutableStateOf<String?>(null)
 
-    fun loadSuggestions(query: String, type: SuggestionType) {
+    // хранение подсказок: ключ — название поля (ФИО), значение — текст подсказки
+    val suggestions = mutableStateMapOf<String, String?>()
+
+    fun loadSuggestions(query: String, type: SuggestionType, fieldName: String) {
         viewModelScope.launch {
             val result = repository.fetch(type, query)
-            suggestion = if (result != query) {
+
+            suggestions[fieldName] = if (result != null && result != query) {
                 result
             } else {
                 null

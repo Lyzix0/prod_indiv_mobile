@@ -1,4 +1,4 @@
-package com.example.prodfinalind.ui.pages
+package com.example.prodfinalind.ui.pages.loans
 
 import android.annotation.SuppressLint
 import androidx.compose.foundation.background
@@ -9,6 +9,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -71,7 +72,7 @@ fun ShowLoanConfirm(
                     val value = formData[field.name]?.ifBlank { "—" } ?: "—"
 
                     Row(modifier = Modifier.fillMaxWidth().padding(8.dp),
-                        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(text = field.name, modifier = Modifier.weight(1f),
                             style = LoanHubTypography.bodySmall)

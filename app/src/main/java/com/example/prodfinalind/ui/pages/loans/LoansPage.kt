@@ -1,4 +1,4 @@
-package com.example.prodfinalind.ui.pages
+package com.example.prodfinalind.ui.pages.loans
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
