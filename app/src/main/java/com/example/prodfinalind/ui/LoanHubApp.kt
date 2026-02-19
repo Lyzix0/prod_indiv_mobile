@@ -14,7 +14,7 @@ import androidx.navigation.compose.composable
 import com.example.prodfinalind.domain.Destinations
 import com.example.prodfinalind.ui.navigation.BottomNavigationBar
 import com.example.prodfinalind.ui.navigation.LoanNavigation
-import com.example.prodfinalind.ui.pages.MyApplications
+import com.example.prodfinalind.ui.pages.my_applications.MyApplications
 
 @Composable
 fun LoanHubApp(navController: NavHostController,

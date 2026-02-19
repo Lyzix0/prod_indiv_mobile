@@ -1,4 +1,4 @@
-package com.example.prodfinalind.data
+package com.example.prodfinalind.data.remote
 
 import okhttp3.ResponseBody
 import retrofit2.Response

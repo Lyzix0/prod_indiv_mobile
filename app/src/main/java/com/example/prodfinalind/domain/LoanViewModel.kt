@@ -3,7 +3,7 @@ package com.example.prodfinalind.domain
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.prodfinalind.data.SuggestionType
+import com.example.prodfinalind.data.remote.SuggestionType
 import com.example.prodfinalind.repository.SuggestionRepository
 import kotlinx.coroutines.launch
 

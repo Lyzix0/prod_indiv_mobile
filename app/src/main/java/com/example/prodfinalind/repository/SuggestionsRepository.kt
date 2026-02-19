@@ -1,10 +1,9 @@
 package com.example.prodfinalind.repository
 
 import com.example.prodfinalind.BuildConfig
-import com.example.prodfinalind.data.SuggestRequest
-import com.example.prodfinalind.data.SuggestionType
-import com.example.prodfinalind.data.UserTipsApi
-import com.google.gson.JsonObject
+import com.example.prodfinalind.data.remote.SuggestRequest
+import com.example.prodfinalind.data.remote.SuggestionType
+import com.example.prodfinalind.data.remote.UserTipsApi
 import okhttp3.ResponseBody
 import org.json.JSONObject
 
@@ -24,7 +23,7 @@ class SuggestionRepository(private val api: UserTipsApi) {
                 null
             }
         }
-        catch (e: Exception) {
+        catch (_: Exception) {
             return null
         }
     }
@@ -38,7 +37,7 @@ class SuggestionRepository(private val api: UserTipsApi) {
 
             return firstValue
         }
-        catch (e: Exception) {
+        catch (_: Exception) {
             return null
         }
     }

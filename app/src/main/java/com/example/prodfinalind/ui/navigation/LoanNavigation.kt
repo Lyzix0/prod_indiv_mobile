@@ -3,6 +3,7 @@ package com.example.prodfinalind.ui.navigation
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -14,6 +15,7 @@ import com.example.prodfinalind.ui.pages.loans.LoanApplication
 import com.example.prodfinalind.ui.pages.loans.LoansPage
 import com.example.prodfinalind.ui.pages.loans.ShowLoanConfirm
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.prodfinalind.data.local.LoanDataFile
 import com.example.prodfinalind.domain.LoanViewModel
 
 
@@ -106,13 +108,24 @@ fun LoanNavigation(viewModel: LoanViewModel = viewModel()) {
             val loanTypeStr = backStackEntry.arguments?.getString("loanType") ?: ""
             val loanType = LoanType.valueOf(loanTypeStr)
 
+            val context = LocalContext.current
+
             ShowLoanConfirm(
                 loanType = loanType,
                 formData = formData,
                 onConfirm = {
+                    var data = ""
+                    formData.forEach { (key, value) ->
+                        data += "$key;$value\n"
+                    }
+                    LoanDataFile().saveFile(loanType.name, data, context)
+                    println(LoanDataFile().getFileNames(context))
+
                     navController.navigate(Screen.Loans.route) {
                         popUpTo(Screen.Loans.route) { inclusive = true }
                     }
+
+
                 },
                 onBack = { navController.popBackStack() }
             )

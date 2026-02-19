@@ -2,7 +2,7 @@ package com.example.prodfinalind.domain
 
 import androidx.compose.ui.graphics.Color
 import com.example.prodfinalind.R
-import com.example.prodfinalind.data.SuggestionType
+import com.example.prodfinalind.data.remote.SuggestionType
 
 // тип кредита для оформления (экран "кредиты")
 data class LoanItem(

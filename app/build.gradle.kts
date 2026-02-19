@@ -63,6 +63,7 @@ dependencies {
     implementation(libs.androidx.animation)
     implementation(libs.material3)
     implementation(libs.androidx.navigation3.ui)
+    implementation(libs.androidx.security.crypto)
     testImplementation(libs.junit)
     testImplementation(libs.jupiter.junit.jupiter)
     androidTestImplementation(libs.androidx.junit)
