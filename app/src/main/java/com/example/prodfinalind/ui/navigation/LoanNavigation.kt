@@ -40,8 +40,7 @@ fun LoanNavigation(viewModel: LoanViewModel = viewModel()) {
         navController = navController,
         startDestination = LoansScreen.Loans.route,
 
-        // анимации свайпа
-
+        // анимации
         enterTransition = {
             slideIntoContainer(
                 towards = AnimatedContentTransitionScope.SlideDirection.Left,

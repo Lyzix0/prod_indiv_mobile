@@ -30,7 +30,7 @@ fun ApplicationsNavigation() {
         navController = navController,
         startDestination = ApplicationsScreen.List.route,
 
-        // анимации появления
+        // анимации
         enterTransition = {
             slideInVertically(
                 initialOffsetY = { it },
