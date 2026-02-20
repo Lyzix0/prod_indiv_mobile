@@ -15,7 +15,6 @@ import com.example.prodfinalind.domain.Destinations
 import com.example.prodfinalind.ui.navigation.ApplicationsNavigation
 import com.example.prodfinalind.ui.navigation.BottomNavigationBar
 import com.example.prodfinalind.ui.navigation.LoanNavigation
-import com.example.prodfinalind.ui.pages.my_applications.MyApplicationsPage
 
 @Composable
 fun LoanHubApp(navController: NavHostController,

@@ -42,7 +42,7 @@ fun MyApplicationsPage(onOpen: (String) -> Unit) {
         } else {
             Column(modifier = Modifier.fillMaxWidth()) {
                 for (fileName in files) {
-                    FileRow(fileName)
+                    FileRow(fileName, onOpen)
                 }
             }
         }
@@ -50,7 +50,7 @@ fun MyApplicationsPage(onOpen: (String) -> Unit) {
 }
 
 @Composable
-fun FileRow(fileName: String) {
+fun FileRow(fileName: String, onOpen: (String) -> Unit) {
     val fileNameText = LoanDataFiler().getLoanTypeFromFileName(fileName)
     val icon = when (fileNameText?.first) {
         LoanType.CONSUMER.name -> R.drawable.ic_shopping_cart
@@ -64,7 +64,7 @@ fun FileRow(fileName: String) {
 
     Column(
         modifier = Modifier.fillMaxWidth().padding(horizontal=8.dp)
-            .clickable {  } // TODO: йоу
+            .clickable { onOpen(fileName) }
     ) {
         Row(modifier = Modifier.padding(vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
