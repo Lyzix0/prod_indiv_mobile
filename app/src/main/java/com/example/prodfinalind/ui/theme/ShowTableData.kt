@@ -29,8 +29,7 @@ fun ShowTableData(formData: Map<String, String>) {
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState())
             .border(1.dp, Color.LightGray)
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth()
+        Row(modifier = Modifier.fillMaxWidth()
                 .background(Color.LightGray.copy(alpha = 0.2f)).padding(8.dp)
         ) {
             Text(text = "Поле", modifier = Modifier.weight(1f),
