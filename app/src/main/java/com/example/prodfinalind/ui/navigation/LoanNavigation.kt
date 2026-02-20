@@ -19,13 +19,13 @@ import com.example.prodfinalind.data.local.LoanDataFiler
 import com.example.prodfinalind.domain.LoanViewModel
 
 
-sealed class Screen(val route: String) {
-    object Loans : Screen("loans")
-    object EnterLoanData : Screen("enter_loan_data/{loanType}/{pageIndex}") {
+sealed class LoansScreen(val route: String) {
+    object Loans : LoansScreen("loans")
+    object EnterLoanData : LoansScreen("enter_loan_data/{loanType}/{pageIndex}") {
         fun createRoute(loanType: LoanType, pageIndex: Int) =
             "enter_loan_data/${loanType.name}/$pageIndex"
     }
-    object Summary : Screen("summary/{loanType}") {
+    object Summary : LoansScreen("summary/{loanType}") {
         fun createRoute(loanType: LoanType) = "summary/${loanType.name}"
     }
 }
@@ -38,7 +38,7 @@ fun LoanNavigation(viewModel: LoanViewModel = viewModel()) {
 
     NavHost(
         navController = navController,
-        startDestination = Screen.Loans.route,
+        startDestination = LoansScreen.Loans.route,
 
         // анимации свайпа
 
@@ -67,15 +67,15 @@ fun LoanNavigation(viewModel: LoanViewModel = viewModel()) {
             )
         }
     ) {
-        composable(Screen.Loans.route) {
+        composable(LoansScreen.Loans.route) {
             LoansPage(onOpen = { loanType ->
                 viewModel.clearData()
-                navController.navigate(Screen.EnterLoanData.createRoute(loanType, 0))
+                navController.navigate(LoansScreen.EnterLoanData.createRoute(loanType, 0))
             })
         }
 
         composable(
-            route = Screen.EnterLoanData.route,
+            route = LoansScreen.EnterLoanData.route,
             arguments = listOf(
                 navArgument("loanType") { type = NavType.StringType },
                 navArgument("pageIndex") { type = NavType.IntType }
@@ -91,9 +91,9 @@ fun LoanNavigation(viewModel: LoanViewModel = viewModel()) {
                 pageNumber = pageIndex,
                 onNextPage = {
                     if (pageIndex < pages.size - 1) {
-                        navController.navigate(Screen.EnterLoanData.createRoute(loanType, pageIndex + 1))
+                        navController.navigate(LoansScreen.EnterLoanData.createRoute(loanType, pageIndex + 1))
                     } else {
-                        navController.navigate(Screen.Summary.createRoute(loanType))
+                        navController.navigate(LoansScreen.Summary.createRoute(loanType))
                     }
                 },
                 onBackPage = { navController.popBackStack() },
@@ -102,7 +102,7 @@ fun LoanNavigation(viewModel: LoanViewModel = viewModel()) {
         }
 
         composable(
-            route = Screen.Summary.route,
+            route = LoansScreen.Summary.route,
             arguments = listOf(navArgument("loanType") { type = NavType.StringType })
         ) { backStackEntry ->
             val loanTypeStr = backStackEntry.arguments?.getString("loanType") ?: ""
@@ -123,8 +123,8 @@ fun LoanNavigation(viewModel: LoanViewModel = viewModel()) {
                     println(filename)
                     println(LoanDataFiler().getFileData(filename, context))
 
-                    navController.navigate(Screen.Loans.route) {
-                        popUpTo(Screen.Loans.route) { inclusive = true }
+                    navController.navigate(LoansScreen.Loans.route) {
+                        popUpTo(LoansScreen.Loans.route) { inclusive = true }
                     }
 
 

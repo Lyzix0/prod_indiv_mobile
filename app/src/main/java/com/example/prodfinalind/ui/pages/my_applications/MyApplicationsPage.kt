@@ -22,7 +22,7 @@ import com.example.prodfinalind.domain.LoanType
 import com.example.prodfinalind.ui.theme.LoanHubTypography
 
 @Composable
-fun MyApplications() {
+fun MyApplicationsPage(onOpen: (String) -> Unit) {
     val context = LocalContext.current
     val files = LoanDataFiler().getFileNames(context)
 
@@ -60,6 +60,8 @@ fun FileRow(fileName: String) {
 
         else -> {R.drawable.ic_shopping_cart}
     }
+    val creationDate = LoanDataFiler().getFileCreationDate(fileName, LocalContext.current)
+
     Column(
         modifier = Modifier.fillMaxWidth().padding(horizontal=8.dp)
             .clickable {  } // TODO: йоу
@@ -79,9 +81,14 @@ fun FileRow(fileName: String) {
             }
             Spacer(modifier = Modifier.width(16.dp))
 
-            Text(text = fileNameText?.second ?: "Заявка", fontSize = 17.sp,
-                style=LoanHubTypography.bodyMedium, color = Color(0xFF212121)
-            )
+            Column {
+                Text(text = fileNameText?.second ?: "Заявка", fontSize = 17.sp,
+                    style = LoanHubTypography.bodyMedium, color = Color(0xFF212121),
+                    modifier = Modifier.padding(bottom = 4.dp)
+                )
+
+                Text(text = creationDate, style = LoanHubTypography.bodySmall, color = Color.Gray)
+            }
         }
 
         // разделитель чтобы уютненько было
