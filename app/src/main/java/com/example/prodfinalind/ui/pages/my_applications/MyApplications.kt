@@ -1,18 +1,92 @@
 package com.example.prodfinalind.ui.pages.my_applications
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.prodfinalind.R // Убедитесь, что у вас есть иконка в drawable
+import com.example.prodfinalind.data.local.LoanDataFiler
+import com.example.prodfinalind.domain.LoanType
+import com.example.prodfinalind.ui.theme.LoanHubTypography
 
 @Composable
 fun MyApplications() {
-    Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
+    val context = LocalContext.current
+    val files = LoanDataFiler().getFileNames(context)
+
+    Column(
+        modifier = Modifier.fillMaxSize()
     ) {
-        Text("тут ничего нет... пока что")
+        Text(text = "Мои заявки", style = LoanHubTypography.titleLarge,
+            modifier = Modifier.padding(bottom = 8.dp))
+
+        Text(text = "Список документов", style = LoanHubTypography.titleSmall,
+            modifier = Modifier.padding(bottom = 24.dp), color = Color.Gray)
+
+        if (files.isEmpty()) {
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Text("Список пуст", color = Color.Gray)
+            }
+        } else {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                for (fileName in files) {
+                    FileRow(fileName)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun FileRow(fileName: String) {
+    val fileNameText = LoanDataFiler().getLoanTypeFromFileName(fileName)
+    val icon = when (fileNameText?.first) {
+        LoanType.CONSUMER.name -> R.drawable.ic_shopping_cart
+        LoanType.MORTGAGE.name -> R.drawable.ic_home_image
+        LoanType.CAR_LOAN.name -> R.drawable.ic_car_image
+        LoanType.CREDIT_CARD.name -> R.drawable.ic_credit_card
+
+        else -> {R.drawable.ic_shopping_cart}
+    }
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(horizontal=8.dp)
+            .clickable {  } // TODO: йоу
+    ) {
+        Row(modifier = Modifier.padding(vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(modifier = Modifier.size(56.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(Color(0xFFE3F2FD)),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(painter = painterResource(id = icon),
+                    contentDescription = null, tint = Color(0xFF1976D2),
+                    modifier = Modifier.size(32.dp)
+                )
+            }
+            Spacer(modifier = Modifier.width(16.dp))
+
+            Text(text = fileNameText?.second ?: "Заявка", fontSize = 17.sp,
+                style=LoanHubTypography.bodyMedium, color = Color(0xFF212121)
+            )
+        }
+
+        // разделитель чтобы уютненько было
+        HorizontalDivider(thickness = 1.dp, color = Color(0xFFDADADA),
+            modifier = Modifier.padding(start = 72.dp)
+        )
     }
 }

@@ -1,6 +1,7 @@
 package com.example.prodfinalind.data.local
 
 import android.content.Context
+import com.example.prodfinalind.domain.LoanType
 import java.io.File
 
 class LoanDataFiler {
@@ -23,5 +24,14 @@ class LoanDataFiler {
         } else {
             null
         }
+    }
+
+    fun getLoanTypeFromFileName(filename: String): Pair<String, String>? {
+        for (x in LoanType.entries) {
+            if (filename.startsWith(x.name)) {
+                return Pair(x.name, x.displayName)
+            }
+        }
+        return null
     }
 }
