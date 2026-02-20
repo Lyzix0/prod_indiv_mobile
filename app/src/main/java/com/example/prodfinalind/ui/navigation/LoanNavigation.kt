@@ -15,7 +15,7 @@ import com.example.prodfinalind.ui.pages.loans.LoanApplication
 import com.example.prodfinalind.ui.pages.loans.LoansPage
 import com.example.prodfinalind.ui.pages.loans.ShowLoanConfirm
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.prodfinalind.data.local.LoanDataFiler
+import com.example.prodfinalind.data.local.saveFile
 import com.example.prodfinalind.domain.LoanViewModel
 
 
@@ -118,10 +118,7 @@ fun LoanNavigation(viewModel: LoanViewModel = viewModel()) {
                     formData.forEach { (key, value) ->
                         data += "$key;$value\n"
                     }
-                    LoanDataFiler().saveFile(loanType.name, data, context)
-                    val filename = LoanDataFiler().getFileNames(context)[0]
-                    println(filename)
-                    println(LoanDataFiler().getFileData(filename, context))
+                    saveFile(loanType.name, data, context)
 
                     navController.navigate(LoansScreen.Loans.route) {
                         popUpTo(LoansScreen.Loans.route) { inclusive = true }

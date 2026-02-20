@@ -3,7 +3,9 @@ package com.example.prodfinalind.ui.pages.my_applications
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -16,18 +18,20 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.prodfinalind.R // Убедитесь, что у вас есть иконка в drawable
-import com.example.prodfinalind.data.local.LoanDataFiler
+import com.example.prodfinalind.R
+import com.example.prodfinalind.data.local.getFileCreationDate
+import com.example.prodfinalind.data.local.getFileNames
+import com.example.prodfinalind.data.local.getLoanTypeFromFileName
 import com.example.prodfinalind.domain.LoanType
 import com.example.prodfinalind.ui.theme.LoanHubTypography
 
 @Composable
 fun MyApplicationsPage(onOpen: (String) -> Unit) {
     val context = LocalContext.current
-    val files = LoanDataFiler().getFileNames(context)
+    val files = getFileNames(context)
 
     Column(
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())
     ) {
         Text(text = "Мои заявки", style = LoanHubTypography.titleLarge,
             modifier = Modifier.padding(bottom = 8.dp))
@@ -51,7 +55,7 @@ fun MyApplicationsPage(onOpen: (String) -> Unit) {
 
 @Composable
 fun FileRow(fileName: String, onOpen: (String) -> Unit) {
-    val fileNameText = LoanDataFiler().getLoanTypeFromFileName(fileName)
+    val fileNameText = getLoanTypeFromFileName(fileName)
     val icon = when (fileNameText?.first) {
         LoanType.CONSUMER.name -> R.drawable.ic_shopping_cart
         LoanType.MORTGAGE.name -> R.drawable.ic_home_image
@@ -60,7 +64,7 @@ fun FileRow(fileName: String, onOpen: (String) -> Unit) {
 
         else -> {R.drawable.ic_shopping_cart}
     }
-    val creationDate = LoanDataFiler().getFileCreationDate(fileName, LocalContext.current)
+    val creationDate = getFileCreationDate(fileName, LocalContext.current)
 
     Column(
         modifier = Modifier.fillMaxWidth().padding(horizontal=8.dp)
