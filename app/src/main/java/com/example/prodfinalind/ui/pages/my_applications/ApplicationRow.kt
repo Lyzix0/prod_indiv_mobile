@@ -14,11 +14,17 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Email
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -28,7 +34,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.prodfinalind.R
-import com.example.prodfinalind.data.local.exportFileToUri
 import com.example.prodfinalind.data.local.getFileCreationDate
 import com.example.prodfinalind.data.local.getLoanTypeFromFileName
 import com.example.prodfinalind.domain.LoanType
@@ -38,7 +43,7 @@ import com.example.prodfinalind.ui.theme.LoanHubTypography
 fun ApplicationRow(
     fileName: String, onOpen: (String) -> Unit, modifier: Modifier = Modifier,
     onDelete: () -> Unit,
-    onExport: () -> Unit
+    onExport: (String) -> Unit
 ) {
     val fileNameText = getLoanTypeFromFileName(fileName, LocalContext.current)
     val icon = when (fileNameText?.first) {
@@ -50,6 +55,9 @@ fun ApplicationRow(
         else -> {R.drawable.ic_shopping_cart}
     }
     val creationDate = getFileCreationDate(fileName, LocalContext.current)
+
+    // открыто меню с экспортом файла или нет
+    var expanded by remember { mutableStateOf(false) }
 
     Column(
         modifier = modifier
@@ -80,11 +88,27 @@ fun ApplicationRow(
                 Text(text = creationDate, style = LoanHubTypography.bodySmall, color = Color.Gray)
             }
 
-            // кнопка экспорта
-            IconButton(onClick = onExport,
-                modifier = Modifier.padding(end=14.dp)) {
-                Icon(imageVector = Icons.Default.Email,
-                    tint = Color(0xFF1976D2), contentDescription = "")
+            // меню экспорта
+            Box {
+                IconButton(onClick = { expanded = true }) {
+                    Icon(imageVector = Icons.Default.Email,
+                        tint = Color(0xFF1976D2), contentDescription = "")
+                }
+
+                DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+                    DropdownMenuItem(text = { Text("Сохранить в json") },
+                        onClick = {
+                            expanded = false
+                            onExport("json")
+                        }
+                    )
+                    DropdownMenuItem(text = { Text("Сохранить в csv") },
+                        onClick = {
+                            expanded = false
+                            onExport("csv")
+                        }
+                    )
+                }
             }
 
             // кнопка для удаления (TODO: подтверждение удаления)

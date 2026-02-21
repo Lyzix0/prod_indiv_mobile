@@ -20,7 +20,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.example.prodfinalind.data.local.deleteFile
-import com.example.prodfinalind.data.local.exportFileToUri
+import com.example.prodfinalind.data.local.exportCsvFile
+import com.example.prodfinalind.data.local.exportJsonFile
 import com.example.prodfinalind.data.local.getFileNames
 import com.example.prodfinalind.data.local.readFromUri
 import com.example.prodfinalind.data.local.saveFile
@@ -38,15 +39,27 @@ fun MyApplicationsPage(onOpen: (String) -> Unit) {
 
     var pendingFileName by remember { mutableStateOf<String?>(null) }
 
-    val createDocumentLauncher = rememberLauncherForActivityResult(
+    // лаунчер csv
+    val createCsvLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("text/csv")
-    ) { uri -> uri?.let { destinationUri ->
+    ) { uri ->
+        uri?.let { destinationUri ->
             pendingFileName?.let { fileName ->
-                exportFileToUri(context, fileName, destinationUri)
+                exportCsvFile(context, fileName, destinationUri)
             }
         }
     }
 
+    // лаунчер JSON
+    val createJsonLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("application/json")
+    ) { uri ->
+        uri?.let { destinationUri ->
+            pendingFileName?.let { fileName ->
+                exportJsonFile(context, fileName, destinationUri)
+            }
+        }
+    }
     val openDocumentLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
     ) { uri: Uri? -> uri?.let { selectedUri ->
@@ -78,9 +91,14 @@ fun MyApplicationsPage(onOpen: (String) -> Unit) {
                         ApplicationRow(
                             fileName = fileName,
                             onOpen = onOpen,
-                            onExport = {
+                            onExport = { format ->
                                 pendingFileName = fileName
-                                createDocumentLauncher.launch(fileName.removeSuffix(".csv"))
+
+                                if (format == "json") {
+                                    createJsonLauncher.launch(fileName.replace(".csv", ""))
+                                } else {
+                                    createCsvLauncher.launch(fileName.replace(".csv", ""))
+                                }
                             },
                             onDelete = {
                                 deleteFile(fileName, context)
