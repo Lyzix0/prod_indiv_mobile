@@ -75,6 +75,11 @@ fun LoanApplication(
                     loanField = input, value = formData[input.name] ?: "",
                     onValueChange = {
                         newValue -> formData[input.name] = newValue
+
+                        for (validator in input.validation) {
+                            println(validator.validate(newValue))
+                        }
+
                         if (input.tipType != SuggestionType.NONE) {
                             suggestionsViewModel.loadSuggestions(newValue, input.tipType, input.name)
                         }},
@@ -120,20 +125,28 @@ fun InputRow(
         onValueChange(newText)
     }
 
-    val isFilled = state.text.isNotEmpty()
+    // валидаторы
+    val isValid = remember(state.text) {
+        state.text.isNotEmpty() && loanField.validation.all { validator ->
+            validator.validate(state.text.toString())
+        }
+    }
+
+    LaunchedEffect(state.text) {
+        onValueChange(state.text.toString())
+    }
 
     Column {
         HorizontalDivider(thickness = 1.dp, color = Color.LightGray)
+
         Row(modifier = Modifier.fillMaxWidth().padding(end = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             TextField(
                 state = state,
-                placeholder = { Text(text = loanField.name, style = LoanHubTypography.labelMedium) },
+                placeholder = { Text(text = loanField.name, style = LoanHubTypography.labelMedium)},
                 modifier = Modifier.fillMaxWidth().weight(1f)
-                    .onFocusChanged { focusState -> // меняем при смене фокусировки
-                    isFocused = focusState.isFocused
-                },
+                    .onFocusChanged { isFocused = it.isFocused },
                 textStyle = LoanHubTypography.bodyMedium,
                 lineLimits = TextFieldLineLimits.SingleLine,
                 colors = TextFieldDefaults.colors(
@@ -143,7 +156,9 @@ fun InputRow(
                     unfocusedIndicatorColor = Color.Transparent
                 )
             )
-            DashedScanIcon(isFilled = isFilled)
+
+            // Теперь передаем isValid вместо простого isFilled
+            DashedScanIcon(isValid = isValid)
         }
 
         // ПОКАЗЫВАЕМ ПОДСКАЗКУ, ЕСЛИ ОНА ЕСТЬ и фокус сохранен
@@ -176,19 +191,17 @@ fun InputRow(
 }
 
 @Composable
-fun DashedScanIcon(isFilled: Boolean, modifier: Modifier = Modifier) {
-    // ui сгенерирован нейронкой
-    Box(
-        modifier = modifier.size(44.dp)
-            .background(
-                color = if (isFilled) Color(0xFFE8F5E9) else Color.LightGray,
-                shape = RoundedCornerShape(12.dp)
-            ),
+fun DashedScanIcon(isValid: Boolean, modifier: Modifier = Modifier) {
+    Box(modifier = modifier.size(44.dp)
+            .background(color = if (isValid) Color(0xFFE8F5E9) else Color(0xFFF5F5F5),
+                shape = RoundedCornerShape(12.dp)),
         contentAlignment = Alignment.Center
     ) {
-        if (isFilled) {
-            Icon(imageVector = Icons.Rounded.Check,
-                contentDescription = "Заполнено", tint = Color(0xFF4CAF50),
+        if (isValid) {
+            Icon(
+                imageVector = Icons.Rounded.Check,
+                contentDescription = "Валидация пройдена",
+                tint = Color(0xFF4CAF50),
                 modifier = Modifier.size(24.dp)
             )
         } else {
@@ -198,8 +211,7 @@ fun DashedScanIcon(isFilled: Boolean, modifier: Modifier = Modifier) {
                 val cornerValue = 4.dp.toPx()
 
                 drawRoundRect(
-                    color = Color.Black,
-                    size = Size(size.width, size.height),
+                    color = Color.Gray, size = Size(size.width, size.height),
                     cornerRadius = CornerRadius(cornerValue, cornerValue),
                     style = Stroke(
                         width = strokeWidth,

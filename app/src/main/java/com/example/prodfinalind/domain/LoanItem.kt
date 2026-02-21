@@ -3,6 +3,8 @@ package com.example.prodfinalind.domain
 import androidx.compose.ui.graphics.Color
 import com.example.prodfinalind.R
 import com.example.prodfinalind.data.remote.SuggestionType
+import com.example.prodfinalind.repository.NotEmptyValidator
+import com.example.prodfinalind.repository.Validator
 
 // тип кредита для оформления (экран "кредиты")
 data class LoanItem(
@@ -35,7 +37,8 @@ data class LoanApplicationFile(
 
 data class LoanInput(
     val name: String,
-    val tipType: SuggestionType = SuggestionType.NONE // подсказки пользователю
+    val tipType: SuggestionType = SuggestionType.NONE, // подсказки пользователю
+    val validation: List<Validator> = listOf(NotEmptyValidator()) // валидация полей
 )
 
 data class LoanApplicationPage(

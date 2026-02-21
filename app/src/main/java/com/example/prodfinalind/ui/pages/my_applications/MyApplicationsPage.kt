@@ -42,8 +42,7 @@ fun MyApplicationsPage(onOpen: (String) -> Unit) {
     // лаунчер csv
     val createCsvLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("text/csv")
-    ) { uri ->
-        uri?.let { destinationUri ->
+    ) { uri -> uri?.let { destinationUri ->
             pendingFileName?.let { fileName ->
                 exportCsvFile(context, fileName, destinationUri)
             }
@@ -53,8 +52,7 @@ fun MyApplicationsPage(onOpen: (String) -> Unit) {
     // лаунчер JSON
     val createJsonLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("application/json")
-    ) { uri ->
-        uri?.let { destinationUri ->
+    ) { uri -> uri?.let { destinationUri ->
             pendingFileName?.let { fileName ->
                 exportJsonFile(context, fileName, destinationUri)
             }
@@ -108,10 +106,9 @@ fun MyApplicationsPage(onOpen: (String) -> Unit) {
             }
         }
 
-        Button(
-            onClick = { openDocumentLauncher.launch("*/*") },
-            modifier = Modifier.padding(top = 16.dp, bottom = 8.dp),
-            shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp)
+        Button(onClick = { openDocumentLauncher.launch("*/*") },
+               modifier = Modifier.padding(top = 16.dp, bottom = 8.dp),
+               shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp)
         ) {
             Text("Импортировать файл")
         }
