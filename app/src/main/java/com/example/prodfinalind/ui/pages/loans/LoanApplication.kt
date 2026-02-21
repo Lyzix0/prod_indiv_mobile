@@ -135,7 +135,7 @@ fun InputRow(
             return@LaunchedEffect
         }
 
-        delay(400) // задержка после ввода перед валидацией
+        delay(600) // задержка после ввода перед валидацией
 
         var currentFailed: Validator? = null
         for (validator in loanField.validation) {

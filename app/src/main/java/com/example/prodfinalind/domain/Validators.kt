@@ -3,6 +3,7 @@ package com.example.prodfinalind.domain
 import com.example.prodfinalind.data.remote.ValidationSuggestionType
 import com.example.prodfinalind.repository.RemoteValidator
 import com.example.prodfinalind.repository.RemoteValidatorClient
+import org.json.JSONArray
 
 interface Validator {
     suspend fun validate(line: String): Boolean
@@ -21,9 +22,11 @@ class DigitsOnlyValidator : Validator {
 
 class PhoneNumberValidator : RemoteValidator(RemoteValidatorClient.api) {
     override suspend fun validate(line: String): Boolean {
-        val a = super.fetch(ValidationSuggestionType.PHONE, line)
-        println(a)
-        return true
+        val responseData = super.fetch(ValidationSuggestionType.PHONE, line) ?: return false
+
+        val qc = JSONArray(responseData).getJSONObject(0).getInt("qc")
+
+        return qc == 0 || qc == 7
     }
 
     override fun showUserMessage(line: String): String = "Неправильно набран номер"
