@@ -31,12 +31,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.prodfinalind.data.remote.SuggestionType
+import com.example.prodfinalind.data.remote.TipsSuggestionType
 import com.example.prodfinalind.domain.LoanInput
 import com.example.prodfinalind.domain.LoanFields.getFieldsByType
 import com.example.prodfinalind.domain.LoanType
 import com.example.prodfinalind.domain.LoanViewModel
+import com.example.prodfinalind.domain.Validator
 import com.example.prodfinalind.ui.theme.LoanHubTypography
+import kotlinx.coroutines.delay
 
 @Composable
 fun LoanApplication(
@@ -76,11 +78,7 @@ fun LoanApplication(
                     onValueChange = {
                         newValue -> formData[input.name] = newValue
 
-                        for (validator in input.validation) {
-                            println(validator.validate(newValue))
-                        }
-
-                        if (input.tipType != SuggestionType.NONE) {
+                        if (input.tipType != TipsSuggestionType.NONE) {
                             suggestionsViewModel.loadSuggestions(newValue, input.tipType, input.name)
                         }},
                     suggestion = suggestionsViewModel.suggestions[input.name],
@@ -120,16 +118,36 @@ fun InputRow(
     val state = rememberTextFieldState(initialText = value) // текст
     var isFocused by remember { mutableStateOf(false) } // фокусировка над input
 
-    LaunchedEffect(state.text) {
-        val newText = state.text.toString()
-        onValueChange(newText)
-    }
+    // валидаторы проверка всех
+    var isValid by remember { mutableStateOf(false) }
 
-    // валидаторы
-    val isValid = remember(state.text) {
-        state.text.isNotEmpty() && loanField.validation.all { validator ->
-            validator.validate(state.text.toString())
+    // ошибки валидации текстом
+    var failedValidator by remember { mutableStateOf<Validator?>(null) }
+
+    LaunchedEffect(state.text) {
+        val textString = state.text.toString()
+
+        onValueChange(textString)
+
+        if (textString.isEmpty()) {
+            isValid = false
+            failedValidator = null
+            return@LaunchedEffect
         }
+
+        delay(400) // задержка после ввода перед валидацией
+
+        var currentFailed: Validator? = null
+        for (validator in loanField.validation) {
+            val isOk = validator.validate(textString)
+            if (!isOk) {
+                currentFailed = validator
+                break
+            }
+        }
+
+        failedValidator = currentFailed
+        isValid = currentFailed == null
     }
 
     LaunchedEffect(state.text) {
@@ -159,6 +177,16 @@ fun InputRow(
 
             // Теперь передаем isValid вместо простого isFilled
             DashedScanIcon(isValid = isValid)
+        }
+
+        // показываем ошибку валидации если она есть
+        if (state.text.isNotEmpty() && failedValidator != null) {
+            Text(
+                text = failedValidator!!.showUserMessage(state.text.toString()),
+                color = Color.Red,
+                style = LoanHubTypography.labelSmall,
+                modifier = Modifier.padding(start = 16.dp, top = 4.dp, bottom = 8.dp)
+            )
         }
 
         // ПОКАЗЫВАЕМ ПОДСКАЗКУ, ЕСЛИ ОНА ЕСТЬ и фокус сохранен

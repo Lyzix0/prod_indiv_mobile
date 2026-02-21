@@ -2,9 +2,7 @@ package com.example.prodfinalind.domain
 
 import androidx.compose.ui.graphics.Color
 import com.example.prodfinalind.R
-import com.example.prodfinalind.data.remote.SuggestionType
-import com.example.prodfinalind.repository.NotEmptyValidator
-import com.example.prodfinalind.repository.Validator
+import com.example.prodfinalind.data.remote.TipsSuggestionType
 
 // тип кредита для оформления (экран "кредиты")
 data class LoanItem(
@@ -37,7 +35,7 @@ data class LoanApplicationFile(
 
 data class LoanInput(
     val name: String,
-    val tipType: SuggestionType = SuggestionType.NONE, // подсказки пользователю
+    val tipType: TipsSuggestionType = TipsSuggestionType.NONE, // подсказки пользователю
     val validation: List<Validator> = listOf(NotEmptyValidator()) // валидация полей
 )
 
@@ -53,27 +51,27 @@ data class LoanApplication(
 object LoanFields {
     // --- ОБЩИЕ БЛОКИ ПОЛЕЙ ---
     private val personalInfo = listOf(
-        LoanInput("ФИО", SuggestionType.FIO),
-        LoanInput("Номер мобильного телефона"),
-        LoanInput("Email", SuggestionType.EMAIL)
+        LoanInput("ФИО", TipsSuggestionType.FIO),
+        LoanInput("Номер мобильного телефона", validation=listOf(PhoneNumberValidator())),
+        LoanInput("Email", TipsSuggestionType.EMAIL)
     )
 
     private val passportInfo = listOf(
-        LoanInput("Серия и номер паспорта"),
+        LoanInput("Серия и номер паспорта", validation=listOf(DigitsOnlyValidator())),
         LoanInput("Дата выдачи"),
         LoanInput("Код подразделения"),
         LoanInput("Кем выдан")
     )
 
     private val addressAndSnils = listOf(
-        LoanInput("ИНН"),
-        LoanInput("СНИЛС"),
-        LoanInput("Адрес постоянной регистрации", SuggestionType.ADDRESS)
+        LoanInput("ИНН", validation=listOf(DigitsOnlyValidator())),
+        LoanInput("СНИЛС", validation=listOf(DigitsOnlyValidator())),
+        LoanInput("Адрес постоянной регистрации", TipsSuggestionType.ADDRESS)
     )
 
     private val employmentInfo = listOf(
-        LoanInput("Название организации", SuggestionType.PARTY),
-        LoanInput("ИНН работодателя"),
+        LoanInput("Название организации", TipsSuggestionType.PARTY),
+        LoanInput("ИНН работодателя", validation=listOf(DigitsOnlyValidator())),
         LoanInput("Ежемесячный доход")
     )
 
@@ -83,8 +81,8 @@ object LoanFields {
         LoanApplicationPage("Паспортные данные", passportInfo),
         LoanApplicationPage("Занятость и документы", addressAndSnils + employmentInfo),
         LoanApplicationPage("Параметры кредита", listOf(
-            LoanInput("Желаемая сумма кредита"),
-            LoanInput("Срок (в месяцах)")
+            LoanInput("Желаемая сумма кредита", validation=listOf(DigitsOnlyValidator())),
+            LoanInput("Срок (в месяцах)", validation=listOf(DigitsOnlyValidator()))
         ))
     ))
 
@@ -102,7 +100,7 @@ object LoanFields {
         LoanApplicationPage("Паспорт", passportInfo),
         LoanApplicationPage("Работа и налоги", addressAndSnils + employmentInfo),
         LoanApplicationPage("Объект недвижимости", listOf(
-            LoanInput("Адрес объекта недвижимости", SuggestionType.ADDRESS),
+            LoanInput("Адрес объекта недвижимости", TipsSuggestionType.ADDRESS),
             LoanInput("Стоимость недвижимости"),
             LoanInput("Первоначальный взнос"),
             LoanInput("Срок ипотеки (лет)")

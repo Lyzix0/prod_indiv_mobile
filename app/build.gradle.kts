@@ -49,7 +49,10 @@ android {
 
     defaultConfig {
         val apiKey = secretProperties.getProperty("DADATA_API_KEY") ?: ""
+        val secretKey = secretProperties.getProperty("DADATA_SECRET_KEY") ?: ""
+
         buildConfigField("String", "DADATA_API_KEY", "\"$apiKey\"")
+        buildConfigField("String", "DADATA_SECRET_KEY", "\"$secretKey\"")
     }
 }
 
