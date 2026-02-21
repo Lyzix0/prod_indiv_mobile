@@ -37,9 +37,6 @@ fun LoansPage(onOpen: (LoanType) -> Unit) {
             Text("Кредиты", style = LoanHubTypography.titleLarge,
                 modifier = Modifier.padding(bottom = 24.dp))
 
-            Text("Выберите кредит", style = LoanHubTypography.titleSmall,
-                modifier = Modifier.padding(bottom = 16.dp))
-
             Column {
                 for (x in loans) {
                     LoanRow(x, onOpen)

@@ -14,7 +14,7 @@ fun saveFile(application: LoanApplicationFile, context: Context) {
     // по дефолту файл загружается в кеш в csv формате
     val file = File.createTempFile(application.loanType.name, ".csv", context.cacheDir)
 
-    var fileData = "Тип кредита;${application.loanType.name}\n"
+    var fileData = "loanType;${application.loanType.name}\n"
     for (x in application.data) {
         fileData += "${x.key};${x.value}\n"
     }

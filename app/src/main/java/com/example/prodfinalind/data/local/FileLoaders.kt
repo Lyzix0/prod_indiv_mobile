@@ -20,8 +20,18 @@ fun readFromUri(context: Context, uri: Uri): LoanApplicationFile? {
             }
         }
 
+        // csv или json
+        val typeString = context.contentResolver.getType(uri)
+        val type = when (typeString) {
+            "application/json" -> FileDataType.JSON
+            "text/csv" -> FileDataType.CSV
+            else -> FileDataType.CSV
+        }
+
         context.contentResolver.openInputStream(uri)?.use { inputStream ->
-            inputStream.bufferedReader(Charsets.UTF_8).use { loanApplicationFileFromString(it.readText()) }
+            inputStream.bufferedReader(Charsets.UTF_8).use {
+                loanApplicationFileFromString(it.readText(), type)
+            }
         }
     } catch (e: Exception) {
         e.printStackTrace()
@@ -30,28 +40,62 @@ fun readFromUri(context: Context, uri: Uri): LoanApplicationFile? {
 }
 
 // преобразует данные из файла в LoanApplicationFile
-private fun loanApplicationFileFromString(data: String): LoanApplicationFile? {
+
+enum class FileDataType {
+    CSV, JSON
+}
+private fun loanApplicationFileFromString(data: String, dataType: FileDataType = FileDataType.CSV): LoanApplicationFile? {
     try {
-        val lines = data.lines().filter { it.isNotBlank() }
-        if (lines.isEmpty()) return null
-
-        val loanTypeName = lines[0].split(";")[1].trim()
-        val loanType = LoanType.valueOf(loanTypeName)
-
-        val dataMap = mutableMapOf<String, String>()
-
-        for (i in 1 until lines.size) {
-            val parts = lines[i].split(";")
-            val key = parts[0].trim()
-            val value = parts[1].trim()
-            dataMap[key] = value
+        // читаем из csv
+        return when (dataType) {
+            FileDataType.CSV -> readFromCsv(data)
+            FileDataType.JSON -> readFromJson(data)
         }
-
-        return LoanApplicationFile(loanType = loanType, data = dataMap)
     } catch (e: Exception) {
         e.printStackTrace()
         return null
     }
+}
+
+private fun readFromJson(data: String): LoanApplicationFile? {
+    return try {
+        val jsonObject = JSONObject(data)
+
+        val loanTypeName = jsonObject.getString("loanType")
+        val loanType = LoanType.valueOf(loanTypeName)
+
+        val dataMap = mutableMapOf<String, String>()
+
+        val keys = jsonObject.keys()
+        while (keys.hasNext()) {
+            val key = keys.next()
+            val value = jsonObject.getString(key)
+            dataMap[key] = value
+        }
+
+        LoanApplicationFile(loanType = loanType, data = dataMap)
+    } catch (e: Exception) {
+        e.printStackTrace()
+        null
+    }
+}
+
+private fun readFromCsv(data: String): LoanApplicationFile? {
+    val lines = data.lines().filter { it.isNotBlank() }
+    if (lines.isEmpty()) return null
+
+    val loanTypeName = lines[0].split(";")[1].trim()
+    val loanType = LoanType.valueOf(loanTypeName)
+
+    val dataMap = mutableMapOf<String, String>()
+
+    for (i in 1 until lines.size) {
+        val parts = lines[i].split(";")
+        val key = parts[0].trim()
+        val value = parts[1].trim()
+        dataMap[key] = value
+    }
+    return LoanApplicationFile(loanType = loanType, data = dataMap)
 }
 
 

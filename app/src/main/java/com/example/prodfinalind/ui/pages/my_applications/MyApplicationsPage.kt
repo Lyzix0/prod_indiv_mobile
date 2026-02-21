@@ -75,10 +75,7 @@ fun MyApplicationsPage(onOpen: (String) -> Unit) {
 
     Column(modifier = Modifier.fillMaxSize()) {
         Text(text = "Мои заявки", style = LoanHubTypography.titleLarge,
-            modifier = Modifier.padding(bottom = 8.dp))
-
-        Text(text = "Список документов", style = LoanHubTypography.titleSmall,
-            modifier = Modifier.padding(bottom = 24.dp), color = Color.Gray)
+            modifier = Modifier.padding(bottom = 24.dp))
 
         Box(modifier = Modifier.weight(1f)) {
             if (files.isEmpty()) {
