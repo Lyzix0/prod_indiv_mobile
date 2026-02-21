@@ -49,3 +49,10 @@ fun getFileCreationDate(filename: String, context: Context): String {
 
     return sdf.format(creationTime)
 }
+
+fun deleteFile(filename: String, context: Context) {
+    val file = File(context.cacheDir, filename)
+    if (file.exists()) {
+        file.delete()
+    }
+}

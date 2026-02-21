@@ -3,13 +3,18 @@ package com.example.prodfinalind.ui.pages.my_applications
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -19,6 +24,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.prodfinalind.R
+import com.example.prodfinalind.data.local.deleteFile
 import com.example.prodfinalind.data.local.getFileCreationDate
 import com.example.prodfinalind.data.local.getFileNames
 import com.example.prodfinalind.data.local.getLoanTypeFromFileName
@@ -28,33 +34,50 @@ import com.example.prodfinalind.ui.theme.LoanHubTypography
 @Composable
 fun MyApplicationsPage(onOpen: (String) -> Unit) {
     val context = LocalContext.current
-    val files = getFileNames(context)
 
-    Column(
-        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())
-    ) {
-        Text(text = "Мои заявки", style = LoanHubTypography.titleLarge,
-            modifier = Modifier.padding(bottom = 8.dp))
+    val files = remember {
+        mutableStateListOf<String>().apply {
+            addAll(getFileNames(context))
+        }
+    }
 
-        Text(text = "Список документов", style = LoanHubTypography.titleSmall,
-            modifier = Modifier.padding(bottom = 24.dp), color = Color.Gray)
+    LazyColumn(modifier = Modifier.fillMaxSize()) {
+        item {
+            Text(text = "Мои заявки", style = LoanHubTypography.titleLarge,
+                modifier = Modifier.padding(start = 16.dp, top = 16.dp, bottom = 8.dp))
+        }
+
+        item {
+            Text(text = "Список документов", style = LoanHubTypography.titleSmall,
+                modifier = Modifier.padding(start = 16.dp, bottom = 24.dp), color = Color.Gray)
+        }
 
         if (files.isEmpty()) {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text("Список пуст", color = Color.Gray)
+            item {
+                Box(modifier = Modifier.fillParentMaxSize(), contentAlignment = Alignment.Center) {
+                    Text("Список пуст", color = Color.Gray)
+                }
             }
         } else {
-            Column(modifier = Modifier.fillMaxWidth()) {
-                for (fileName in files) {
-                    FileRow(fileName, onOpen)
-                }
+            // items с указанием ключа для анимации
+            items(items = files, key = { it }) { fileName ->
+                FileRow(
+                    fileName = fileName, onOpen = onOpen,
+                    onDelete = {
+                        deleteFile(fileName, context)
+                        files.remove(fileName)
+                    }, modifier = Modifier.animateItem()
+                )
             }
         }
     }
 }
 
 @Composable
-fun FileRow(fileName: String, onOpen: (String) -> Unit) {
+fun FileRow(
+    fileName: String, onOpen: (String) -> Unit,
+    onDelete: () -> Unit, modifier: Modifier = Modifier
+) {
     val fileNameText = getLoanTypeFromFileName(fileName)
     val icon = when (fileNameText?.first) {
         LoanType.CONSUMER.name -> R.drawable.ic_shopping_cart
@@ -67,16 +90,17 @@ fun FileRow(fileName: String, onOpen: (String) -> Unit) {
     val creationDate = getFileCreationDate(fileName, LocalContext.current)
 
     Column(
-        modifier = Modifier.fillMaxWidth().padding(horizontal=8.dp)
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 8.dp)
             .clickable { onOpen(fileName) }
     ) {
         Row(modifier = Modifier.padding(vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(modifier = Modifier.size(56.dp)
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(Color(0xFFE3F2FD)),
-                contentAlignment = Alignment.Center
+            Box(modifier = Modifier
+                .size(56.dp).clip(RoundedCornerShape(16.dp))
+                .background(Color(0xFFE3F2FD)), contentAlignment = Alignment.Center
             ) {
                 Icon(painter = painterResource(id = icon),
                     contentDescription = null, tint = Color(0xFF1976D2),
@@ -85,13 +109,21 @@ fun FileRow(fileName: String, onOpen: (String) -> Unit) {
             }
             Spacer(modifier = Modifier.width(16.dp))
 
-            Column {
+            Column(modifier = Modifier.weight(1f)) {
                 Text(text = fileNameText?.second ?: "Заявка", fontSize = 17.sp,
                     style = LoanHubTypography.bodyMedium, color = Color(0xFF212121),
                     modifier = Modifier.padding(bottom = 4.dp)
                 )
 
                 Text(text = creationDate, style = LoanHubTypography.bodySmall, color = Color.Gray)
+            }
+
+            IconButton(onClick = onDelete){
+                Icon(
+                    imageVector = Icons.Default.Delete,
+                    tint = Color(0xFFE57373),
+                    contentDescription = "",
+                )
             }
         }
 
