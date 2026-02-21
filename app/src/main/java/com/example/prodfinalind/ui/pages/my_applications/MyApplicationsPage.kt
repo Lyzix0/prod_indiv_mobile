@@ -1,5 +1,8 @@
 package com.example.prodfinalind.ui.pages.my_applications
 
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -8,6 +11,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -28,6 +32,8 @@ import com.example.prodfinalind.data.local.deleteFile
 import com.example.prodfinalind.data.local.getFileCreationDate
 import com.example.prodfinalind.data.local.getFileNames
 import com.example.prodfinalind.data.local.getLoanTypeFromFileName
+import com.example.prodfinalind.data.local.readCsvFromUri
+import com.example.prodfinalind.data.local.saveFile
 import com.example.prodfinalind.domain.LoanType
 import com.example.prodfinalind.ui.theme.LoanHubTypography
 
@@ -41,15 +47,24 @@ fun MyApplicationsPage(onOpen: (String) -> Unit) {
         }
     }
 
+    // открываем файловый менеджер
+    val filePickerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.GetContent()
+    ) { uri: Uri? -> uri?.let { selectedUri ->
+            val fileData = readCsvFromUri(context, selectedUri)
+            saveFile("APPLICATION", fileData?: "", context)
+        }
+    }
+
     LazyColumn(modifier = Modifier.fillMaxSize()) {
         item {
             Text(text = "Мои заявки", style = LoanHubTypography.titleLarge,
-                modifier = Modifier.padding(start = 16.dp, top = 16.dp, bottom = 8.dp))
+                modifier = Modifier.padding(bottom = 8.dp))
         }
 
         item {
             Text(text = "Список документов", style = LoanHubTypography.titleSmall,
-                modifier = Modifier.padding(start = 16.dp, bottom = 24.dp), color = Color.Gray)
+                modifier = Modifier.padding(bottom = 24.dp), color = Color.Gray)
         }
 
         if (files.isEmpty()) {
@@ -68,6 +83,11 @@ fun MyApplicationsPage(onOpen: (String) -> Unit) {
                         files.remove(fileName)
                     }, modifier = Modifier.animateItem()
                 )
+            }
+        }
+        item {
+            Button(onClick = { filePickerLauncher.launch("*/*") }) {
+                Text("Выбрать файл")
             }
         }
     }
@@ -119,11 +139,8 @@ fun FileRow(
             }
 
             IconButton(onClick = onDelete){
-                Icon(
-                    imageVector = Icons.Default.Delete,
-                    tint = Color(0xFFE57373),
-                    contentDescription = "",
-                )
+                Icon(imageVector = Icons.Default.Delete,
+                    tint = Color(0xFFE57373), contentDescription = "",)
             }
         }
 
