@@ -9,10 +9,11 @@ import java.util.Locale
 
 // Класс для работы с файлами заявок по кредиту.
 // Они загружаются файлами в кеш и недоступны другим приложениям (мне известна такая информация)
-fun saveFile(filename: String, data: String, context: Context) {
-    val file = File.createTempFile(filename, null, context.cacheDir)
+fun saveFile(loanType: LoanType, data: String, context: Context) {
+    val file = File.createTempFile(loanType.displayName, null, context.cacheDir)
 
-    file.writeText(data)
+    val fileData = "Тип кредита;${loanType.name}\n$data"
+    file.writeText(fileData)
 }
 
 fun getFileNames(context: Context): List<String> {
@@ -30,14 +31,20 @@ fun getFileData(filename: String, context: Context): String? {
     }
 }
 
-fun getLoanTypeFromFileName(filename: String): Pair<String, String>? {
-    // возвращает название на английском (название enum) и на русском
-    for (x in LoanType.entries) {
-        if (filename.startsWith(x.name)) {
-            return Pair(x.name, x.displayName)
-        }
+fun getLoanTypeFromFileName(filename: String, context: Context): Pair<String, String>? {
+    val file = File(context.cacheDir, filename)
+    if (!file.exists()) return null
+
+    return try {
+        val firstLine = file.bufferedReader().use { it.readLine() }
+        val loanTypeName = firstLine.split(";")[1]
+
+        val loanTypeEnum = LoanType.valueOf(loanTypeName)
+        Pair(loanTypeEnum.name, loanTypeEnum.displayName)
+    } catch (e: Exception) {
+        e.printStackTrace()
+        null
     }
-    return null
 }
 
 fun getFileCreationDate(filename: String, context: Context): String {

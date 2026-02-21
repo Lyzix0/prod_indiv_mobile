@@ -117,7 +117,7 @@ fun LoanNavigation(viewModel: LoanViewModel = viewModel()) {
                     formData.forEach { (key, value) ->
                         data += "$key;$value\n"
                     }
-                    saveFile(loanType.name, data, context)
+                    saveFile(loanType, data, context)
 
                     navController.navigate(LoansScreen.Loans.route) {
                         popUpTo(LoansScreen.Loans.route) { inclusive = true }

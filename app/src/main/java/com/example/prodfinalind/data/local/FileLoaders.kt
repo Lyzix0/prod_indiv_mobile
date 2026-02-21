@@ -2,6 +2,7 @@ package com.example.prodfinalind.data.local
 
 import android.content.Context
 import android.net.Uri
+import java.io.File
 
 
 fun readCsvFromUri(context: Context, uri: Uri): String? {
@@ -19,5 +20,22 @@ fun readCsvFromUri(context: Context, uri: Uri): String? {
     } catch (e: Exception) {
         e.printStackTrace()
         null
+    }
+}
+
+
+// сохранить файл
+fun exportFileToUri(context: Context, cacheFileName: String, destinationUri: Uri) {
+    try {
+        val cacheFile = File(context.cacheDir, cacheFileName)
+        if (!cacheFile.exists()) return
+
+        context.contentResolver.openOutputStream(destinationUri)?.use { outputStream ->
+            cacheFile.inputStream().use { inputStream ->
+                inputStream.copyTo(outputStream)
+            }
+        }
+    } catch (e: Exception) {
+        e.printStackTrace()
     }
 }
