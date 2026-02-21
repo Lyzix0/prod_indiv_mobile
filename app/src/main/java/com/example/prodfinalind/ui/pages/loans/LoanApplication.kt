@@ -31,9 +31,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.prodfinalind.data.local.LoanFields.getFieldsByType
 import com.example.prodfinalind.data.remote.TipsSuggestionType
 import com.example.prodfinalind.domain.LoanInput
-import com.example.prodfinalind.domain.LoanFields.getFieldsByType
 import com.example.prodfinalind.domain.LoanType
 import com.example.prodfinalind.domain.LoanViewModel
 import com.example.prodfinalind.domain.Validator

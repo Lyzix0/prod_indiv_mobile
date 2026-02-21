@@ -4,9 +4,10 @@ import com.example.prodfinalind.BuildConfig
 import com.example.prodfinalind.data.remote.RemoteValidatorApi
 import com.example.prodfinalind.data.remote.ValidationSuggestionType
 import com.example.prodfinalind.domain.Validator
+import org.json.JSONArray
 
-abstract class RemoteValidator(private val api: RemoteValidatorApi): Validator {
-    suspend fun fetch(type: ValidationSuggestionType, query: String): String? {
+abstract class RemoteValidator(private val api: RemoteValidatorApi) : Validator {
+    suspend fun fetch(type: ValidationSuggestionType, query: String): Int? {
         try {
             val response = api.getData(
                 type = type.path,
@@ -17,8 +18,9 @@ abstract class RemoteValidator(private val api: RemoteValidatorApi): Validator {
 
             return if (response.isSuccessful) {
                 val json = response.body()?.string()
-                println("Response JSON: $json")
-                json
+                val qc = JSONArray(json).getJSONObject(0).getInt("qc")
+
+                return qc
             } else {
                 println("Error Code: ${response.code()}")
                 null

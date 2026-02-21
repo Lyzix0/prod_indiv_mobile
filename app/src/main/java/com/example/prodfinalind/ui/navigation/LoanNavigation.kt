@@ -9,12 +9,12 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.example.prodfinalind.domain.LoanFields.getFieldsByType
 import com.example.prodfinalind.domain.LoanType
 import com.example.prodfinalind.ui.pages.loans.LoanApplication
 import com.example.prodfinalind.ui.pages.loans.LoansPage
 import com.example.prodfinalind.ui.pages.loans.ShowLoanConfirm
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.prodfinalind.data.local.LoanFields.getFieldsByType
 import com.example.prodfinalind.data.local.saveFile
 import com.example.prodfinalind.domain.LoanApplicationFile
 import com.example.prodfinalind.domain.LoanViewModel

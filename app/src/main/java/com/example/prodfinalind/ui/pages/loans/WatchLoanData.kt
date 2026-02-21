@@ -7,12 +7,12 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.prodfinalind.domain.LoanFields.getFieldsByType
+import com.example.prodfinalind.data.local.LoanFields.getFieldsByType
 import com.example.prodfinalind.domain.LoanType
 import com.example.prodfinalind.ui.theme.LoanHubTypography
 import com.example.prodfinalind.ui.theme.ShowTableData
 
-// экран чтобы смотреть данные по кредитный заявке (и подтвердить лол)
+// экран чтобы смотреть данные по кредитный заявке (и подтвердить)
 @Composable
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 fun ShowLoanConfirm(
