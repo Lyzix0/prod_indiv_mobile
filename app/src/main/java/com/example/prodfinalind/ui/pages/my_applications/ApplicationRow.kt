@@ -36,8 +36,8 @@ import com.example.prodfinalind.ui.theme.LoanHubTypography
 
 @Composable
 fun ApplicationRow(
-    fileName: String, onOpen: (String) -> Unit,
-    onDelete: () -> Unit, modifier: Modifier = Modifier,
+    fileName: String, onOpen: (String) -> Unit, modifier: Modifier = Modifier,
+    onDelete: () -> Unit,
     onExport: () -> Unit
 ) {
     val fileNameText = getLoanTypeFromFileName(fileName, LocalContext.current)

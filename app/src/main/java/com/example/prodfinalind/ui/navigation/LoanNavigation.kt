@@ -16,6 +16,7 @@ import com.example.prodfinalind.ui.pages.loans.LoansPage
 import com.example.prodfinalind.ui.pages.loans.ShowLoanConfirm
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.prodfinalind.data.local.saveFile
+import com.example.prodfinalind.domain.LoanApplicationFile
 import com.example.prodfinalind.domain.LoanViewModel
 
 
@@ -113,11 +114,7 @@ fun LoanNavigation(viewModel: LoanViewModel = viewModel()) {
                 loanType = loanType,
                 formData = formData,
                 onConfirm = {
-                    var data = ""
-                    formData.forEach { (key, value) ->
-                        data += "$key;$value\n"
-                    }
-                    saveFile(loanType, data, context)
+                    saveFile(LoanApplicationFile(loanType, formData.toMap()), context)
 
                     navController.navigate(LoansScreen.Loans.route) {
                         popUpTo(LoansScreen.Loans.route) { inclusive = true }

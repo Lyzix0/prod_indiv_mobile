@@ -28,6 +28,11 @@ val loans = listOf(
         Color(0xFFFFB300), "До 120 дней без процентов")
 )
 
+data class LoanApplicationFile(
+    val loanType: LoanType,
+    val data: Map<String, String>
+)
+
 data class LoanInput(
     val name: String,
     val tipType: SuggestionType = SuggestionType.NONE // подсказки пользователю

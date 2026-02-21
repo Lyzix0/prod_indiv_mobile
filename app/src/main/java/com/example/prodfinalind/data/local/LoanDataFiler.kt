@@ -1,6 +1,8 @@
 package com.example.prodfinalind.data.local
 
 import android.content.Context
+import com.example.prodfinalind.domain.LoanApplication
+import com.example.prodfinalind.domain.LoanApplicationFile
 import com.example.prodfinalind.domain.LoanType
 import java.io.File
 import java.text.SimpleDateFormat
@@ -9,10 +11,13 @@ import java.util.Locale
 
 // Класс для работы с файлами заявок по кредиту.
 // Они загружаются файлами в кеш и недоступны другим приложениям (мне известна такая информация)
-fun saveFile(loanType: LoanType, data: String, context: Context) {
-    val file = File.createTempFile(loanType.displayName, null, context.cacheDir)
+fun saveFile(application: LoanApplicationFile, context: Context) {
+    val file = File.createTempFile(application.loanType.name, null, context.cacheDir)
 
-    val fileData = "Тип кредита;${loanType.name}\n$data"
+    var fileData = "Тип кредита;${application.loanType.name}\n"
+    for (x in application.data) {
+        fileData += "${x.key};${x.value}\n"
+    }
     file.writeText(fileData)
 }
 

@@ -22,9 +22,8 @@ import androidx.compose.ui.unit.dp
 import com.example.prodfinalind.data.local.deleteFile
 import com.example.prodfinalind.data.local.exportFileToUri
 import com.example.prodfinalind.data.local.getFileNames
-import com.example.prodfinalind.data.local.readCsvFromUri
+import com.example.prodfinalind.data.local.readFromUri
 import com.example.prodfinalind.data.local.saveFile
-import com.example.prodfinalind.domain.LoanType
 import com.example.prodfinalind.ui.theme.LoanHubTypography
 
 @Composable
@@ -37,10 +36,8 @@ fun MyApplicationsPage(onOpen: (String) -> Unit) {
         }
     }
 
-    // храним имя файла, который пользователь хочет сохранить
     var pendingFileName by remember { mutableStateOf<String?>(null) }
 
-    // файловый менеджер для сохранения заявки
     val createDocumentLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("text/csv")
     ) { uri -> uri?.let { destinationUri ->
@@ -50,52 +47,58 @@ fun MyApplicationsPage(onOpen: (String) -> Unit) {
         }
     }
 
-    // открываем файловый менеджер (по кнопке выбора файла)
     val openDocumentLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
     ) { uri: Uri? -> uri?.let { selectedUri ->
-            val fileData = readCsvFromUri(context, selectedUri)
-            saveFile(LoanType.CREDIT_CARD, fileData?: "", context)
+            val fileData = readFromUri(context, selectedUri)
+            if (fileData != null) {
+                saveFile(fileData, context)
+
+                files.clear()
+                files.addAll(getFileNames(context))
+            }
         }
     }
 
-    LazyColumn(modifier = Modifier.fillMaxSize()) {
-        item {
-            Text(text = "Мои заявки", style = LoanHubTypography.titleLarge,
-                modifier = Modifier.padding(bottom = 8.dp))
-        }
+    Column(modifier = Modifier.fillMaxSize()) {
+        Text(text = "Мои заявки", style = LoanHubTypography.titleLarge,
+            modifier = Modifier.padding(bottom = 8.dp))
 
-        item {
-            Text(text = "Список документов", style = LoanHubTypography.titleSmall,
-                modifier = Modifier.padding(bottom = 24.dp), color = Color.Gray)
-        }
+        Text(text = "Список документов", style = LoanHubTypography.titleSmall,
+            modifier = Modifier.padding(bottom = 24.dp), color = Color.Gray)
 
-        if (files.isEmpty()) {
-            item {
-                Box(contentAlignment = Alignment.Center) {
+        Box(modifier = Modifier.weight(1f)) {
+            if (files.isEmpty()) {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text("Список пуст", color = Color.Gray)
                 }
-            }
-        } else {
-            // items с указанием ключа для анимации
-            items(items = files, key = { it }) { fileName ->
-                ApplicationRow(
-                    fileName = fileName, onOpen = onOpen,
-                    onExport = {
-                        pendingFileName = fileName
-                        createDocumentLauncher.launch(fileName)
-                    },
-                    onDelete = {
-                        deleteFile(fileName, context)
-                        files.remove(fileName)
-                    }, modifier = Modifier.animateItem()
-                )
+            } else {
+                LazyColumn(modifier = Modifier.fillMaxSize()) {
+                    items(items = files, key = { it }) { fileName ->
+                        ApplicationRow(
+                            fileName = fileName,
+                            onOpen = onOpen,
+                            onExport = {
+                                pendingFileName = fileName
+                                createDocumentLauncher.launch(fileName.removeSuffix(".csv"))
+                            },
+                            onDelete = {
+                                deleteFile(fileName, context)
+                                files.remove(fileName)
+                            },
+                            modifier = Modifier.animateItem()
+                        )
+                    }
+                }
             }
         }
-        item {
-            Button(onClick = { openDocumentLauncher.launch("*/*") }) {
-                Text("Выбрать файл")
-            }
+
+        Button(
+            onClick = { openDocumentLauncher.launch("*/*") },
+            modifier = Modifier.padding(top = 16.dp, bottom = 8.dp),
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp)
+        ) {
+            Text("Импортировать файл")
         }
     }
 }
