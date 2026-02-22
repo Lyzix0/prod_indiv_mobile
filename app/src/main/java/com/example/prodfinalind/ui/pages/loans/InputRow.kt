@@ -173,7 +173,7 @@ fun InputRow(
 
 @Composable
 fun DashedScanIcon(isValid: Boolean, modifier: Modifier = Modifier) {
-    Box(modifier = modifier.size(40.dp).padding(bottom = 4.dp, end = 6.dp)
+    Box(modifier = modifier.size(44.dp).padding(bottom = 8.dp, end = 6.dp)
         .background(color = if (isValid) Color(0xFFE8F5E9) else Color(0xFFF5F5F5),
             shape = RoundedCornerShape(12.dp)),
         contentAlignment = Alignment.Center

@@ -1,5 +1,6 @@
 package com.example.prodfinalind.ui.pages.loans
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -14,6 +15,7 @@ import com.example.prodfinalind.data.local.LoanFields.getFieldsByType
 import com.example.prodfinalind.data.remote.TipsSuggestionType
 import com.example.prodfinalind.domain.LoanType
 import com.example.prodfinalind.domain.LoanViewModel
+import com.example.prodfinalind.ui.theme.ApplicationNavigationButtons
 import com.example.prodfinalind.ui.theme.LoanHubTypography
 
 @Composable
@@ -25,9 +27,14 @@ fun LoanApplication(
     // подсказочки
     val suggestionsViewModel: LoanViewModel = viewModel()
 
-    val pages = getFieldsByType(loanType).pages
-    val currentPage = pages.getOrNull(pageNumber)
+    val allPages = getFieldsByType(loanType).pages
+    val currentPage = allPages.getOrNull(pageNumber)
+    val totalPages = allPages.size
+
     Column(modifier = Modifier.fillMaxSize()) {
+        // прогресс по заполнению заявки
+        StepProgressBar(currentStep = pageNumber, totalSteps = totalPages)
+
         Column(
             Modifier
                 .padding(bottom = 50.dp)
@@ -64,23 +71,23 @@ fun LoanApplication(
             Spacer(Modifier.height(20.dp))
         }
 
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(end=26.dp, start=26.dp, bottom=10.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            // назад
-            OutlinedButton(onClick = onBackPage, modifier = Modifier.weight(0.3f)) {
-                Text(text = "<-")
-            }
+        ApplicationNavigationButtons(onBackPage, onNextPage)
+    }
+}
 
-            // кнопка пролжения
-            Button(
-                onClick = { onNextPage() },
-                modifier = Modifier.weight(1f),
-                shape = RoundedCornerShape(12.dp)
-            ) {
-                Text("Продолжить")
-            }
+@Composable
+fun StepProgressBar(currentStep: Int, totalSteps: Int) {
+    Row(modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp, start = 2.dp, end = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        for (i in 0 until totalSteps) {
+            val isActive = i == currentStep
+            Box(modifier = Modifier.height(4.dp).weight(1f)
+                    .background(
+                        color = if (isActive) Color.Black else Color(0xFFE0E0E0),
+                        shape = RoundedCornerShape(4.dp)
+                    )
+            )
         }
     }
 }
