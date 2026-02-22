@@ -71,7 +71,7 @@ fun LoanApplication(
             Spacer(Modifier.height(20.dp))
         }
 
-        ApplicationNavigationButtons(onBackPage, onNextPage)
+        ApplicationNavigationButtons(onBackPage, onNextPage, "Продолжить")
     }
 }
 

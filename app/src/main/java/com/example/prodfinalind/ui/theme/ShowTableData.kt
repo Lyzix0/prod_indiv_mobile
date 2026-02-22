@@ -10,8 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -26,8 +24,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun ShowTableData(formData: Map<String, String>) {
     Column(
-        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState())
-            .border(1.dp, Color.LightGray)
+        modifier = Modifier.fillMaxWidth().border(1.dp, Color.LightGray)
     ) {
         Row(modifier = Modifier.fillMaxWidth()
                 .background(Color.LightGray.copy(alpha = 0.2f)).padding(8.dp)

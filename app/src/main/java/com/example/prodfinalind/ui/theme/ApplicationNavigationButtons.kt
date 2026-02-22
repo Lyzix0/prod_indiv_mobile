@@ -22,7 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun ApplicationNavigationButtons(onBackPage: () -> Unit, onNextPage: () -> Unit) {
+fun ApplicationNavigationButtons(onBackPage: () -> Unit, onNextPage: () -> Unit, buttonName: String) {
     Row(modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp, start = 4.dp, end = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -51,7 +51,7 @@ fun ApplicationNavigationButtons(onBackPage: () -> Unit, onNextPage: () -> Unit)
             ),
             elevation = ButtonDefaults.buttonElevation(defaultElevation = 2.dp)
         ) {
-            Text(text = "Продолжить",
+            Text(text = buttonName,
                 style = LoanHubTypography.bodyLarge.copy(fontWeight = FontWeight.Bold))
         }
     }

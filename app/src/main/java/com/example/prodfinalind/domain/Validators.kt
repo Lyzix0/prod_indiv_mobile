@@ -55,3 +55,48 @@ class CarNameValidator : RemoteValidator(RemoteValidatorClient.api) {
 
     override fun showUserMessage(line: String): String = "Марка или модель не распознаны"
 }
+
+class FioValidator : Validator {
+    // НАВАЙБКОЖЕНО
+    // Регулярное выражение:
+    // ^[А-ЯЁ] - начинается с заглавной русской буквы
+    // [а-яё]+ - далее строчные русские буквы
+    // (-[А-ЯЁ][а-яё]+)* - опционально дефис и вторая часть с большой буквы (для двойных имен)
+    private val namePartRegex = Regex("^[А-ЯЁ][а-яё]+(-[А-ЯЁ][а-яё]+)*$")
+
+    override suspend fun validate(line: String): Boolean {
+        val parts = line.trim().split(Regex("\\s+")) // Разделяем по пробелам
+
+        // В ФИО должно быть 2 или 3 слова (иногда до 5, если сложные фамилии)
+        if (parts.size !in 2..5) return false
+
+        // Каждая часть должна соответствовать регулярке
+        return parts.all { it.matches(namePartRegex) }
+    }
+
+    override fun showUserMessage(line: String): String {
+        val trimmed = line.trim()
+        val parts = trimmed.split(Regex("\\s+"))
+
+        if (parts.size < 2) {
+            return "Введите как минимум Фамилию и Имя"
+        }
+
+        for (part in parts) {
+            if (part.any { it.isDigit() }) {
+                return "ФИО не может содержать цифры"
+            }
+            if (!part.matches(Regex("^[А-ЯЁа-яё-]+$"))) {
+                return "Используйте только русские буквы"
+            }
+            if (part.firstOrNull()?.isLowerCase() == true) {
+                return "Каждое слово должно начинаться с заглавной буквы"
+            }
+            if (!part.matches(namePartRegex)) {
+                return "Проверьте правильность написания: $part"
+            }
+        }
+
+        return "Некорректный формат ФИО"
+    }
+}
