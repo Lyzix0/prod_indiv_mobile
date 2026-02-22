@@ -9,7 +9,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.prodfinalind.data.local.LoanFields.getFieldsByType
+import com.example.prodfinalind.domain.Currency
 import com.example.prodfinalind.domain.LoanType
+import com.example.prodfinalind.domain.LoanViewModel
 import com.example.prodfinalind.ui.theme.ApplicationNavigationButtons
 import com.example.prodfinalind.ui.theme.LoanHubTypography
 import com.example.prodfinalind.ui.theme.ShowTableData
@@ -18,17 +20,28 @@ import com.example.prodfinalind.ui.theme.ShowTableData
 @Composable
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 fun ShowLoanConfirm(
-    loanType: LoanType, formData: Map<String, String>,
+    loanType: LoanType, viewModel: LoanViewModel,
     onConfirm: () -> Unit, onBack: () -> Unit
 ) {
     val allFields = getFieldsByType(loanType).pages.flatMap { it.inputs }
 
     // преобразует данные в формат хеш таблицы
-    val dataMap = allFields.associate { field -> field.name to (formData[field.name] ?: "—") }
+    val dataMap = allFields.associate { field ->
+        val textValue = viewModel.formData[field.name].takeIf { !it.isNullOrEmpty() } ?: "—"
+
+        val displayValue = if (field.isCurrency) {
+            val currency = viewModel.formCurrency[field.name] ?: Currency.USD
+            "$textValue ${currency.symbol}"
+        } else textValue
+
+        field.name to displayValue
+    }
+
 
     Scaffold(
         bottomBar = {
-            ApplicationNavigationButtons(onBack, onConfirm, "Отправить")
+            ApplicationNavigationButtons(onBack, onConfirm,
+                "Отправить")
         }
     ) {
         Column(

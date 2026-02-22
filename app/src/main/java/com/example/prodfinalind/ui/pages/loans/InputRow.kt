@@ -15,7 +15,10 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
@@ -28,6 +31,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Size
@@ -39,6 +43,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
+import com.example.prodfinalind.domain.Currency
 import com.example.prodfinalind.domain.LoanInput
 import com.example.prodfinalind.domain.Validator
 import com.example.prodfinalind.ui.theme.LoanHubTypography
@@ -49,6 +54,9 @@ fun InputRow(
     loanField: LoanInput, value: String,
     onValueChange: (String) -> Unit,
     suggestion: String?,
+    isCurrency: Boolean = false,
+    selectedCurrency: Currency,
+    onCurrencyChange: (Currency) -> Unit
 ) {
     val state = rememberTextFieldState(initialText = value) // текст
     var isFocused by remember { mutableStateOf(false) } // фокусировка над input
@@ -70,7 +78,7 @@ fun InputRow(
             return@LaunchedEffect
         }
 
-        delay(500) // задержка после ввода перед валидацией
+        delay(1000) // задержка после ввода перед валидацией
 
         var currentFailed: Validator? = null
         for (validator in loanField.validation) {
@@ -83,10 +91,6 @@ fun InputRow(
 
         failedValidator = currentFailed
         isValid = currentFailed == null
-    }
-
-    LaunchedEffect(state.text) {
-        onValueChange(state.text.toString())
     }
 
     Column(modifier = Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 10.dp)) {
@@ -117,7 +121,35 @@ fun InputRow(
                 }
             )
 
-            DashedScanIcon(isValid = isValid)
+            // выбор валют присутствует
+            if (isCurrency) {
+                var expanded by remember { mutableStateOf(false) }
+                Box {
+                    Row(modifier = Modifier
+                        .clip(RoundedCornerShape(6.dp))
+                        .clickable { expanded = true }
+                        .padding(end = 20.dp, bottom = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(selectedCurrency.name, style = LoanHubTypography.bodyMedium)
+                        Icon(Icons.Default.ArrowDropDown, contentDescription = null)
+                    }
+
+                    DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+                        Currency.entries.forEach { currencyItem ->
+                            DropdownMenuItem(
+                                text = { Text(currencyItem.name) },
+                                onClick = {
+                                    onCurrencyChange(currencyItem)
+                                    expanded = false
+                                }
+                            )
+                        }
+                    }
+                }
+            } else {
+                DashedScanIcon(isValid)
+            }
         }
 
         // меняет цвет на красный если валидация не прошла
@@ -170,6 +202,7 @@ fun InputRow(
         }
     }
 }
+
 
 @Composable
 fun DashedScanIcon(isValid: Boolean, modifier: Modifier = Modifier) {

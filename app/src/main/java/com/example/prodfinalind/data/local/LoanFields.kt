@@ -36,10 +36,10 @@ object LoanFields {
     // Работа
     private val organizationInput = LoanInput("Название организации", TipsSuggestionType.PARTY)
     private val employerInnInput = LoanInput("ИНН работодателя", validation = listOf(DigitsOnlyValidator()))
-    private val incomeInput = LoanInput("Ежемесячный доход", validation = listOf(DigitsOnlyValidator()))
+    private val incomeInput = LoanInput("Ежемесячный доход", validation = listOf(DigitsOnlyValidator()), isCurrency = true)
 
     // Параметры
-    private val loanAmountInput = LoanInput("Желаемая сумма кредита", validation = listOf(DigitsOnlyValidator()))
+    private val loanAmountInput = LoanInput("Желаемая сумма кредита", validation = listOf(DigitsOnlyValidator()), isCurrency = true)
     private val loanTermInput = LoanInput("Срок", validation = listOf(DigitsOnlyValidator()))
 
     // --- КОНФИГУРАЦИИ ЗАЯВОК ---
@@ -68,7 +68,7 @@ object LoanFields {
         LoanApplicationPage("Работа", listOf(organizationInput, employerInnInput, incomeInput)),
         LoanApplicationPage("Объект и кредит", listOf(
             LoanInput("Адрес объекта покупки", TipsSuggestionType.ADDRESS),
-            LoanInput("Желаемая сумма ипотечного кредита", validation = listOf(DigitsOnlyValidator())),
+            LoanInput("Желаемая сумма ипотечного кредита", validation = listOf(DigitsOnlyValidator()), isCurrency = true),
             loanTermInput
         ))
     ))

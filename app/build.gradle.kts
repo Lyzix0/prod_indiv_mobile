@@ -51,8 +51,11 @@ android {
         val apiKey = secretProperties.getProperty("DADATA_API_KEY") ?: ""
         val secretKey = secretProperties.getProperty("DADATA_SECRET_KEY") ?: ""
 
+        val converterKey = secretProperties.getProperty("CONVERTER_API") ?: ""
+
         buildConfigField("String", "DADATA_API_KEY", "\"$apiKey\"")
         buildConfigField("String", "DADATA_SECRET_KEY", "\"$secretKey\"")
+        buildConfigField("String", "CONVERTER_API", "\"$converterKey\"")
     }
 }
 

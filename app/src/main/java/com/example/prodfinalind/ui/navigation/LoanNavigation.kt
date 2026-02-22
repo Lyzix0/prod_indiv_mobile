@@ -34,7 +34,7 @@ sealed class LoansScreen(val route: String) {
 @Composable
 fun LoanNavigation(viewModel: LoanViewModel = viewModel()) {
     val navController = rememberNavController()
-    val formData = viewModel.formData
+
     val animationDuration = 500
 
     NavHost(
@@ -97,7 +97,7 @@ fun LoanNavigation(viewModel: LoanViewModel = viewModel()) {
                     }
                 },
                 onBackPage = { navController.popBackStack() },
-                formData = formData
+                viewModel = viewModel
             )
         }
 
@@ -110,11 +110,18 @@ fun LoanNavigation(viewModel: LoanViewModel = viewModel()) {
 
             val context = LocalContext.current
 
+            // соединяем formData и currencyData из viewModel
+            val formData: Map<String, String> = viewModel.formData.toMutableMap().also { map ->
+                viewModel.formCurrency.forEach { (key, currency) ->
+                    map[key] = (map[key] ?: "") + " ${currency.symbol}"
+                }
+            }
+
             ShowLoanConfirm(
                 loanType = loanType,
-                formData = formData,
+                viewModel = viewModel,
                 onConfirm = {
-                    saveFile(LoanApplicationFile(loanType, formData.toMap()), context)
+                    saveFile(LoanApplicationFile(loanType, formData), context)
 
                     navController.navigate(LoansScreen.Loans.route) {
                         popUpTo(LoansScreen.Loans.route) { inclusive = true }

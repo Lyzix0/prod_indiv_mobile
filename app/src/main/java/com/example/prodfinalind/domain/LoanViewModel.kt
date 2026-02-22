@@ -13,6 +13,7 @@ class LoanViewModel : ViewModel() {
     private val suggestionRepository = SuggestionRepository(RetrofitTipClient.api)
 
     val formData = mutableStateMapOf<String, String>()
+    val formCurrency = mutableStateMapOf<String, Currency>()
 
     // хранение подсказок: ключ — название поля (ФИО), значение — текст подсказки
     val suggestions = mutableStateMapOf<String, String?>()

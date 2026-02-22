@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.prodfinalind.data.local.LoanFields.getFieldsByType
 import com.example.prodfinalind.data.remote.TipsSuggestionType
+import com.example.prodfinalind.domain.Currency
 import com.example.prodfinalind.domain.LoanType
 import com.example.prodfinalind.domain.LoanViewModel
 import com.example.prodfinalind.ui.theme.ApplicationNavigationButtons
@@ -22,7 +23,7 @@ import com.example.prodfinalind.ui.theme.LoanHubTypography
 fun LoanApplication(
     loanType: LoanType, pageNumber: Int,
     onNextPage: () -> Unit, onBackPage: () -> Unit,
-    formData: MutableMap<String, String>
+    viewModel: LoanViewModel = viewModel()
 ) {
     // подсказочки
     val suggestionsViewModel: LoanViewModel = viewModel()
@@ -55,18 +56,30 @@ fun LoanApplication(
             )
 
 
+
             currentPage?.inputs?.forEach { input ->
+                val value = viewModel.formData[input.name] ?: ""
+                val currency = viewModel.formCurrency[input.name] ?: Currency.USD
+
                 InputRow(
-                    loanField = input, value = formData[input.name] ?: "",
-                    onValueChange = {
-                        newValue -> formData[input.name] = newValue
+                    loanField = input,
+                    value = value,
+                    onValueChange = { newValue ->
+                        viewModel.formData[input.name] = newValue
 
                         if (input.tipType != TipsSuggestionType.NONE) {
-                            suggestionsViewModel.loadSuggestions(newValue, input.tipType, input.name)
-                        }},
-                    suggestion = suggestionsViewModel.suggestions[input.name],
+                            viewModel.loadSuggestions(newValue, input.tipType, input.name)
+                        }
+                    },
+                    suggestion = viewModel.suggestions[input.name],
+                    isCurrency = input.isCurrency,
+                    selectedCurrency = currency,
+                    onCurrencyChange = { newCurrency ->
+                        viewModel.formCurrency[input.name] = newCurrency
+                    }
                 )
             }
+
 
             Spacer(Modifier.height(20.dp))
         }

@@ -22,6 +22,10 @@ abstract class RemoteValidator(private val api: RemoteValidatorApi) : Validator 
 
                 return qc
             } else {
+                if (response.code() == 403) { // если деньги кончились
+                    return 0 // qc = 0 валидация скажет, что ок, но это не ок((
+                }
+
                 println("Error Code: ${response.code()}")
                 null
             }
