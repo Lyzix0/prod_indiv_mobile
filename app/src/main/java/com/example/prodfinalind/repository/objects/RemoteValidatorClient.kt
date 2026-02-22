@@ -1,4 +1,4 @@
-package com.example.prodfinalind.repository
+package com.example.prodfinalind.repository.objects
 
 import com.example.prodfinalind.data.remote.RemoteValidatorApi
 import retrofit2.Retrofit

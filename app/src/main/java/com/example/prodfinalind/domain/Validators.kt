@@ -2,7 +2,7 @@ package com.example.prodfinalind.domain
 
 import com.example.prodfinalind.data.remote.ValidationSuggestionType
 import com.example.prodfinalind.repository.RemoteValidator
-import com.example.prodfinalind.repository.RemoteValidatorClient
+import com.example.prodfinalind.repository.objects.RemoteValidatorClient
 
 interface Validator {
     suspend fun validate(line: String): Boolean

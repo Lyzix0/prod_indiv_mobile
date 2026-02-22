@@ -9,7 +9,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.prodfinalind.data.local.LoanFields.getFieldsByType
-import com.example.prodfinalind.domain.Currency
 import com.example.prodfinalind.domain.LoanType
 import com.example.prodfinalind.domain.LoanViewModel
 import com.example.prodfinalind.ui.theme.ApplicationNavigationButtons
@@ -30,8 +29,8 @@ fun ShowLoanConfirm(
         val textValue = viewModel.formData[field.name].takeIf { !it.isNullOrEmpty() } ?: "—"
 
         val displayValue = if (field.isCurrency) {
-            val currency = viewModel.formCurrency[field.name] ?: Currency.USD
-            "$textValue ${currency.symbol}"
+            val currency = viewModel.formDataRub[field.name] ?: "—"
+            "$currency ₽"
         } else textValue
 
         field.name to displayValue

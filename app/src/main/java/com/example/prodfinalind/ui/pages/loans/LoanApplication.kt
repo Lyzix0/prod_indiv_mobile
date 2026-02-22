@@ -25,9 +25,6 @@ fun LoanApplication(
     onNextPage: () -> Unit, onBackPage: () -> Unit,
     viewModel: LoanViewModel = viewModel()
 ) {
-    // подсказочки
-    val suggestionsViewModel: LoanViewModel = viewModel()
-
     val allPages = getFieldsByType(loanType).pages
     val currentPage = allPages.getOrNull(pageNumber)
     val totalPages = allPages.size
@@ -58,24 +55,24 @@ fun LoanApplication(
 
 
             currentPage?.inputs?.forEach { input ->
-                val value = viewModel.formData[input.name] ?: ""
-                val currency = viewModel.formCurrency[input.name] ?: Currency.USD
-
                 InputRow(
                     loanField = input,
-                    value = value,
+                    value = viewModel.formData[input.name] ?: "",
                     onValueChange = { newValue ->
                         viewModel.formData[input.name] = newValue
+                        viewModel.convertAndSaveToRub(input.name)
 
                         if (input.tipType != TipsSuggestionType.NONE) {
                             viewModel.loadSuggestions(newValue, input.tipType, input.name)
                         }
                     },
+
                     suggestion = viewModel.suggestions[input.name],
                     isCurrency = input.isCurrency,
-                    selectedCurrency = currency,
+                    selectedCurrency = viewModel.formCurrency[input.name] ?: Currency.USD,
                     onCurrencyChange = { newCurrency ->
                         viewModel.formCurrency[input.name] = newCurrency
+                        viewModel.convertAndSaveToRub(input.name)
                     }
                 )
             }

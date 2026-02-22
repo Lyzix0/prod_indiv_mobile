@@ -4,16 +4,20 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.prodfinalind.data.remote.TipsSuggestionType
-import com.example.prodfinalind.repository.RetrofitTipClient
+import com.example.prodfinalind.repository.CurrencyRepository
+import com.example.prodfinalind.repository.objects.RetrofitTipClient
 import com.example.prodfinalind.repository.SuggestionRepository
+import com.example.prodfinalind.repository.objects.RetrofitCurrency
 import kotlinx.coroutines.launch
 
 // view model нужен, чтобы сохранить состояние предпросмотра и заполнения заявки
 class LoanViewModel : ViewModel() {
     private val suggestionRepository = SuggestionRepository(RetrofitTipClient.api)
 
+    val currencyRepository = CurrencyRepository(RetrofitCurrency.api)
     val formData = mutableStateMapOf<String, String>()
     val formCurrency = mutableStateMapOf<String, Currency>()
+    val formDataRub = mutableStateMapOf<String, String>()
 
     // хранение подсказок: ключ — название поля (ФИО), значение — текст подсказки
     val suggestions = mutableStateMapOf<String, String?>()
@@ -27,6 +31,16 @@ class LoanViewModel : ViewModel() {
             } else {
                 null
             }
+        }
+    }
+
+    fun convertAndSaveToRub(fieldName: String) {
+        val value = formData[fieldName]?.toDoubleOrNull() ?: return
+        val currency = formCurrency[fieldName] ?: Currency.USD
+
+        viewModelScope.launch {
+            val converted = currencyRepository.convertToRub(value, currency)
+            formDataRub[fieldName] = converted ?: value.toString()
         }
     }
 
