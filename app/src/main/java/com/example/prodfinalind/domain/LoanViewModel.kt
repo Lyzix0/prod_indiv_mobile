@@ -9,6 +9,7 @@ import com.example.prodfinalind.repository.objects.RetrofitTipClient
 import com.example.prodfinalind.repository.SuggestionRepository
 import com.example.prodfinalind.repository.objects.RetrofitCurrency
 import kotlinx.coroutines.launch
+import kotlin.math.floor
 
 // view model нужен, чтобы сохранить состояние предпросмотра и заполнения заявки
 class LoanViewModel : ViewModel() {
@@ -39,8 +40,8 @@ class LoanViewModel : ViewModel() {
         val currency = formCurrency[fieldName] ?: Currency.USD
 
         viewModelScope.launch {
-            val converted = currencyRepository.convertToRub(value, currency)
-            formDataRub[fieldName] = converted ?: value.toString()
+            val converted = currencyRepository.convertToRub(value, currency) ?: 0.0
+            formDataRub[fieldName] = floor(converted).toInt().toString()
         }
     }
 
