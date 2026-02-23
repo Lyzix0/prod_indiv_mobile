@@ -49,7 +49,13 @@ android {
 
     defaultConfig {
         val apiKey = secretProperties.getProperty("DADATA_API_KEY") ?: ""
+        val secretKey = secretProperties.getProperty("DADATA_SECRET_KEY") ?: ""
+
+        val converterKey = secretProperties.getProperty("CONVERTER_API") ?: ""
+
         buildConfigField("String", "DADATA_API_KEY", "\"$apiKey\"")
+        buildConfigField("String", "DADATA_SECRET_KEY", "\"$secretKey\"")
+        buildConfigField("String", "CONVERTER_API", "\"$converterKey\"")
     }
 }
 
@@ -63,6 +69,7 @@ dependencies {
     implementation(libs.androidx.animation)
     implementation(libs.material3)
     implementation(libs.androidx.navigation3.ui)
+    implementation(libs.androidx.security.crypto)
     testImplementation(libs.junit)
     testImplementation(libs.jupiter.junit.jupiter)
     androidTestImplementation(libs.androidx.junit)

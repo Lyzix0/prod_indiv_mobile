@@ -1,4 +1,6 @@
-import com.example.prodfinalind.data.UserTipsApi
+package com.example.prodfinalind.repository.objects
+
+import com.example.prodfinalind.data.remote.UserTipsApi
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 

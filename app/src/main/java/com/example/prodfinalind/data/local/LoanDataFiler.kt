@@ -1,0 +1,70 @@
+package com.example.prodfinalind.data.local
+
+import android.content.Context
+import com.example.prodfinalind.domain.LoanApplicationFile
+import com.example.prodfinalind.domain.LoanType
+import java.io.File
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+// Функции для работы с файлами заявок по кредиту.
+// Они загружаются файлами в кеш и недоступны другим приложениям (мне известна такая информация)
+fun saveFile(application: LoanApplicationFile, context: Context) {
+    // по дефолту файл загружается в кеш в csv формате
+    val file = File.createTempFile(application.loanType.name, ".csv", context.cacheDir)
+
+    var fileData = "loanType;${application.loanType.name}\n"
+    for (x in application.data) {
+        fileData += "${x.key};${x.value}\n"
+    }
+    file.writeText(fileData)
+}
+
+fun getFileNames(context: Context): List<String> {
+    val cacheFiles = context.cacheDir.list()
+    return cacheFiles?.toList() ?: emptyList()
+}
+
+fun getFileData(filename: String, context: Context): String? {
+    val file = File(context.cacheDir, filename)
+
+    return if (file.exists()) {
+        file.readText()
+    } else {
+        null
+    }
+}
+
+fun getLoanTypeFromFileName(filename: String, context: Context): Pair<String, String>? {
+    val file = File(context.cacheDir, filename)
+    if (!file.exists()) return null
+
+    return try {
+        val firstLine = file.bufferedReader().use { it.readLine() }
+        val loanTypeName = firstLine.split(";")[1]
+
+        val loanTypeEnum = LoanType.valueOf(loanTypeName)
+        Pair(loanTypeEnum.name, loanTypeEnum.displayName)
+    } catch (e: Exception) {
+        e.printStackTrace()
+        null
+    }
+}
+
+fun getFileCreationDate(filename: String, context: Context): String {
+    // по названию ищет файл и возращает дату
+    val file = File(context.cacheDir, filename)
+    val creationTime = Date(file.lastModified())
+
+    val sdf = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault())
+
+    return sdf.format(creationTime)
+}
+
+fun deleteFile(filename: String, context: Context) {
+    val file = File(context.cacheDir, filename)
+    if (file.exists()) {
+        file.delete()
+    }
+}

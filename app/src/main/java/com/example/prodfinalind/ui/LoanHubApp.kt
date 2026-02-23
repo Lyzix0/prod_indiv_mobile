@@ -12,14 +12,14 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.example.prodfinalind.domain.Destinations
+import com.example.prodfinalind.ui.navigation.ApplicationsNavigation
 import com.example.prodfinalind.ui.navigation.BottomNavigationBar
 import com.example.prodfinalind.ui.navigation.LoanNavigation
-import com.example.prodfinalind.ui.pages.MyApplications
 
 @Composable
 fun LoanHubApp(navController: NavHostController,
                startDestination: String = Destinations.MY_REQUESTS) {
-    Column(Modifier.padding(top = 80.dp, start=14.dp, end=5.dp)) {
+    Column(Modifier.padding(top = 65.dp, start=14.dp, end=5.dp)) {
         val tweenTransition = 120
 
         NavHost(
@@ -34,7 +34,8 @@ fun LoanHubApp(navController: NavHostController,
                 fadeOut(animationSpec = tween(tweenTransition))
             },
         ) {
-            composable(Destinations.MY_REQUESTS) { MyApplications() }
+            // экран моих заявок
+            composable(Destinations.MY_REQUESTS) { ApplicationsNavigation() }
 
             // перемещается к навигации кредитов а там уже сохраняется состояние backstack)))
             composable(Destinations.LOANS) { LoanNavigation() }

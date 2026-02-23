@@ -28,6 +28,10 @@ val LoanHubTypography = Typography(
         fontSize = 14.sp,
         lineHeight = 24.sp
     ),
+    bodySmall = TextStyle(
+        fontSize = 13.sp,
+        lineHeight = 24.sp
+    ),
     labelMedium = TextStyle(
         fontWeight = FontWeight.Medium,
         color = Color.Gray,
