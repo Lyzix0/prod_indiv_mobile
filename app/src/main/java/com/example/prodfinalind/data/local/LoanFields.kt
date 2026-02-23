@@ -1,6 +1,7 @@
 package com.example.prodfinalind.data.local
 
 import com.example.prodfinalind.data.remote.TipsSuggestionType
+import com.example.prodfinalind.domain.CarNameValidator
 import com.example.prodfinalind.domain.CodeValidator
 import com.example.prodfinalind.domain.CyrrilicValidator
 import com.example.prodfinalind.domain.DateValidator
@@ -161,8 +162,15 @@ object LoanFields {
         LoanApplicationPage("Регистрация", listOf(innInput, registrationAddressInput, snilsInput)),
         LoanApplicationPage("Работа", listOf(organizationInput, employerInnInput, incomeInput)),
         LoanApplicationPage("Объект и кредит", listOf(
-            LoanInput("Адрес объекта покупки", TipsSuggestionType.ADDRESS),
-            LoanInput("Желаемая сумма ипотечного кредита", validation = listOf(DigitsOnlyValidator()), isCurrency = true),
+            LoanInput(
+                "Адрес объекта покупки",
+                TipsSuggestionType.ADDRESS,
+                description = "Г. Москва, ул. Гашека, д. 7"
+            ),
+            LoanInput("Желаемая сумма ипотечного кредита",
+                validation = listOf(DigitsOnlyValidator()),
+                isCurrency = true),
+
             loanTermInput
         ))
     ))
@@ -175,7 +183,11 @@ object LoanFields {
         LoanApplicationPage("Документы", listOf(innInput, registrationAddressInput, snilsInput)),
         LoanApplicationPage("Работа", listOf(organizationInput, employerInnInput, incomeInput)),
         LoanApplicationPage("Автомобиль", listOf(
-            LoanInput("Марка автомобиля"),
+            LoanInput(
+                name = "Марка автомобиля",
+                validation = listOf(CarNameValidator()),
+                description = "Ford Focus"
+            ),
             loanAmountInput,
             loanTermInput
         ))
