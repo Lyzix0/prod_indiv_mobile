@@ -35,9 +35,9 @@ fun LoansPage(onOpen: (LoanType) -> Unit) {
     Box(modifier = Modifier.fillMaxSize()) {
         Column {
             Text("Кредиты", style = LoanHubTypography.titleLarge,
-                modifier = Modifier.padding(bottom = 24.dp))
+                modifier = Modifier.padding(bottom = 30.dp))
 
-            Column {
+            Column(modifier = Modifier.fillMaxSize()) {
                 for (x in loans) {
                     LoanRow(x, onOpen)
                 }
@@ -48,7 +48,7 @@ fun LoansPage(onOpen: (LoanType) -> Unit) {
 
 @Composable
 fun LoanRow(loan: LoanItem, onOpen: (LoanType) -> Unit) {
-    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp)
+    Column(modifier = Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, bottom = 10.dp)
         .clickable { onOpen(loan.type) }
     ){
         Row(modifier = Modifier.padding(vertical = 12.dp),

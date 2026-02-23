@@ -2,6 +2,8 @@ package com.example.prodfinalind.ui.navigation
 
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavType
@@ -40,32 +42,6 @@ fun LoanNavigation(viewModel: LoanViewModel = viewModel()) {
     NavHost(
         navController = navController,
         startDestination = LoansScreen.Loans.route,
-
-        // анимации
-        enterTransition = {
-            slideIntoContainer(
-                towards = AnimatedContentTransitionScope.SlideDirection.Left,
-                animationSpec = tween(animationDuration)
-            )
-        },
-        exitTransition = {
-            slideOutOfContainer(
-                towards = AnimatedContentTransitionScope.SlideDirection.Left,
-                animationSpec = tween(animationDuration)
-            )
-        },
-        popEnterTransition = {
-            slideIntoContainer(
-                towards = AnimatedContentTransitionScope.SlideDirection.Right,
-                animationSpec = tween(animationDuration)
-            )
-        },
-        popExitTransition = {
-            slideOutOfContainer(
-                towards = AnimatedContentTransitionScope.SlideDirection.Right,
-                animationSpec = tween(animationDuration)
-            )
-        }
     ) {
         composable(LoansScreen.Loans.route) {
             LoansPage(onOpen = { loanType ->
@@ -75,6 +51,32 @@ fun LoanNavigation(viewModel: LoanViewModel = viewModel()) {
         }
 
         composable(
+            // анимации
+            enterTransition = {
+                slideIntoContainer(
+                    towards = AnimatedContentTransitionScope.SlideDirection.Left,
+                    animationSpec = tween(animationDuration)
+                )
+            },
+            exitTransition = {
+                slideOutOfContainer(
+                    towards = AnimatedContentTransitionScope.SlideDirection.Left,
+                    animationSpec = tween(animationDuration)
+                )
+            },
+            popEnterTransition = {
+                slideIntoContainer(
+                    towards = AnimatedContentTransitionScope.SlideDirection.Right,
+                    animationSpec = tween(animationDuration)
+                )
+            },
+            popExitTransition = {
+                slideOutOfContainer(
+                    towards = AnimatedContentTransitionScope.SlideDirection.Right,
+                    animationSpec = tween(animationDuration)
+                )
+            },
+
             route = LoansScreen.EnterLoanData.route,
             arguments = listOf(
                 navArgument("loanType") { type = NavType.StringType },
@@ -103,7 +105,12 @@ fun LoanNavigation(viewModel: LoanViewModel = viewModel()) {
 
         composable(
             route = LoansScreen.Summary.route,
-            arguments = listOf(navArgument("loanType") { type = NavType.StringType })
+            arguments = listOf(navArgument("loanType") { type = NavType.StringType }),
+            exitTransition = {
+                // Выход с анимацией сверху
+                slideOutVertically(targetOffsetY = { -it }) + fadeOut()
+            },
+            popExitTransition = null
         ) { backStackEntry ->
             val loanTypeStr = backStackEntry.arguments?.getString("loanType") ?: ""
             val loanType = LoanType.valueOf(loanTypeStr)
@@ -126,8 +133,6 @@ fun LoanNavigation(viewModel: LoanViewModel = viewModel()) {
                     navController.navigate(LoansScreen.Loans.route) {
                         popUpTo(LoansScreen.Loans.route) { inclusive = true }
                     }
-
-
                 },
                 onBack = { navController.popBackStack() }
             )

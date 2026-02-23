@@ -8,9 +8,11 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
@@ -102,7 +104,7 @@ fun MyApplicationsPage(onOpen: (String) -> Unit) {
         }
     }
 
-    Column(modifier = Modifier.fillMaxSize()) {
+    Column(modifier = Modifier.fillMaxSize().padding(bottom = 8.dp)) {
         Text(text = "Мои заявки", style = LoanHubTypography.titleLarge,
             modifier = Modifier.padding(bottom = 12.dp))
 
@@ -119,7 +121,8 @@ fun MyApplicationsPage(onOpen: (String) -> Unit) {
                         modifier = Modifier.weight(1f).padding(vertical = 12.dp),
                         selected = currentSort == type,
                         onClick = { currentSort = type },
-                        label = { Text(type.displayName, style = LoanHubTypography.labelMedium) },
+                        label = { Text(type.displayName,
+                            style = LoanHubTypography.labelMedium) },
                     )
                 }
             }
@@ -192,10 +195,14 @@ fun MyApplicationsPage(onOpen: (String) -> Unit) {
             }
         }
 
-
         Button(onClick = { openDocumentLauncher.launch("*/*") },
-               modifier = Modifier.padding(top = 16.dp, bottom = 8.dp),
-               shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp)
+            modifier = Modifier.height(40.dp),
+            shape = RoundedCornerShape(16.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Color(0xFFD9CFFD),
+                contentColor = Color(73, 73, 73, 255)
+            ),
+            elevation = ButtonDefaults.buttonElevation(defaultElevation = 2.dp)
         ) {
             Text("Импортировать файл")
         }

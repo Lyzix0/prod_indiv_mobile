@@ -21,6 +21,9 @@ import com.example.prodfinalind.domain.PostalCodeValidator
 import com.example.prodfinalind.domain.SnilsValidator
 import kotlin.collections.listOf
 
+/**
+ * Объект со всеми полями кредитных заявок
+ */
 object LoanFields {
     // Личные данные
     private val fioInput = LoanInput(

@@ -60,7 +60,7 @@ data class BarItem(
 
 @Composable
 fun BottomNavigationBar(navController: NavController) {
-    // спи###л ой ну позаимствовал)) тут https://metanit.com/kotlin/jetpack/17.4.php
+    // позаимствовал тут https://metanit.com/kotlin/jetpack/17.4.php
 
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
