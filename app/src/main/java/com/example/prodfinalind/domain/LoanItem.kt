@@ -37,7 +37,8 @@ data class LoanInput(
     val name: String,
     val tipType: TipsSuggestionType = TipsSuggestionType.NONE, // подсказки пользователю
     val validation: List<Validator> = listOf(NotEmptyValidator()), // валидация полей
-    val isCurrency: Boolean = false
+    val isCurrency: Boolean = false,
+    val description: String = "",
 )
 
 data class LoanApplicationPage(

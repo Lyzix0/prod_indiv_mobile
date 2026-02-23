@@ -3,6 +3,9 @@ package com.example.prodfinalind.domain
 import com.example.prodfinalind.data.remote.ValidationSuggestionType
 import com.example.prodfinalind.repository.RemoteValidator
 import com.example.prodfinalind.repository.objects.RemoteValidatorClient
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.time.format.ResolverStyle
 
 interface Validator {
     suspend fun validate(line: String): Boolean
@@ -99,4 +102,90 @@ class FioValidator : Validator {
 
         return "Некорректный формат ФИО"
     }
+}
+
+
+class NameValidator : Validator {
+    override suspend fun validate(line: String): Boolean {
+        val trimmed = line.trim()
+
+        return trimmed.isNotEmpty() && !trimmed.contains(" ")
+    }
+
+    override fun showUserMessage(line: String): String =
+        "Введите одно слово без пробелов"
+}
+
+class CyrrilicValidator : Validator {
+    override suspend fun validate(line: String): Boolean {
+        val trimmed = line.trim()
+            .replace(" ", "")
+            .replace("-", "")
+
+        return trimmed.isNotEmpty() &&
+                trimmed.matches(Regex("^[А-Яа-яЁё]+$"))
+    }
+
+    override fun showUserMessage(line: String): String =
+        "Введите текст только на русском языке"
+}
+
+class DateValidator : Validator {
+    private val formatter = DateTimeFormatter
+        .ofPattern("dd.MM.uuuu")
+        .withResolverStyle(ResolverStyle.STRICT)
+
+    override suspend fun validate(line: String): Boolean {
+        return try {
+            LocalDate.parse(line.trim(), formatter)
+            true
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    override fun showUserMessage(line: String): String =
+        "Введите дату в формате ДД.ММ.ГГГГ"
+}
+
+class CodeValidator : Validator {
+    private val regex = Regex("^\\d{3}-\\d{3}$")
+
+    override suspend fun validate(line: String): Boolean {
+        return line.trim().matches(regex)
+    }
+
+    override fun showUserMessage(line: String): String =
+        "Введите значение в формате 000-000"
+}
+
+class InnValidator : Validator {
+    override suspend fun validate(line: String): Boolean {
+        val inn = line.trim()
+
+        return inn.matches(Regex("^\\d{10}|\\d{12}$"))
+    }
+
+    override fun showUserMessage(line: String): String =
+        "Введите корректный ИНН (10 или 12 цифр)"
+}
+
+class SnilsValidator : Validator {
+    override suspend fun validate(line: String): Boolean {
+        val snils = line.replace(Regex("\\D"), "")
+        return snils.length == 11
+    }
+
+    override fun showUserMessage(line: String): String =
+        "Введите СНИЛС из 11 цифр"
+}
+
+class PostalCodeValidator : Validator {
+    override suspend fun validate(line: String): Boolean {
+        val code = line.trim()
+        return code.matches(Regex("^\\d{6}$"))
+    }
+
+    override fun showUserMessage(line: String): String =
+        "Введите корректный почтовый индекс (6 цифр)"
 }

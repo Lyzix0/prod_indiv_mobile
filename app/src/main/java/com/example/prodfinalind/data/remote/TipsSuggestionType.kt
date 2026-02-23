@@ -6,5 +6,6 @@ enum class TipsSuggestionType(val path: String) {
     EMAIL("email"),
     ADDRESS("address"),
     PARTY("party"), // компании
+    PASSPORT_ADDRESS("fms_unit"), // кем выдан паспорт
     NONE("")
 }

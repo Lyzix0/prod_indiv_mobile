@@ -1,46 +1,140 @@
 package com.example.prodfinalind.data.local
 
 import com.example.prodfinalind.data.remote.TipsSuggestionType
+import com.example.prodfinalind.domain.CodeValidator
+import com.example.prodfinalind.domain.CyrrilicValidator
+import com.example.prodfinalind.domain.DateValidator
 import com.example.prodfinalind.domain.DigitsOnlyValidator
 import com.example.prodfinalind.domain.EmailValidator
 import com.example.prodfinalind.domain.FioValidator
+import com.example.prodfinalind.domain.InnValidator
 import com.example.prodfinalind.domain.LoanApplication
 import com.example.prodfinalind.domain.LoanApplicationPage
 import com.example.prodfinalind.domain.LoanInput
 import com.example.prodfinalind.domain.LoanType
+import com.example.prodfinalind.domain.NameValidator
+import com.example.prodfinalind.domain.NotEmptyValidator
 import com.example.prodfinalind.domain.PassportNumberValidator
 import com.example.prodfinalind.domain.PhoneNumberValidator
+import com.example.prodfinalind.domain.PostalCodeValidator
+import com.example.prodfinalind.domain.SnilsValidator
+import kotlin.collections.listOf
 
 object LoanFields {
     // Личные данные
-    private val fioInput = LoanInput("ФИО", TipsSuggestionType.FIO, validation = listOf(FioValidator()))
-    private val lastNameInput = LoanInput("Фамилия", validation = listOf()) // Только кириллица
-    private val firstNameInput = LoanInput("Имя", validation = listOf())
-    private val middleNameInput = LoanInput("Отчество", validation = listOf())
+    private val fioInput = LoanInput(
+        name = "ФИО",
+        tipType = TipsSuggestionType.FIO,
+        validation = listOf(FioValidator(), CyrrilicValidator()),
+        description = "Иванов Иван Иванович"
+    )
 
-    private val phoneInput = LoanInput("Номер мобильного телефона", validation = listOf(PhoneNumberValidator()))
-    private val emailInput = LoanInput("Email", TipsSuggestionType.EMAIL, validation = listOf(EmailValidator()))
+    private val lastNameInput = LoanInput(
+        name = "Фамилия",
+        tipType = TipsSuggestionType.FIO,
+        validation = listOf(CyrrilicValidator(), NameValidator()),
+        description = "Иванов"
+    )
+
+    private val firstNameInput = LoanInput(
+        name = "Имя",
+        tipType = TipsSuggestionType.FIO,
+        validation = listOf(CyrrilicValidator(), NameValidator()),
+        description = "Иван"
+    )
+
+    private val middleNameInput = LoanInput(
+        name = "Отчество",
+        tipType = TipsSuggestionType.FIO,
+        validation = listOf(CyrrilicValidator(), NameValidator()),
+        description = "Иванович"
+    )
+
+    private val phoneInput = LoanInput(
+        name = "Номер мобильного телефона",
+        validation = listOf(PhoneNumberValidator()),
+        description = "88005553535"
+    )
+
+    private val emailInput = LoanInput(
+        name = "Email", tipType = TipsSuggestionType.EMAIL,
+        validation = listOf(EmailValidator()),
+        description = "yourEmail@mail.ru"
+    )
 
     // Паспорт
-    private val passportInput = LoanInput("Серия и номер паспорта", validation = listOf(PassportNumberValidator()))
-    private val issuedByInput = LoanInput("Кем выдан")
-    private val dateIssuedInput = LoanInput("Дата выдачи")
-    private val divisionCodeInput = LoanInput("Код подразделения", validation = listOf(DigitsOnlyValidator()))
+    private val passportInput = LoanInput(
+        name = "Серия и номер паспорта",
+        validation = listOf(PassportNumberValidator()),
+        description = "1234 123456"
+    )
+
+    private val issuedByInput = LoanInput(
+        "Кем выдан", TipsSuggestionType.PASSPORT_ADDRESS,
+        validation = listOf(NotEmptyValidator()),
+        description = "ГУ МВД РОССИИ ПО Г. МОСКВЕ"
+    )
+    private val dateIssuedInput = LoanInput(
+        name = "Дата выдачи",
+        validation = listOf(DateValidator()),
+        description = "21.01.2001"
+    )
+    private val divisionCodeInput = LoanInput(
+        "Код подразделения",
+        validation = listOf(CodeValidator()),
+        description = "123-456"
+    )
 
     // Идентификаторы, Адреса и Индексы
-    private val innInput = LoanInput("ИНН", validation = listOf(DigitsOnlyValidator()))
-    private val snilsInput = LoanInput("СНИЛС", validation = listOf(DigitsOnlyValidator()))
-    private val registrationAddressInput = LoanInput("Адрес постоянной регистрации", TipsSuggestionType.ADDRESS)
-    private val postalCodeInput = LoanInput("Почтовый индекс", validation = listOf(DigitsOnlyValidator()))
+    private val innInput = LoanInput(
+        "ИНН",
+        validation = listOf(DigitsOnlyValidator(), InnValidator()),
+        description = "123456789052"
+    )
+    private val snilsInput = LoanInput(
+        "СНИЛС",
+        validation = listOf(SnilsValidator()),
+        description = "112-233-445 95"
+    )
+    private val registrationAddressInput = LoanInput(
+        name = "Адрес постоянной регистрации",
+        tipType = TipsSuggestionType.ADDRESS,
+        description = "г Москва, ул Гашека, д 7"
+    )
+
+    private val postalCodeInput = LoanInput(
+        "Почтовый индекс",
+        validation = listOf(DigitsOnlyValidator(), PostalCodeValidator()),
+        description = "123456"
+    )
 
     // Работа
-    private val organizationInput = LoanInput("Название организации", TipsSuggestionType.PARTY)
-    private val employerInnInput = LoanInput("ИНН работодателя", validation = listOf(DigitsOnlyValidator()))
-    private val incomeInput = LoanInput("Ежемесячный доход", validation = listOf(DigitsOnlyValidator()), isCurrency = true)
+    private val organizationInput = LoanInput(
+        name = "Название организации",
+        tipType = TipsSuggestionType.PARTY,
+        description = "АО СИНЕРГИЯ"
+    )
+    private val employerInnInput = LoanInput(
+        "ИНН работодателя",
+        validation = listOf(InnValidator()),
+        description = "500100732259"
+    )
+    private val incomeInput = LoanInput(
+        "Ежемесячный доход",
+        validation = listOf(DigitsOnlyValidator()),
+        isCurrency = true,
+    )
 
     // Параметры
-    private val loanAmountInput = LoanInput("Желаемая сумма кредита", validation = listOf(DigitsOnlyValidator()), isCurrency = true)
-    private val loanTermInput = LoanInput("Срок", validation = listOf(DigitsOnlyValidator()))
+    private val loanAmountInput = LoanInput(
+        "Желаемая сумма кредита",
+        validation = listOf(DigitsOnlyValidator()),
+        isCurrency = true)
+    
+    private val loanTermInput = LoanInput(
+        "Срок (месяцев)",
+            validation = listOf(DigitsOnlyValidator())
+    )
 
     // --- КОНФИГУРАЦИИ ЗАЯВОК ---
 

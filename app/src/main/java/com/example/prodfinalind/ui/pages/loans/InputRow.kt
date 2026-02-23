@@ -122,6 +122,14 @@ fun InputRow(
                         modifier = Modifier.padding(start = 16.dp),
                         contentAlignment = Alignment.CenterStart
                     ) {
+                        // показываем пример заполнения
+                        if (state.text.isEmpty()) {
+                            Text(modifier = Modifier.padding(start = 3.dp),
+                                text = loanField.description, style = LoanHubTypography.bodyMedium,
+                                color = Color(154, 154, 154, 255)
+                            )
+                        }
+
                         innerTextField()
                     }
                 }

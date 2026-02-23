@@ -69,7 +69,10 @@ fun LoanApplication(
                     value = viewModel.formData[input.name] ?: "",
                     onValueChange = { newValue ->
                         viewModel.formData[input.name] = newValue
-                        viewModel.convertAndSaveToRub(input.name)
+
+                        if (input.isCurrency) {
+                            viewModel.convertAndSaveToRub(input.name)
+                        }
 
                         if (input.tipType != TipsSuggestionType.NONE) {
                             viewModel.loadSuggestions(newValue, input.tipType, input.name)
@@ -80,10 +83,6 @@ fun LoanApplication(
                         if (validationStatus[input.name] == true) {
                             validationStatus = validationStatus + (input.name to false)
                         }
-
-                        if (input.tipType != TipsSuggestionType.NONE) {
-                            viewModel.loadSuggestions(newValue, input.tipType, input.name)
-                        }
                     },
                     onValidationChanged = { isValid ->
                         validationStatus = validationStatus + (input.name to isValid)
@@ -92,8 +91,10 @@ fun LoanApplication(
                     isCurrency = input.isCurrency,
                     selectedCurrency = viewModel.formCurrency[input.name] ?: Currency.USD,
                     onCurrencyChange = { newCurrency ->
-                        viewModel.formCurrency[input.name] = newCurrency
-                        viewModel.convertAndSaveToRub(input.name)
+                        if (input.isCurrency) {
+                            viewModel.formCurrency[input.name] = newCurrency
+                            viewModel.convertAndSaveToRub(input.name)
+                        }
                     }
                 )
             }
