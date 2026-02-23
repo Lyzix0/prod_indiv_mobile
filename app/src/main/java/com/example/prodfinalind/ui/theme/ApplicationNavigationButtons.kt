@@ -22,7 +22,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun ApplicationNavigationButtons(onBackPage: () -> Unit, onNextPage: () -> Unit, buttonName: String) {
+fun ApplicationNavigationButtons(
+    onBackPage: () -> Unit,
+    onNextPage: () -> Unit,
+    buttonName: String,
+    isNextEnabled: Boolean = true
+) {
     Row(modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp, start = 4.dp, end = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -42,6 +47,8 @@ fun ApplicationNavigationButtons(onBackPage: () -> Unit, onNextPage: () -> Unit,
 
         // далее
         Button(
+            // enabled = isNextEnabled // если валидация прошла
+            enabled = true,
             onClick = onNextPage,
             modifier = Modifier.height(40.dp).weight(1f),
             shape = RoundedCornerShape(16.dp),

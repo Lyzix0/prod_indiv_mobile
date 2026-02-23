@@ -19,7 +19,7 @@ import com.example.prodfinalind.ui.navigation.LoanNavigation
 @Composable
 fun LoanHubApp(navController: NavHostController,
                startDestination: String = Destinations.MY_REQUESTS) {
-    Column(Modifier.padding(top = 70.dp, start=14.dp, end=5.dp)) {
+    Column(Modifier.padding(top = 65.dp, start=14.dp, end=5.dp)) {
         val tweenTransition = 120
 
         NavHost(

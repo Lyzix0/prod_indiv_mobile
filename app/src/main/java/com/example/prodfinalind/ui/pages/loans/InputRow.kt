@@ -56,7 +56,8 @@ fun InputRow(
     suggestion: String?,
     isCurrency: Boolean = false,
     selectedCurrency: Currency,
-    onCurrencyChange: (Currency) -> Unit
+    onCurrencyChange: (Currency) -> Unit,
+    onValidationChanged: (Boolean) -> Unit
 ) {
     val state = rememberTextFieldState(initialText = value) // текст
     var isFocused by remember { mutableStateOf(false) } // фокусировка над input
@@ -66,6 +67,7 @@ fun InputRow(
 
     // ошибки валидации текстом
     var failedValidator by remember { mutableStateOf<Validator?>(null) }
+
 
     LaunchedEffect(state.text) {
         val textString = state.text.toString()
@@ -77,6 +79,8 @@ fun InputRow(
             failedValidator = null
             return@LaunchedEffect
         }
+
+        onValidationChanged(false)
 
         // у меня почти кончились деньги поэтому такая задержка
         delay(1200) // задержка после ввода перед валидацией
@@ -92,6 +96,7 @@ fun InputRow(
 
         failedValidator = currentFailed
         isValid = currentFailed == null
+        onValidationChanged(isValid)
     }
 
     Column(modifier = Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 10.dp)) {

@@ -7,6 +7,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
@@ -28,6 +32,12 @@ fun LoanApplication(
     val allPages = getFieldsByType(loanType).pages
     val currentPage = allPages.getOrNull(pageNumber)
     val totalPages = allPages.size
+
+    var validationStatus by remember { mutableStateOf(mapOf<String, Boolean>()) }
+
+    // прошли ли все валидаторы на странице
+    val isPageValid = currentPage?.inputs?.all{
+        input -> validationStatus[input.name] == true } ?: false
 
     Column(modifier = Modifier.fillMaxSize()) {
         // прогресс по заполнению заявки
@@ -53,7 +63,6 @@ fun LoanApplication(
             )
 
 
-
             currentPage?.inputs?.forEach { input ->
                 InputRow(
                     loanField = input,
@@ -65,8 +74,20 @@ fun LoanApplication(
                         if (input.tipType != TipsSuggestionType.NONE) {
                             viewModel.loadSuggestions(newValue, input.tipType, input.name)
                         }
-                    },
 
+                        // Если текст изменился, сбрасываем валидацию до тех пор,
+                        // пока LaunchedEffect в InputRow не отработает заново
+                        if (validationStatus[input.name] == true) {
+                            validationStatus = validationStatus + (input.name to false)
+                        }
+
+                        if (input.tipType != TipsSuggestionType.NONE) {
+                            viewModel.loadSuggestions(newValue, input.tipType, input.name)
+                        }
+                    },
+                    onValidationChanged = { isValid ->
+                        validationStatus = validationStatus + (input.name to isValid)
+                    },
                     suggestion = viewModel.suggestions[input.name],
                     isCurrency = input.isCurrency,
                     selectedCurrency = viewModel.formCurrency[input.name] ?: Currency.USD,
@@ -81,7 +102,12 @@ fun LoanApplication(
             Spacer(Modifier.height(20.dp))
         }
 
-        ApplicationNavigationButtons(onBackPage, onNextPage, "Продолжить")
+        ApplicationNavigationButtons(
+            onBackPage = onBackPage,
+            onNextPage = onNextPage,
+            buttonName = "Продолжить",
+            isNextEnabled = isPageValid
+        )
     }
 }
 

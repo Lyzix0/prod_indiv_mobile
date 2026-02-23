@@ -39,8 +39,10 @@ fun ShowLoanConfirm(
 
     Scaffold(
         bottomBar = {
-            ApplicationNavigationButtons(onBack, onConfirm,
-                "Отправить")
+            ApplicationNavigationButtons(
+                onBack, onConfirm,
+                "Отправить",
+            )
         }
     ) {
         Column(
