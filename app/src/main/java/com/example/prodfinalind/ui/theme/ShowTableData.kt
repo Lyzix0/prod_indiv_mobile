@@ -29,7 +29,7 @@ fun ShowTableData(formData: Map<String, String>) {
         Row(modifier = Modifier.fillMaxWidth()
                 .background(Color.LightGray.copy(alpha = 0.2f)).padding(8.dp)
         ) {
-            Text(text = "Поле", modifier = Modifier.weight(1f),
+            Text(text = "Поле", modifier = Modifier.weight(0.8f),
                 style = LoanHubTypography.labelLarge, fontWeight = FontWeight.Bold)
 
             Text(text = "Значение", modifier = Modifier.weight(1f),
@@ -43,7 +43,7 @@ fun ShowTableData(formData: Map<String, String>) {
                 Row(modifier = Modifier.fillMaxWidth().padding(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(text = label, modifier = Modifier.weight(1f),
+                    Text(text = label, modifier = Modifier.weight(0.8f),
                         style = LoanHubTypography.bodySmall)
 
                     Box(modifier = Modifier.width(1.dp).height(20.dp)

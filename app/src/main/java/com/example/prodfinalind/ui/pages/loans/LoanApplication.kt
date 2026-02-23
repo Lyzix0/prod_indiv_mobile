@@ -27,7 +27,8 @@ import com.example.prodfinalind.ui.theme.LoanHubTypography
 fun LoanApplication(
     loanType: LoanType, pageNumber: Int,
     onNextPage: () -> Unit, onBackPage: () -> Unit,
-    viewModel: LoanViewModel = viewModel()
+    viewModel: LoanViewModel = viewModel(),
+    color: Color = Color.Black
 ) {
     val allPages = getFieldsByType(loanType).pages
     val currentPage = allPages.getOrNull(pageNumber)
@@ -41,7 +42,7 @@ fun LoanApplication(
 
     Column(modifier = Modifier.fillMaxSize()) {
         // прогресс по заполнению заявки
-        StepProgressBar(currentStep = pageNumber, totalSteps = totalPages)
+        StepProgressBar(currentStep = pageNumber, totalSteps = totalPages, color)
 
         Column(
             Modifier
@@ -77,7 +78,6 @@ fun LoanApplication(
                         if (input.tipType != TipsSuggestionType.NONE) {
                             viewModel.loadSuggestions(newValue, input.tipType, input.name)
                         }
-
                         // Если текст изменился, сбрасываем валидацию до тех пор,
                         // пока LaunchedEffect в InputRow не отработает заново
                         if (validationStatus[input.name] == true) {
@@ -107,13 +107,14 @@ fun LoanApplication(
             onBackPage = onBackPage,
             onNextPage = onNextPage,
             buttonName = "Продолжить",
-            isNextEnabled = isPageValid
+            isNextEnabled = isPageValid,
+            color = color
         )
     }
 }
 
 @Composable
-fun StepProgressBar(currentStep: Int, totalSteps: Int) {
+fun StepProgressBar(currentStep: Int, totalSteps: Int, color: Color) {
     Row(modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp, start = 2.dp, end = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
@@ -121,7 +122,7 @@ fun StepProgressBar(currentStep: Int, totalSteps: Int) {
             val isActive = i == currentStep
             Box(modifier = Modifier.height(4.dp).weight(1f)
                     .background(
-                        color = if (isActive) Color.Black else Color(0xFFE0E0E0),
+                        color = if (isActive) color else Color(0xFFE0E0E0),
                         shape = RoundedCornerShape(4.dp)
                     )
             )

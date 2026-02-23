@@ -20,6 +20,7 @@ import com.example.prodfinalind.data.local.LoanFields.getFieldsByType
 import com.example.prodfinalind.data.local.saveFile
 import com.example.prodfinalind.domain.LoanApplicationFile
 import com.example.prodfinalind.domain.LoanViewModel
+import com.example.prodfinalind.domain.loans
 
 
 sealed class LoansScreen(val route: String) {
@@ -88,10 +89,21 @@ fun LoanNavigation(viewModel: LoanViewModel = viewModel()) {
             val loanType = LoanType.valueOf(loanTypeStr)
             val pages = getFieldsByType(loanType).pages
 
+            val loanItem = loans.find { it.type == loanType }
+            val context = LocalContext.current
             LoanApplication(
                 loanType = loanType,
                 pageNumber = pageIndex,
                 onNextPage = {
+                    val formData: Map<String, String> = viewModel.formData.toMutableMap().also { map ->
+                        viewModel.formDataRub.forEach { (key) ->
+                            map[key] = (viewModel.formDataRub[key] ?: "") + " ₽"
+                        }
+                    }
+
+                    saveFile(LoanApplicationFile(loanType, formData),
+                        context, true)
+
                     if (pageIndex < pages.size - 1) {
                         navController.navigate(LoansScreen.EnterLoanData.createRoute(loanType, pageIndex + 1))
                     } else {
@@ -99,7 +111,8 @@ fun LoanNavigation(viewModel: LoanViewModel = viewModel()) {
                     }
                 },
                 onBackPage = { navController.popBackStack() },
-                viewModel = viewModel
+                viewModel = viewModel,
+                color = loanItem!!.iconColor
             )
         }
 

@@ -60,6 +60,7 @@ fun LoanRow(loan: LoanItem, onOpen: (LoanType) -> Unit) {
                 Icon(painter = painterResource(loan.icon), contentDescription = null,
                     tint = Color.White, modifier = Modifier.size(28.dp))
             }
+
             Spacer(modifier = Modifier.width(16.dp))
 
             Column {

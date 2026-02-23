@@ -10,9 +10,13 @@ import java.util.Locale
 
 // Функции для работы с файлами заявок по кредиту.
 // Они загружаются файлами в кеш и недоступны другим приложениям (мне известна такая информация)
-fun saveFile(application: LoanApplicationFile, context: Context) {
+fun saveFile(application: LoanApplicationFile, context: Context, draft: Boolean = false) {
     // по дефолту файл загружается в кеш в csv формате
-    val file = File.createTempFile(application.loanType.name, ".csv", context.cacheDir)
+    val file = if (!draft) {
+        File.createTempFile(application.loanType.name, ".csv", context.cacheDir)
+    } else {
+        File.createTempFile("draft" + application.loanType.name, ".csv", context.cacheDir)
+    }
 
     var fileData = "loanType;${application.loanType.name}\n"
     for (x in application.data) {
@@ -21,11 +25,22 @@ fun saveFile(application: LoanApplicationFile, context: Context) {
     file.writeText(fileData)
 }
 
-fun getFileNames(context: Context): List<String> {
-    val cacheFiles = context.cacheDir.list()
-    return cacheFiles?.toList() ?: emptyList()
-}
+fun getFileNames(context: Context, drafts: Boolean = false): List<String> {
+    val cacheFiles = context.cacheDir.list() ?: return emptyList()
 
+    val lst: MutableList<String> = mutableListOf()
+
+    for (x in cacheFiles) {
+        if (drafts && x.startsWith("draft")) {
+            lst.add(x)
+        } else if (!drafts && !x.startsWith("draft")) {
+            lst.add(x)
+        }
+    }
+
+    println(lst)
+    return lst
+}
 fun getFileData(filename: String, context: Context): String? {
     val file = File(context.cacheDir, filename)
 

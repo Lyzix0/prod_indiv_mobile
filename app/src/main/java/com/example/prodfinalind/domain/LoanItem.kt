@@ -19,13 +19,13 @@ val loans = listOf(
         Color(0xFF4527A0), "На любые цели до 5 000 000 ₽"),
 
     LoanItem("Ипотека", LoanType.MORTGAGE, R.drawable.ic_home_image,
-        Color(0xFFFF4081), "Ставки от 6% в новостройках"),
+        Color(0xFFD33568), "Ставки от 6% в новостройках"),
 
     LoanItem("Автокредит", LoanType.CAR_LOAN, R.drawable.ic_car_image,
-        Color(0xFF2196F3), "На покупку нового автомобиля"),
+        Color(0xFF1C7AC0), "На покупку нового автомобиля"),
 
     LoanItem("Кредитная карта", LoanType.CREDIT_CARD, R.drawable.ic_credit_card,
-        Color(0xFFFFB300), "До 120 дней без процентов")
+        Color(0xFFC58B01), "До 120 дней без процентов")
 )
 
 data class LoanApplicationFile(

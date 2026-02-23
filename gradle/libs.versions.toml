@@ -21,6 +21,7 @@ material3 = "1.4.0"
 navigation3Ui = "1.0.1"
 retrofitVersion = "3.0.0"
 securityCrypto = "1.1.0"
+foundationLayout = "1.10.3"
 
 [libraries]
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
@@ -50,7 +51,6 @@ jupiter-junit-jupiter = { group = "org.junit.jupiter", name = "junit-jupiter", v
 material3 = { group = "androidx.compose.material3", name = "material3", version.ref = "material3" }
 androidx-navigation3-ui = { group = "androidx.navigation3", name = "navigation3-ui", version.ref = "navigation3Ui" }
 retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofitVersion" }
-androidx-security-crypto = { group = "androidx.security", name = "security-crypto", version.ref = "securityCrypto" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
