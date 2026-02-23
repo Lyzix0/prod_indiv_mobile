@@ -112,8 +112,8 @@ fun LoanNavigation(viewModel: LoanViewModel = viewModel()) {
 
             // соединяем formData и currencyData из viewModel
             val formData: Map<String, String> = viewModel.formData.toMutableMap().also { map ->
-                viewModel.formCurrency.forEach { (key, currency) ->
-                    map[key] = (map[key] ?: "") + " ${currency.symbol}"
+                viewModel.formDataRub.forEach { (key) ->
+                    map[key] = (viewModel.formDataRub[key] ?: "") + " ₽"
                 }
             }
 

@@ -39,22 +39,24 @@ fun ShowTableData(formData: Map<String, String>) {
         HorizontalDivider(thickness = 2.dp, color = Color.Gray)
 
         formData.forEach { (label, value) ->
-            Row(modifier = Modifier.fillMaxWidth().padding(8.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(text = label, modifier = Modifier.weight(1f),
-                    style = LoanHubTypography.bodySmall)
+            if (label != "loanType") {
+                Row(modifier = Modifier.fillMaxWidth().padding(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(text = label, modifier = Modifier.weight(1f),
+                        style = LoanHubTypography.bodySmall)
 
-                Box(modifier = Modifier.width(1.dp).height(20.dp)
-                    .background(Color.LightGray))
+                    Box(modifier = Modifier.width(1.dp).height(20.dp)
+                        .background(Color.LightGray))
 
-                Spacer(Modifier.width(8.dp))
+                    Spacer(Modifier.width(8.dp))
 
-                Text(text = value, modifier = Modifier.weight(1f),
-                    style = LoanHubTypography.bodyMedium,
-                    color = MaterialTheme.colorScheme.primary)
+                    Text(text = value, modifier = Modifier.weight(1f),
+                        style = LoanHubTypography.bodyMedium,
+                        color = MaterialTheme.colorScheme.primary)
+                }
+                HorizontalDivider(thickness = 1.dp, color = Color.LightGray)
             }
-            HorizontalDivider(thickness = 1.dp, color = Color.LightGray)
         }
     }
 }

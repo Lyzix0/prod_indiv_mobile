@@ -78,7 +78,8 @@ fun InputRow(
             return@LaunchedEffect
         }
 
-        delay(1000) // задержка после ввода перед валидацией
+        // у меня почти кончились деньги поэтому такая задержка
+        delay(1200) // задержка после ввода перед валидацией
 
         var currentFailed: Validator? = null
         for (validator in loanField.validation) {

@@ -1,6 +1,8 @@
 package com.example.prodfinalind.ui.pages.my_applications
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -20,7 +22,7 @@ fun ApplicationPage(fileName: String, onBack: () -> Boolean) {
 
 @Composable
 fun ShowApplication(fileData: String, onBack: () -> Boolean) {
-    Column(modifier = Modifier){
+    Column(modifier = Modifier.verticalScroll(rememberScrollState())){
 
         // превращаем данные файла в хэш таблицу
         val dataMap = fileData.lines()
