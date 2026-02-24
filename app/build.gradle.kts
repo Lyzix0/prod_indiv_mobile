@@ -85,10 +85,6 @@ dependencies {
     // Material Design 3
     implementation(libs.androidx.material3)
 
-    // Compose Preview
-    implementation(libs.androidx.ui.tooling.preview)
-    debugImplementation(libs.androidx.ui.tooling)
-
     // Optional - Integration with activities
     implementation(libs.androidx.activity.compose)
 
