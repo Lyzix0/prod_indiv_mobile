@@ -48,7 +48,7 @@ fun ApplicationNavigationButtons(
 
         // далее
         Button(
-            enabled = true, // если валидация прошла
+            enabled = isNextEnabled, // если валидация прошла
             onClick = onNextPage,
             modifier = Modifier.height(40.dp).weight(1f),
             shape = RoundedCornerShape(16.dp),

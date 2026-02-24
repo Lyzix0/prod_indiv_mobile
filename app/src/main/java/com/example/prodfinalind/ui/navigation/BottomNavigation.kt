@@ -61,6 +61,7 @@ data class BarItem(
 @Composable
 fun BottomNavigationBar(navController: NavController) {
     // позаимствовал тут https://metanit.com/kotlin/jetpack/17.4.php
+    // нижняя навигация. Показывается всегда
 
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
@@ -69,7 +70,6 @@ fun BottomNavigationBar(navController: NavController) {
 
 @Composable
 fun NavigationUi(navController: NavController, currentDestination: NavDestination?) {
-    // ui сгенирила нейронка
     Box(
         modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp),
         contentAlignment = Alignment.Center

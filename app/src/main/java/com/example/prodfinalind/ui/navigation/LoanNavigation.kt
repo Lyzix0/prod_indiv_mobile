@@ -21,18 +21,22 @@ import com.example.prodfinalind.domain.loans
 
 
 sealed class LoansScreen(val route: String) {
-    object Loans : LoansScreen("loans_main")
+    object Loans : LoansScreen("loans_main") // экран с выбором кредита
+
     object EnterLoanData : LoansScreen("enter_loan_data/{loanType}/{pageIndex}") {
+        // принимает тип кредитной заявки и страницу
         fun createRoute(loanType: LoanType, pageIndex: Int) =
             "enter_loan_data/${loanType.name}/$pageIndex"
     }
     object Summary : LoansScreen("summary/{loanType}") {
+        // итоговая табличка
         fun createRoute(loanType: LoanType) = "summary/${loanType.name}"
     }
 }
 
 
 fun NavGraphBuilder.loanGraph(navController: NavHostController, viewModel: LoanViewModel) {
+    // навигация по кредитной заявке. Есть основной экран, экраны заполнения (этапы), и предпросмотр
     navigation(startDestination = LoansScreen.Loans.route, route = Destinations.LOANS) {
 
         composable(LoansScreen.Loans.route) {
@@ -60,7 +64,7 @@ fun NavGraphBuilder.loanGraph(navController: NavHostController, viewModel: LoanV
                 onNextPage = {
                     // сохранение черновика
                     viewModel.saveData(loanType, context, true)
-
+                    
                     if (pageIndex < pages.size - 1) {
                         navController.navigate(LoansScreen.EnterLoanData.createRoute(loanType, pageIndex + 1))
                     } else {

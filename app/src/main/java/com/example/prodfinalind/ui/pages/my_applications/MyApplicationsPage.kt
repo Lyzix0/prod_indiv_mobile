@@ -103,7 +103,7 @@ fun MyApplicationsPage(
         Text(
             text = "Мои заявки",
             style = LoanHubTypography.titleLarge,
-            modifier = Modifier.padding(vertical = 12.dp)
+            modifier = Modifier.padding(bottom = 12.dp)
         )
 
         Row(

@@ -1,8 +1,5 @@
 package com.example.prodfinalind.domain
 
-enum class Currency(val symbol: String) {
-    USD("$"),
-    EUR("€"),
-    RUB("₽"),
-    CNY("¥")
+enum class Currency() {
+    USD, EUR, RUB, CNY, USDT
 }

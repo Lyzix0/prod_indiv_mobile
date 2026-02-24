@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.example.prodfinalind.data.local.getFileData
+import com.example.prodfinalind.domain.calculateProbability
 import com.example.prodfinalind.ui.theme.LoanHubTypography
 import com.example.prodfinalind.ui.theme.ShowTableData
 
@@ -35,24 +36,39 @@ fun ApplicationPage(
     onEdit: () -> Unit
 ) {
     Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-        Row(modifier = Modifier.fillMaxWidth()
-            .clickable(onClick = { onBack() })
-            .padding(bottom=15.dp),
+        Row(
+            modifier = Modifier.fillMaxWidth()
+                .clickable(onClick = { onBack() })
+                .padding(bottom = 15.dp),
 
             horizontalArrangement = Arrangement.Start
         ) {
-            Icon(imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                 contentDescription = "Назад", modifier = Modifier.padding(end = 8.dp)
-                    .size(36.dp))
+                    .size(36.dp)
+            )
 
-            Text(text = "Назад", style = LoanHubTypography.titleMedium,
+            Text(
+                text = "Назад", style = LoanHubTypography.titleMedium,
                 modifier = Modifier.align(Alignment.CenterVertically) // Центрируем текст по вертикали
             )
         }
 
         val fileData = getFileData(fileName, LocalContext.current)
         if (fileData != null) {
-            ShowApplication(fileData)
+            val dataMap = fileData.lines()
+                .filter { it.contains(";") }
+                .associate { line ->
+                    val parts = line.split(";")
+                    val key = parts[0]
+                    val value = parts.getOrNull(1) ?: ""
+                    key to value
+                }
+
+            val probability = calculateProbability(dataMap)
+
+            ShowTableData(dataMap, probability)
         } else {
             Text("Ничего не найдено... увы")
         }
@@ -64,32 +80,19 @@ fun ApplicationPage(
                 .padding(vertical = 10.dp, horizontal = 4.dp).height(44.dp),
             shape = RoundedCornerShape(16.dp),
             colors = ButtonDefaults.buttonColors
-                (containerColor = Color(149, 130, 203, 240),
-                contentColor = Color.White),
+                (
+                containerColor = Color(149, 130, 203, 240),
+                contentColor = Color.White
+            ),
 
             elevation = ButtonDefaults.buttonElevation(defaultElevation = 2.dp)
         ) {
-            Icon(imageVector = Icons.Default.Edit, contentDescription = null,
-                modifier = Modifier.size(26.dp).padding(end = 8.dp))
+            Icon(
+                imageVector = Icons.Default.Edit, contentDescription = null,
+                modifier = Modifier.size(26.dp).padding(end = 8.dp)
+            )
 
             Text(text = "Редактировать", style = LoanHubTypography.bodyLarge)
         }
-    }
-}
-
-@Composable
-fun ShowApplication(fileData: String) {
-    Column{
-        // превращаем данные файла в хэш таблицу
-        val dataMap = fileData.lines()
-            .filter { it.contains(";") }
-            .associate { line ->
-                val parts = line.split(";")
-                val key = parts[0]
-                val value = parts.getOrNull(1) ?: ""
-                key to value
-            }
-
-        ShowTableData(dataMap)
     }
 }

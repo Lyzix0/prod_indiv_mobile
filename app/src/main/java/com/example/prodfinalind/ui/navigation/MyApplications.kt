@@ -17,8 +17,9 @@ import com.example.prodfinalind.ui.pages.my_applications.MyApplicationsPage
 
 
 sealed class ApplicationsScreen(val route: String) {
-    object List : ApplicationsScreen("applications_list")
+    object List : ApplicationsScreen("applications_list") // список всех заявок с черновиками
     object Details : ApplicationsScreen("application_details/{fileName}") {
+        // открывает табличку заполненную. Ее можно отредактировать
         fun createRoute(fileName: String) = "application_details/$fileName"
     }
 }
@@ -35,9 +36,11 @@ fun NavGraphBuilder.applicationsGraph(navController: NavHostController,
             val context = LocalContext.current
 
             MyApplicationsPage(
+                // открытие файла
                 onOpenFile = { fileName ->
                     navController.navigate(ApplicationsScreen.Details.createRoute(fileName))
                 },
+                // открытие черновика
                 onOpenDraft = { draftName ->
                     val fileData = getFileData(draftName, context)
 
@@ -81,6 +84,8 @@ fun NavGraphBuilder.applicationsGraph(navController: NavHostController,
                 fileName = fileName,
                 onBack = { navController.popBackStack() },
                 onEdit = {
+                    // при редактировании переходим по нижней навигации и начинаем заполнять заного заявку.
+                    // отличие только в том, что поля некоторые уже заполнены
                     val fileData = getFileData(fileName, context)
                     val applicationFile = loanApplicationFileFromString(fileData!!)
 
@@ -91,6 +96,7 @@ fun NavGraphBuilder.applicationsGraph(navController: NavHostController,
                             val cleanValue = value.replace(" ₽", "")
                             viewModel.formData[key] = cleanValue
 
+                            // если валюта (уже в рублях)
                             if (value.endsWith(" ₽")) {
                                 viewModel.formDataRub[key] = cleanValue
                             }
