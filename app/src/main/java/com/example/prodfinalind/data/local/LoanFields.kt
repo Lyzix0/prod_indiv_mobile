@@ -1,6 +1,6 @@
 package com.example.prodfinalind.data.local
 
-import com.example.prodfinalind.data.remote.TipsSuggestionType
+import com.example.prodfinalind.domain.enums.TipsSuggestionType
 import com.example.prodfinalind.domain.CarNameValidator
 import com.example.prodfinalind.domain.CodeValidator
 import com.example.prodfinalind.domain.CyrrilicValidator
@@ -10,15 +10,16 @@ import com.example.prodfinalind.domain.EmailValidator
 import com.example.prodfinalind.domain.FioValidator
 import com.example.prodfinalind.domain.InnValidator
 import com.example.prodfinalind.domain.LoanApplication
+import com.example.prodfinalind.domain.LoanApplicationFile
 import com.example.prodfinalind.domain.LoanApplicationPage
 import com.example.prodfinalind.domain.LoanInput
-import com.example.prodfinalind.domain.LoanType
 import com.example.prodfinalind.domain.NameValidator
 import com.example.prodfinalind.domain.NotEmptyValidator
 import com.example.prodfinalind.domain.PassportNumberValidator
 import com.example.prodfinalind.domain.PhoneNumberValidator
 import com.example.prodfinalind.domain.PostalCodeValidator
 import com.example.prodfinalind.domain.SnilsValidator
+import com.example.prodfinalind.domain.enums.LoanType
 import kotlin.collections.listOf
 
 /**
@@ -203,5 +204,31 @@ object LoanFields {
             LoanType.MORTGAGE -> mortgage
             LoanType.CAR_LOAN -> carLoan
         }
+    }
+
+    /**
+     * Проверка на то, является ли файл заявкой, а не просто случайными строками
+     */
+    fun findMatchingType(file: LoanApplicationFile): LoanType? {
+        val fileKeys = (file.data.keys - "loanType").toSet()
+
+        val allConfigs = listOf(
+            LoanType.CONSUMER to consumerLoan,
+            LoanType.CREDIT_CARD to creditCard,
+            LoanType.MORTGAGE to mortgage,
+            LoanType.CAR_LOAN to carLoan
+        )
+
+        for ((type, application) in allConfigs) {
+            val configFields = application.pages
+                .flatMap { it.inputs }
+                .map { it.name }
+                .toSet()
+
+            if (configFields == fileKeys) {
+                return type
+            }
+        }
+        return null
     }
 }

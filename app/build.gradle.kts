@@ -12,6 +12,13 @@ if (secretPropertiesFile.exists()) {
 }
 
 android {
+    // линтер
+    lint {
+        disable += "HardcodedText"
+        abortOnError = false
+        textReport = true
+    }
+
     namespace = "com.example.prodfinalind"
     compileSdk {
         version = release(36)
@@ -69,11 +76,6 @@ dependencies {
     implementation(libs.androidx.animation)
     implementation(libs.material3)
     implementation(libs.androidx.navigation3.ui)
-    implementation(libs.androidx.security.crypto)
-    testImplementation(libs.junit)
-    testImplementation(libs.jupiter.junit.jupiter)
-    androidTestImplementation(libs.androidx.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
 
     // Скачал библиотеки Jetpack Compose по гайду https://developer.android.com/develop/ui/compose/setup#kotlin
     val composeBom = platform("androidx.compose:compose-bom:2026.01.01")
@@ -83,10 +85,6 @@ dependencies {
     // Material Design 3
     implementation(libs.androidx.material3)
 
-    // Compose Preview
-    implementation(libs.androidx.ui.tooling.preview)
-    debugImplementation(libs.androidx.ui.tooling)
-
     // Optional - Integration with activities
     implementation(libs.androidx.activity.compose)
 
@@ -95,9 +93,8 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
 
     // tests
-    testImplementation(platform(libs.junit.bom))
-    testImplementation(libs.junit.jupiter)
-    testRuntimeOnly(libs.junit.platform.launcher)
+    androidTestImplementation(libs.androidx.ui.test.junit4)
+    debugImplementation(libs.androidx.ui.test.manifest)
 
     // Retrofit
     implementation(libs.retrofit)

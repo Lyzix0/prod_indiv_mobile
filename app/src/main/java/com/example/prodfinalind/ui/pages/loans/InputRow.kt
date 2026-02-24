@@ -43,7 +43,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
-import com.example.prodfinalind.domain.Currency
+import com.example.prodfinalind.domain.enums.Currency
 import com.example.prodfinalind.domain.LoanInput
 import com.example.prodfinalind.domain.Validator
 import com.example.prodfinalind.ui.theme.LoanHubTypography

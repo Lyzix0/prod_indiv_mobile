@@ -36,7 +36,7 @@ import androidx.compose.ui.unit.sp
 import com.example.prodfinalind.R
 import com.example.prodfinalind.data.local.getFileCreationDate
 import com.example.prodfinalind.data.local.getLoanTypeFromFileName
-import com.example.prodfinalind.domain.LoanType
+import com.example.prodfinalind.domain.enums.LoanType
 import com.example.prodfinalind.ui.theme.LoanHubTypography
 
 @Composable
@@ -57,7 +57,10 @@ fun ApplicationRow(
     val creationDate = getFileCreationDate(fileName, LocalContext.current)
 
     // открыто меню с экспортом файла или нет
-    var expanded by remember { mutableStateOf(false) }
+    var expandedFile by remember { mutableStateOf(false) }
+
+    // подтверждение удаления
+    var expandedTrash by remember { mutableStateOf(false) }
 
     Column(
         modifier = modifier
@@ -90,31 +93,44 @@ fun ApplicationRow(
 
             // меню экспорта
             Box {
-                IconButton(onClick = { expanded = true }) {
+                IconButton(onClick = { expandedFile = true }) {
                     Icon(imageVector = Icons.Default.Email,
                         tint = Color(0xFF1976D2), contentDescription = "")
                 }
 
-                DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+                DropdownMenu(expanded = expandedFile, onDismissRequest = { expandedFile = false }) {
                     DropdownMenuItem(text = { Text("Сохранить в json") },
                         onClick = {
-                            expanded = false
+                            expandedFile = false
                             onExport("json")
                         }
                     )
                     DropdownMenuItem(text = { Text("Сохранить в csv") },
                         onClick = {
-                            expanded = false
+                            expandedFile = false
                             onExport("csv")
                         }
                     )
                 }
             }
 
-            // кнопка для удаления (TODO: подтверждение удаления)
-            IconButton(onClick = onDelete){
-                Icon(imageVector = Icons.Default.Delete,
-                    tint = Color(0xFFE57373), contentDescription = "",)
+            // удаление файла с подтверждением пользователя
+            Box {
+                IconButton(onClick = { expandedTrash = !expandedTrash }) {
+                    Icon(imageVector = Icons.Default.Delete,
+                        tint = Color(0xFFE57373), contentDescription = "",
+                    )
+                }
+                DropdownMenu(expanded = expandedTrash, onDismissRequest = { expandedTrash = false }) {
+                    DropdownMenuItem(
+                        text = { Text("Удалить заявку",
+                            style = LoanHubTypography.bodyMedium) },
+                        onClick = {
+                            expandedTrash = false
+                            onDelete()
+                        }
+                    )
+                }
             }
         }
 

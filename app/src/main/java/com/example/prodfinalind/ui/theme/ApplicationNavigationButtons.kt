@@ -26,7 +26,8 @@ fun ApplicationNavigationButtons(
     onBackPage: () -> Unit,
     onNextPage: () -> Unit,
     buttonName: String,
-    isNextEnabled: Boolean = true
+    isNextEnabled: Boolean = true,
+    color: Color = Color.Black
 ) {
     Row(modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp, start = 4.dp, end = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -47,13 +48,12 @@ fun ApplicationNavigationButtons(
 
         // далее
         Button(
-            // enabled = isNextEnabled // если валидация прошла
-            enabled = true,
+            enabled = isNextEnabled, // если валидация прошла
             onClick = onNextPage,
             modifier = Modifier.height(40.dp).weight(1f),
             shape = RoundedCornerShape(16.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = Color.Black,
+                containerColor = color,
                 contentColor = Color.White
             ),
             elevation = ButtonDefaults.buttonElevation(defaultElevation = 2.dp)

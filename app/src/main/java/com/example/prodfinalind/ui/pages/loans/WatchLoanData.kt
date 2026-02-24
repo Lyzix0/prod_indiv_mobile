@@ -9,8 +9,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.prodfinalind.data.local.LoanFields.getFieldsByType
-import com.example.prodfinalind.domain.LoanType
 import com.example.prodfinalind.domain.LoanViewModel
+import com.example.prodfinalind.domain.enums.LoanType
 import com.example.prodfinalind.ui.theme.ApplicationNavigationButtons
 import com.example.prodfinalind.ui.theme.LoanHubTypography
 import com.example.prodfinalind.ui.theme.ShowTableData

@@ -1,6 +1,6 @@
 package com.example.prodfinalind.domain
 
-import com.example.prodfinalind.data.remote.ValidationSuggestionType
+import com.example.prodfinalind.domain.enums.ValidationSuggestionType
 import com.example.prodfinalind.repository.RemoteValidator
 import com.example.prodfinalind.repository.objects.RemoteValidatorClient
 import java.time.LocalDate

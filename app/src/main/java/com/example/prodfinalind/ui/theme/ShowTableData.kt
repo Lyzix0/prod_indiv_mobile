@@ -19,44 +19,60 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.prodfinalind.domain.ApprovalProbability
+import com.example.prodfinalind.domain.enums.LoanType
 
 // таблица, показывается в "моих заявках" и при предварительном просмотре
 @Composable
-fun ShowTableData(formData: Map<String, String>) {
+fun ShowTableData(formData: Map<String, String>, probability: ApprovalProbability? = null) {
     Column(
         modifier = Modifier.fillMaxWidth().border(1.dp, Color.LightGray)
     ) {
-        Row(modifier = Modifier.fillMaxWidth()
-                .background(Color.LightGray.copy(alpha = 0.2f)).padding(8.dp)
-        ) {
-            Text(text = "Поле", modifier = Modifier.weight(1f),
-                style = LoanHubTypography.labelLarge, fontWeight = FontWeight.Bold)
-
-            Text(text = "Значение", modifier = Modifier.weight(1f),
-                style = LoanHubTypography.labelLarge, fontWeight = FontWeight.Bold)
+        // Шапка
+        Row(modifier = Modifier.fillMaxWidth().background(Color.LightGray.copy(alpha = 0.2f)).padding(8.dp)) {
+            Text("Поле", Modifier.weight(0.8f), style = LoanHubTypography.labelLarge, fontWeight = FontWeight.Bold)
+            Text("Значение", Modifier.weight(1f), style = LoanHubTypography.labelLarge, fontWeight = FontWeight.Bold)
         }
-
         HorizontalDivider(thickness = 2.dp, color = Color.Gray)
 
-        formData.forEach { (label, value) ->
-            if (label != "loanType") {
-                Row(modifier = Modifier.fillMaxWidth().padding(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(text = label, modifier = Modifier.weight(1f),
-                        style = LoanHubTypography.bodySmall)
+        // Основные поля
+        formData.filter { it.key != "loanType" }.forEach { entry ->
+            TableRow(label = entry.key, value = entry.value)
+        }
 
-                    Box(modifier = Modifier.width(1.dp).height(20.dp)
-                        .background(Color.LightGray))
-
-                    Spacer(Modifier.width(8.dp))
-
-                    Text(text = value, modifier = Modifier.weight(1f),
-                        style = LoanHubTypography.bodyMedium,
-                        color = MaterialTheme.colorScheme.primary)
-                }
-                HorizontalDivider(thickness = 1.dp, color = Color.LightGray)
+        // Поле "Вероятность подтверждения" (если есть)
+        if (formData["loanType"] != LoanType.CREDIT_CARD.name) { // кредитки не показываем
+            probability?.let {
+                TableRow(
+                    label = "Вероятность подтверждения",
+                    value = it.label,
+                    valueColor = it.color,
+                    isBoldValue = true
+                )
             }
         }
     }
+}
+
+@Composable
+fun TableRow(label: String, value: String,
+             valueColor: Color = Color.Unspecified,
+             isBoldValue: Boolean = false
+) {
+    Row(modifier = Modifier.fillMaxWidth().padding(8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(label, Modifier.weight(0.8f), style = LoanHubTypography.bodySmall)
+        Box(Modifier.width(1.dp).height(20.dp).background(Color.LightGray))
+        Spacer(Modifier.width(8.dp))
+        Text(
+            text = value,
+            modifier = Modifier.weight(1f),
+            style = LoanHubTypography.bodyMedium,
+            color = if (valueColor == Color.Unspecified)
+                MaterialTheme.colorScheme.primary else valueColor,
+            fontWeight = if (isBoldValue) FontWeight.Bold else FontWeight.Normal
+        )
+    }
+    HorizontalDivider(thickness = 1.dp, color = Color.LightGray)
 }

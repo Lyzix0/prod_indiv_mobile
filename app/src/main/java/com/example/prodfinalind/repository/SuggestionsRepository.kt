@@ -2,7 +2,7 @@ package com.example.prodfinalind.repository
 
 import com.example.prodfinalind.BuildConfig
 import com.example.prodfinalind.data.remote.SuggestRequest
-import com.example.prodfinalind.data.remote.TipsSuggestionType
+import com.example.prodfinalind.domain.enums.TipsSuggestionType
 import com.example.prodfinalind.data.remote.UserTipsApi
 import okhttp3.ResponseBody
 import org.json.JSONObject

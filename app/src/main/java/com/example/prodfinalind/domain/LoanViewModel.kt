@@ -1,14 +1,22 @@
 package com.example.prodfinalind.domain
 
+import android.content.Context
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.prodfinalind.data.remote.TipsSuggestionType
+import com.example.prodfinalind.data.local.LoanFields.getFieldsByType
+import com.example.prodfinalind.data.local.saveFile
+import com.example.prodfinalind.domain.enums.TipsSuggestionType
+import com.example.prodfinalind.domain.enums.Currency
+import com.example.prodfinalind.domain.enums.LoanType
 import com.example.prodfinalind.repository.CurrencyRepository
 import com.example.prodfinalind.repository.objects.RetrofitTipClient
 import com.example.prodfinalind.repository.SuggestionRepository
 import com.example.prodfinalind.repository.objects.RetrofitCurrency
 import kotlinx.coroutines.launch
+import kotlin.collections.component1
+import kotlin.collections.component2
+import kotlin.collections.set
 import kotlin.math.floor
 
 // view model нужен, чтобы сохранить состояние предпросмотра и заполнения заявки
@@ -35,6 +43,18 @@ class LoanViewModel : ViewModel() {
         }
     }
 
+    fun saveData(loanType: LoanType, context: Context, draft: Boolean = false) {
+        val allFields = getFieldsByType(loanType)
+            .pages.flatMap { it.inputs }.map { it.name }
+
+        val fullDataMap = allFields.associateWith { "" }.toMutableMap()
+
+        formData.forEach { (key, value) -> fullDataMap[key] = value }
+
+        formDataRub.forEach { (key, value) -> fullDataMap[key] = "$value ₽" }
+        saveFile(LoanApplicationFile(loanType, fullDataMap), context, draft)
+    }
+
     fun convertAndSaveToRub(fieldName: String) {
         val value = formData[fieldName]?.toDoubleOrNull() ?: return
         val currency = formCurrency[fieldName] ?: Currency.USD
@@ -47,5 +67,8 @@ class LoanViewModel : ViewModel() {
 
     fun clearData() {
         formData.clear()
+        formDataRub.clear()
+        formCurrency.clear()
+        suggestions.clear()
     }
 }
