@@ -2,7 +2,7 @@ package com.example.prodfinalind.data.local
 
 import android.content.Context
 import com.example.prodfinalind.domain.LoanApplicationFile
-import com.example.prodfinalind.domain.LoanType
+import com.example.prodfinalind.domain.enums.LoanType
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date

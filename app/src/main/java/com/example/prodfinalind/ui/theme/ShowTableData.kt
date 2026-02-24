@@ -20,7 +20,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.prodfinalind.domain.ApprovalProbability
-import com.example.prodfinalind.domain.LoanType
+import com.example.prodfinalind.domain.enums.LoanType
 
 // таблица, показывается в "моих заявках" и при предварительном просмотре
 @Composable

@@ -7,6 +7,8 @@ import androidx.lifecycle.viewModelScope
 import com.example.prodfinalind.data.local.LoanFields.getFieldsByType
 import com.example.prodfinalind.data.local.saveFile
 import com.example.prodfinalind.data.remote.TipsSuggestionType
+import com.example.prodfinalind.domain.enums.Currency
+import com.example.prodfinalind.domain.enums.LoanType
 import com.example.prodfinalind.repository.CurrencyRepository
 import com.example.prodfinalind.repository.objects.RetrofitTipClient
 import com.example.prodfinalind.repository.SuggestionRepository

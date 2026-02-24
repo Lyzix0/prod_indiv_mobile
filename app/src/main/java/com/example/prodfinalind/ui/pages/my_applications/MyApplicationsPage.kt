@@ -20,8 +20,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.prodfinalind.data.local.*
-import com.example.prodfinalind.domain.LoanType
-import com.example.prodfinalind.domain.SortType
+import com.example.prodfinalind.domain.enums.LoanType
+import com.example.prodfinalind.domain.enums.SortType
 import com.example.prodfinalind.domain.loans
 import com.example.prodfinalind.ui.theme.LoanHubTypography
 

@@ -13,13 +13,13 @@ import com.example.prodfinalind.domain.LoanApplication
 import com.example.prodfinalind.domain.LoanApplicationFile
 import com.example.prodfinalind.domain.LoanApplicationPage
 import com.example.prodfinalind.domain.LoanInput
-import com.example.prodfinalind.domain.LoanType
 import com.example.prodfinalind.domain.NameValidator
 import com.example.prodfinalind.domain.NotEmptyValidator
 import com.example.prodfinalind.domain.PassportNumberValidator
 import com.example.prodfinalind.domain.PhoneNumberValidator
 import com.example.prodfinalind.domain.PostalCodeValidator
 import com.example.prodfinalind.domain.SnilsValidator
+import com.example.prodfinalind.domain.enums.LoanType
 import kotlin.collections.listOf
 
 /**

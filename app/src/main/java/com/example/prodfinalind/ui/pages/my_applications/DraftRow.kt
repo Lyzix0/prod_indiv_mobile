@@ -34,7 +34,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.prodfinalind.R
 import com.example.prodfinalind.data.local.getLoanTypeFromFileName
-import com.example.prodfinalind.domain.LoanType
+import com.example.prodfinalind.domain.enums.LoanType
 import com.example.prodfinalind.ui.theme.LoanHubTypography
 
 @Composable

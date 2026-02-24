@@ -2,7 +2,7 @@ package com.example.prodfinalind.repository
 
 import com.example.prodfinalind.BuildConfig
 import com.example.prodfinalind.data.remote.MoneyConverterApi
-import com.example.prodfinalind.domain.Currency
+import com.example.prodfinalind.domain.enums.Currency
 import org.json.JSONObject
 
 class CurrencyRepository(private val api: MoneyConverterApi) {

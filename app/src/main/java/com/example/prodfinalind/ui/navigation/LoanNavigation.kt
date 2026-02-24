@@ -5,7 +5,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavType
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
-import com.example.prodfinalind.domain.LoanType
 import com.example.prodfinalind.ui.pages.loans.LoanApplication
 import com.example.prodfinalind.ui.pages.loans.LoansPage
 import com.example.prodfinalind.ui.pages.loans.ShowLoanConfirm
@@ -17,6 +16,7 @@ import com.example.prodfinalind.data.local.deleteFile
 import com.example.prodfinalind.data.local.getFileNames
 import com.example.prodfinalind.domain.Destinations
 import com.example.prodfinalind.domain.LoanViewModel
+import com.example.prodfinalind.domain.enums.LoanType
 import com.example.prodfinalind.domain.loans
 
 
@@ -64,7 +64,7 @@ fun NavGraphBuilder.loanGraph(navController: NavHostController, viewModel: LoanV
                 onNextPage = {
                     // сохранение черновика
                     viewModel.saveData(loanType, context, true)
-                    
+
                     if (pageIndex < pages.size - 1) {
                         navController.navigate(LoansScreen.EnterLoanData.createRoute(loanType, pageIndex + 1))
                     } else {

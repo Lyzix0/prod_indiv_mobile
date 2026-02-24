@@ -3,6 +3,7 @@ package com.example.prodfinalind.domain
 import androidx.compose.ui.graphics.Color
 import com.example.prodfinalind.R
 import com.example.prodfinalind.data.remote.TipsSuggestionType
+import com.example.prodfinalind.domain.enums.LoanType
 
 // тип кредита для оформления (экран "кредиты")
 data class LoanItem(
@@ -49,10 +50,3 @@ data class LoanApplicationPage(
 data class LoanApplication(
     val pages: List<LoanApplicationPage>
 )
-
-enum class LoanType(val displayName: String) {
-    CONSUMER("Потребительский"),
-    MORTGAGE("Ипотека"),
-    CAR_LOAN("Автокредит"),
-    CREDIT_CARD("Кредитная карта")
-}

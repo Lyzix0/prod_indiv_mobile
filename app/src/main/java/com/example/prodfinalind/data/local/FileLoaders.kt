@@ -4,7 +4,8 @@ import android.content.Context
 import android.net.Uri
 import com.example.prodfinalind.data.local.LoanFields.findMatchingType
 import com.example.prodfinalind.domain.LoanApplicationFile
-import com.example.prodfinalind.domain.LoanType
+import com.example.prodfinalind.domain.enums.FileDataType
+import com.example.prodfinalind.domain.enums.LoanType
 import org.json.JSONObject
 import java.io.File
 
@@ -40,11 +41,6 @@ fun readFromUri(context: Context, uri: Uri): LoanApplicationFile? {
     }
 }
 
-// преобразует данные из файла в LoanApplicationFile
-
-enum class FileDataType {
-    CSV, JSON
-}
 
 fun loanApplicationFileFromString(data: String, dataType: FileDataType = FileDataType.CSV): LoanApplicationFile? {
     try {
