@@ -16,7 +16,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.prodfinalind.data.local.LoanFields.getFieldsByType
-import com.example.prodfinalind.data.remote.TipsSuggestionType
+import com.example.prodfinalind.domain.enums.TipsSuggestionType
 import com.example.prodfinalind.domain.enums.Currency
 import com.example.prodfinalind.domain.LoanViewModel
 import com.example.prodfinalind.domain.enums.LoanType

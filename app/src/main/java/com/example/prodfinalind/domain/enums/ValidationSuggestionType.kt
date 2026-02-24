@@ -1,4 +1,4 @@
-package com.example.prodfinalind.data.remote
+package com.example.prodfinalind.domain.enums
 
 enum class ValidationSuggestionType(val path: String) {
     PHONE("phone"),

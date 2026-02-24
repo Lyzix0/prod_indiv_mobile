@@ -1,6 +1,6 @@
 package com.example.prodfinalind.data.local
 
-import com.example.prodfinalind.data.remote.TipsSuggestionType
+import com.example.prodfinalind.domain.enums.TipsSuggestionType
 import com.example.prodfinalind.domain.CarNameValidator
 import com.example.prodfinalind.domain.CodeValidator
 import com.example.prodfinalind.domain.CyrrilicValidator

@@ -2,7 +2,7 @@ package com.example.prodfinalind.repository
 
 import com.example.prodfinalind.BuildConfig
 import com.example.prodfinalind.data.remote.RemoteValidatorApi
-import com.example.prodfinalind.data.remote.ValidationSuggestionType
+import com.example.prodfinalind.domain.enums.ValidationSuggestionType
 import com.example.prodfinalind.domain.Validator
 import org.json.JSONArray
 

@@ -1,4 +1,4 @@
-package com.example.prodfinalind.data.remote
+package com.example.prodfinalind.domain.enums
 
 // тип подсказки (нужно для loanItem)
 enum class TipsSuggestionType(val path: String) {
