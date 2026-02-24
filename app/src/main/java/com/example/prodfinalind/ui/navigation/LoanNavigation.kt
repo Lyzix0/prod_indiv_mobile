@@ -1,7 +1,7 @@
 package com.example.prodfinalind.ui.navigation
 
-import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavType
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
@@ -9,7 +9,6 @@ import com.example.prodfinalind.domain.LoanType
 import com.example.prodfinalind.ui.pages.loans.LoanApplication
 import com.example.prodfinalind.ui.pages.loans.LoansPage
 import com.example.prodfinalind.ui.pages.loans.ShowLoanConfirm
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.navigation
@@ -31,15 +30,10 @@ sealed class LoansScreen(val route: String) {
 }
 
 
-fun NavGraphBuilder.loanGraph(navController: NavHostController) {
+fun NavGraphBuilder.loanGraph(navController: NavHostController, viewModel: LoanViewModel) {
     navigation(startDestination = LoansScreen.Loans.route, route = Destinations.LOANS) {
 
-        composable(LoansScreen.Loans.route) { backStackEntry ->
-            val parentEntry = remember(backStackEntry) {
-                navController.getBackStackEntry(Destinations.LOANS)
-            }
-            val viewModel: LoanViewModel = viewModel(parentEntry)
-
+        composable(LoansScreen.Loans.route) {
             LoansPage(onOpen = { loanType ->
                 viewModel.clearData()
                 navController.navigate(LoansScreen.EnterLoanData.createRoute(loanType, 0))
@@ -50,15 +44,10 @@ fun NavGraphBuilder.loanGraph(navController: NavHostController) {
                 navArgument("loanType") { type = NavType.StringType },
                 navArgument("pageIndex") { type = NavType.IntType }))
         { backStackEntry ->
-
-            val parentEntry = remember(backStackEntry) {
-                navController.getBackStackEntry(Destinations.LOANS)
-            }
-            val viewModel: LoanViewModel = viewModel(parentEntry)
-
             val loanTypeStr = backStackEntry.arguments?.getString("loanType") ?: ""
             val pageIndex = backStackEntry.arguments?.getInt("pageIndex") ?: 0
             val loanType = LoanType.valueOf(loanTypeStr)
+            val context = LocalContext.current
 
             val pages = getFieldsByType(loanType).pages
             val loanItem = loans.find { it.type == loanType }
@@ -67,6 +56,9 @@ fun NavGraphBuilder.loanGraph(navController: NavHostController) {
                 pageNumber = pageIndex, viewModel = viewModel,
                 color = loanItem?.iconColor ?: Color.Gray,
                 onNextPage = {
+                    // сохранение черновика
+                    viewModel.saveData(loanType, context, true)
+
                     if (pageIndex < pages.size - 1) {
                         navController.navigate(LoansScreen.EnterLoanData.createRoute(loanType, pageIndex + 1))
                     } else {
@@ -81,16 +73,15 @@ fun NavGraphBuilder.loanGraph(navController: NavHostController) {
                    arguments = listOf(navArgument("loanType") { type = NavType.StringType }))
 
         { backStackEntry ->
-            val parentEntry = remember(backStackEntry) {
-                navController.getBackStackEntry(Destinations.LOANS)
-            }
-            val viewModel: LoanViewModel = viewModel(parentEntry)
-
             val loanTypeStr = backStackEntry.arguments?.getString("loanType") ?: ""
             val loanType = LoanType.valueOf(loanTypeStr)
+            val context = LocalContext.current
 
             ShowLoanConfirm(loanType = loanType, viewModel = viewModel,
                 onConfirm = {
+                    // сохранение всей заявки
+                    viewModel.saveData(loanType, context)
+
                     navController.navigate(LoansScreen.Loans.route) {
                         popUpTo(LoansScreen.Loans.route) { inclusive = true }
                     }

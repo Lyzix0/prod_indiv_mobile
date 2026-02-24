@@ -1,14 +1,19 @@
 package com.example.prodfinalind.domain
 
+import android.content.Context
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.prodfinalind.data.local.saveFile
 import com.example.prodfinalind.data.remote.TipsSuggestionType
 import com.example.prodfinalind.repository.CurrencyRepository
 import com.example.prodfinalind.repository.objects.RetrofitTipClient
 import com.example.prodfinalind.repository.SuggestionRepository
 import com.example.prodfinalind.repository.objects.RetrofitCurrency
 import kotlinx.coroutines.launch
+import kotlin.collections.component1
+import kotlin.collections.component2
+import kotlin.collections.set
 import kotlin.math.floor
 
 // view model нужен, чтобы сохранить состояние предпросмотра и заполнения заявки
@@ -33,6 +38,13 @@ class LoanViewModel : ViewModel() {
                 null
             }
         }
+    }
+
+    fun saveData(loanType: LoanType, context: Context, draft: Boolean = false) {
+        val formData = formData.toMutableMap().also { map ->
+            formDataRub.forEach { (key, value) -> map[key] = "$value ₽" }
+        }
+        saveFile(LoanApplicationFile(loanType, formData), context, draft)
     }
 
     fun convertAndSaveToRub(fieldName: String) {

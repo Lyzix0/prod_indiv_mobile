@@ -46,7 +46,7 @@ enum class FileDataType {
     CSV, JSON
 }
 
-private fun loanApplicationFileFromString(data: String, dataType: FileDataType = FileDataType.CSV): LoanApplicationFile? {
+fun loanApplicationFileFromString(data: String, dataType: FileDataType = FileDataType.CSV): LoanApplicationFile? {
     try {
         // читаем из csv
         return when (dataType) {

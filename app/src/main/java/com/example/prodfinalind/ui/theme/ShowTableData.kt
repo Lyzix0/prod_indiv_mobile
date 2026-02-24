@@ -23,11 +23,16 @@ import androidx.compose.ui.unit.dp
 // таблица, показывается в "моих заявках" и при предварительном просмотре
 @Composable
 fun ShowTableData(formData: Map<String, String>) {
+    val sortedEntries = formData.entries
+        .filter { it.key != "loanType" }
+        .sortedBy { it.key }
+
     Column(
         modifier = Modifier.fillMaxWidth().border(1.dp, Color.LightGray)
     ) {
+        // Шапка таблицы
         Row(modifier = Modifier.fillMaxWidth()
-                .background(Color.LightGray.copy(alpha = 0.2f)).padding(8.dp)
+            .background(Color.LightGray.copy(alpha = 0.2f)).padding(8.dp)
         ) {
             Text(text = "Поле", modifier = Modifier.weight(0.8f),
                 style = LoanHubTypography.labelLarge, fontWeight = FontWeight.Bold)
@@ -38,25 +43,26 @@ fun ShowTableData(formData: Map<String, String>) {
 
         HorizontalDivider(thickness = 2.dp, color = Color.Gray)
 
-        formData.forEach { (label, value) ->
-            if (label != "loanType") {
-                Row(modifier = Modifier.fillMaxWidth().padding(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(text = label, modifier = Modifier.weight(0.8f),
-                        style = LoanHubTypography.bodySmall)
+        sortedEntries.forEach { entry ->
+            val label = entry.key
+            val value = entry.value
 
-                    Box(modifier = Modifier.width(1.dp).height(20.dp)
-                        .background(Color.LightGray))
+            Row(modifier = Modifier.fillMaxWidth().padding(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(text = label, modifier = Modifier.weight(0.8f),
+                    style = LoanHubTypography.bodySmall)
 
-                    Spacer(Modifier.width(8.dp))
+                Box(modifier = Modifier.width(1.dp).height(20.dp)
+                    .background(Color.LightGray))
 
-                    Text(text = value, modifier = Modifier.weight(1f),
-                        style = LoanHubTypography.bodyMedium,
-                        color = MaterialTheme.colorScheme.primary)
-                }
-                HorizontalDivider(thickness = 1.dp, color = Color.LightGray)
+                Spacer(Modifier.width(8.dp))
+
+                Text(text = value, modifier = Modifier.weight(1f),
+                    style = LoanHubTypography.bodyMedium,
+                    color = MaterialTheme.colorScheme.primary)
             }
+            HorizontalDivider(thickness = 1.dp, color = Color.LightGray)
         }
     }
 }

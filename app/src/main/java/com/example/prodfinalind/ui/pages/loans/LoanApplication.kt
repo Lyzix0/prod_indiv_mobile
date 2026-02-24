@@ -89,7 +89,7 @@ fun LoanApplication(
                     },
                     suggestion = viewModel.suggestions[input.name],
                     isCurrency = input.isCurrency,
-                    selectedCurrency = viewModel.formCurrency[input.name] ?: Currency.USD,
+                    selectedCurrency = viewModel.formCurrency[input.name] ?: Currency.RUB,
                     onCurrencyChange = { newCurrency ->
                         if (input.isCurrency) {
                             viewModel.formCurrency[input.name] = newCurrency
