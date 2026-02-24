@@ -65,7 +65,10 @@ fun NavGraphBuilder.loanGraph(navController: NavHostController, viewModel: LoanV
                         navController.navigate(LoansScreen.Summary.createRoute(loanType))
                     }
                 },
-                onBackPage = { navController.popBackStack() }
+                onBackPage = {
+                    viewModel.saveData(loanType, context, true)
+                    navController.popBackStack()
+                }
             )
         }
 
@@ -79,13 +82,18 @@ fun NavGraphBuilder.loanGraph(navController: NavHostController, viewModel: LoanV
 
             ShowLoanConfirm(loanType = loanType, viewModel = viewModel,
                 onConfirm = {
-                    // сохранение всей заявки
                     viewModel.saveData(loanType, context)
+
+                    // TODO: удалить черновик
 
                     navController.navigate(LoansScreen.Loans.route) {
                         popUpTo(LoansScreen.Loans.route) { inclusive = true }
                     }
-                }, onBack = { navController.popBackStack() }
+                },
+                onBack = {
+                    viewModel.saveData(loanType, context, true)
+                    navController.popBackStack()
+                }
             )
         }
     }

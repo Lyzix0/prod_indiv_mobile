@@ -74,12 +74,11 @@ fun getLoanTypeFromFileName(filename: String, context: Context): Pair<String, St
 }
 
 fun getFileCreationDate(filename: String, context: Context): String {
-    // по названию ищет файл и возращает дату
     val file = File(context.cacheDir, filename)
+    if (!file.exists()) return "--.--.---- --:--"
+
     val creationTime = Date(file.lastModified())
-
-    val sdf = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault())
-
+    val sdf = SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault())
     return sdf.format(creationTime)
 }
 

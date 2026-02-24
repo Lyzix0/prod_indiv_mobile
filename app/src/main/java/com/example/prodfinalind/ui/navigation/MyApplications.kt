@@ -32,9 +32,39 @@ fun NavGraphBuilder.applicationsGraph(navController: NavHostController,
         composable(
             route = ApplicationsScreen.List.route,
         ) {
+            val context = LocalContext.current
+
             MyApplicationsPage(
-                onOpen = { fileName ->
+                onOpenFile = { fileName ->
                     navController.navigate(ApplicationsScreen.Details.createRoute(fileName))
+                },
+                onOpenDraft = { draftName ->
+                    val fileData = getFileData(draftName, context)
+
+                    val applicationFile = fileData?.let { loanApplicationFileFromString(it) }
+
+                    if (applicationFile != null) {
+                        viewModel.clearData()
+
+                        applicationFile.data.forEach { (key, value) ->
+                            val cleanValue = value.replace(" ₽", "")
+                            viewModel.formData[key] = cleanValue
+
+                            if (value.endsWith(" ₽")) {
+                                viewModel.formDataRub[key] = cleanValue
+                            }
+                        }
+
+                        navController.navigate(
+                            LoansScreen.EnterLoanData.createRoute(applicationFile.loanType, 0)
+                        ) {
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    }
                 },
             )
         }

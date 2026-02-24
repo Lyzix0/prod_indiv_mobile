@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.prodfinalind.data.local.LoanFields.getFieldsByType
 import com.example.prodfinalind.data.local.saveFile
 import com.example.prodfinalind.data.remote.TipsSuggestionType
 import com.example.prodfinalind.repository.CurrencyRepository
@@ -41,10 +42,15 @@ class LoanViewModel : ViewModel() {
     }
 
     fun saveData(loanType: LoanType, context: Context, draft: Boolean = false) {
-        val formData = formData.toMutableMap().also { map ->
-            formDataRub.forEach { (key, value) -> map[key] = "$value ₽" }
-        }
-        saveFile(LoanApplicationFile(loanType, formData), context, draft)
+        val allFields = getFieldsByType(loanType)
+            .pages.flatMap { it.inputs }.map { it.name }
+
+        val fullDataMap = allFields.associateWith { "" }.toMutableMap()
+
+        formData.forEach { (key, value) -> fullDataMap[key] = value }
+
+        formDataRub.forEach { (key, value) -> fullDataMap[key] = "$value ₽" }
+        saveFile(LoanApplicationFile(loanType, fullDataMap), context, draft)
     }
 
     fun convertAndSaveToRub(fieldName: String) {
