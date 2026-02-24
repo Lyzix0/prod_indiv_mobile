@@ -10,11 +10,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
 import com.example.prodfinalind.domain.Destinations
-import com.example.prodfinalind.ui.navigation.ApplicationsNavigation
 import com.example.prodfinalind.ui.navigation.BottomNavigationBar
-import com.example.prodfinalind.ui.navigation.LoanNavigation
+import com.example.prodfinalind.ui.navigation.applicationsGraph
+import com.example.prodfinalind.ui.navigation.loanGraph
 
 @Composable
 fun LoanHubApp(navController: NavHostController,
@@ -35,10 +34,10 @@ fun LoanHubApp(navController: NavHostController,
             },
         ) {
             // экран моих заявок
-            composable(Destinations.MY_REQUESTS) { ApplicationsNavigation(navController) }
+            applicationsGraph(navController)
 
             // перемещается к навигации кредитов а там уже сохраняется состояние backstack)))
-            composable(Destinations.LOANS) { LoanNavigation() }
+            loanGraph(navController)
         }
 
         // навигация нижняя
