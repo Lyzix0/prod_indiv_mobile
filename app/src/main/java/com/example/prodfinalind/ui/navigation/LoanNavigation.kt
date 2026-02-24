@@ -13,6 +13,8 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.navigation
 import com.example.prodfinalind.data.local.LoanFields.getFieldsByType
+import com.example.prodfinalind.data.local.deleteFile
+import com.example.prodfinalind.data.local.getFileNames
 import com.example.prodfinalind.domain.Destinations
 import com.example.prodfinalind.domain.LoanViewModel
 import com.example.prodfinalind.domain.loans
@@ -84,7 +86,13 @@ fun NavGraphBuilder.loanGraph(navController: NavHostController, viewModel: LoanV
                 onConfirm = {
                     viewModel.saveData(loanType, context)
 
-                    // TODO: удалить черновик
+                    // удаление черновика, если сохранили файл
+                    val draftFiles = getFileNames(context, true)
+                    for (x in draftFiles) {
+                        if (x.contains(loanType.name)) {
+                            deleteFile(x, context)
+                        }
+                    }
 
                     navController.navigate(LoansScreen.Loans.route) {
                         popUpTo(LoansScreen.Loans.route) { inclusive = true }

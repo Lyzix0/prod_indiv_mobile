@@ -65,5 +65,8 @@ class LoanViewModel : ViewModel() {
 
     fun clearData() {
         formData.clear()
+        formDataRub.clear()
+        formCurrency.clear()
+        suggestions.clear()
     }
 }

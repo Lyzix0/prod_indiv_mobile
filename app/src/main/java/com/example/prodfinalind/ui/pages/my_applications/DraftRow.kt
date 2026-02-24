@@ -49,7 +49,9 @@ fun DraftRow(
         LoanType.CAR_LOAN.name -> R.drawable.ic_car_image
         LoanType.CREDIT_CARD.name -> R.drawable.ic_credit_card
 
-        else -> {R.drawable.ic_shopping_cart}
+        else -> {
+            R.drawable.ic_shopping_cart
+        }
     }
 
     // подтверждение удаления
@@ -61,14 +63,18 @@ fun DraftRow(
             .padding(horizontal = 8.dp)
             .clickable { onOpen(fileName) }
     ) {
-        Row(modifier = Modifier.padding(vertical = 8.dp),
+        Row(
+            modifier = Modifier.padding(vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(modifier = Modifier
-                .size(56.dp).clip(RoundedCornerShape(16.dp))
-                .background(Color(0xFFC9C9C9)), contentAlignment = Alignment.Center
+            Box(
+                modifier = Modifier
+                    .size(56.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(Color(0xFFC9C9C9)), contentAlignment = Alignment.Center
             ) {
-                Icon(painter = painterResource(id = icon),
+                Icon(
+                    painter = painterResource(id = icon),
                     contentDescription = null, tint = Color(0xFF677280),
                     modifier = Modifier.size(32.dp)
                 )
@@ -76,7 +82,8 @@ fun DraftRow(
             Spacer(modifier = Modifier.width(16.dp))
 
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = fileNameText?.second ?: "Заявка", fontSize = 17.sp,
+                Text(
+                    text = fileNameText?.second ?: "Заявка", fontSize = 17.sp,
                     style = LoanHubTypography.bodyMedium, color = Color(0xFF212121),
                     modifier = Modifier.padding(bottom = 4.dp)
                 )
@@ -87,14 +94,21 @@ fun DraftRow(
             // удаление файла с подтверждением пользователя
             Box {
                 IconButton(onClick = { expandedTrash = !expandedTrash }) {
-                    Icon(imageVector = Icons.Default.Delete,
+                    Icon(
+                        imageVector = Icons.Default.Delete,
                         tint = Color(0xFFE57373), contentDescription = "",
                     )
                 }
-                DropdownMenu(expanded = expandedTrash, onDismissRequest = { expandedTrash = false }) {
+                DropdownMenu(
+                    expanded = expandedTrash,
+                    onDismissRequest = { expandedTrash = false }) {
                     DropdownMenuItem(
-                        text = { Text("Удалить черновик",
-                            style = LoanHubTypography.bodyMedium) },
+                        text = {
+                            Text(
+                                "Удалить черновик",
+                                style = LoanHubTypography.bodyMedium
+                            )
+                        },
                         onClick = {
                             expandedTrash = false
                             onDelete()
@@ -105,7 +119,8 @@ fun DraftRow(
         }
 
         // разделитель чтобы уютненько было
-        HorizontalDivider(thickness = 1.dp, color = Color(0xFFDADADA),
+        HorizontalDivider(
+            thickness = 1.dp, color = Color(0xFFDADADA),
             modifier = Modifier.padding(start = 72.dp)
         )
     }
