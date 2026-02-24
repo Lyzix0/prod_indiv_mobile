@@ -15,6 +15,13 @@ fun saveFile(application: LoanApplicationFile, context: Context, draft: Boolean 
     val file = if (!draft) {
         File.createTempFile(application.loanType.name, ".csv", context.cacheDir)
     } else {
+        // черновик по определенному типу кредита может быть только один
+        val files = getFileNames(context, true)
+        for (x in files) {
+            if (x.startsWith("draft" + application.loanType.name)) {
+                deleteFile(x, context)
+            }
+        }
         File.createTempFile("draft" + application.loanType.name, ".csv", context.cacheDir)
     }
 
@@ -38,7 +45,6 @@ fun getFileNames(context: Context, drafts: Boolean = false): List<String> {
         }
     }
 
-    println(lst)
     return lst
 }
 fun getFileData(filename: String, context: Context): String? {

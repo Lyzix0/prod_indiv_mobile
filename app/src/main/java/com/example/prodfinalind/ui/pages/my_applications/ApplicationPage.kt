@@ -11,11 +11,14 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.example.prodfinalind.data.local.getFileData
@@ -23,7 +26,11 @@ import com.example.prodfinalind.ui.theme.LoanHubTypography
 import com.example.prodfinalind.ui.theme.ShowTableData
 
 @Composable
-fun ApplicationPage(fileName: String, onBack: () -> Boolean) {
+fun ApplicationPage(
+    fileName: String,
+    onBack: () -> Boolean,
+    onEdit: () -> Unit
+) {
     Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
         Row(modifier = Modifier.fillMaxWidth()
             .clickable(onClick = { onBack() })
@@ -45,6 +52,14 @@ fun ApplicationPage(fileName: String, onBack: () -> Boolean) {
             ShowApplication(fileData)
         } else {
             Text("Ничего не найдено... увы")
+        }
+
+        IconButton(onClick = onEdit) {
+            Icon(
+                imageVector = Icons.Default.Edit,
+                contentDescription = "Редактировать",
+                tint = Color.Gray
+            )
         }
     }
 }

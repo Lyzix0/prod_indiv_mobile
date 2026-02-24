@@ -17,6 +17,7 @@ import com.example.prodfinalind.ui.pages.loans.LoansPage
 import com.example.prodfinalind.ui.pages.loans.ShowLoanConfirm
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.prodfinalind.data.local.LoanFields.getFieldsByType
+import com.example.prodfinalind.data.local.getFileNames
 import com.example.prodfinalind.data.local.saveFile
 import com.example.prodfinalind.domain.LoanApplicationFile
 import com.example.prodfinalind.domain.LoanViewModel
@@ -104,6 +105,8 @@ fun LoanNavigation(viewModel: LoanViewModel = viewModel()) {
                     saveFile(LoanApplicationFile(loanType, formData),
                         context, true)
 
+                    println(getFileNames(context, true))
+                    
                     if (pageIndex < pages.size - 1) {
                         navController.navigate(LoansScreen.EnterLoanData.createRoute(loanType, pageIndex + 1))
                     } else {

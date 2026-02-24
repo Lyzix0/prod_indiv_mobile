@@ -2,6 +2,7 @@ package com.example.prodfinalind.data.local
 
 import android.content.Context
 import android.net.Uri
+import com.example.prodfinalind.data.local.LoanFields.findMatchingType
 import com.example.prodfinalind.domain.LoanApplicationFile
 import com.example.prodfinalind.domain.LoanType
 import org.json.JSONObject
@@ -74,7 +75,12 @@ private fun readFromJson(data: String): LoanApplicationFile? {
             dataMap[key] = value
         }
 
-        LoanApplicationFile(loanType = loanType, data = dataMap)
+        val file = LoanApplicationFile(loanType = loanType, data = dataMap)
+        if (findMatchingType(file) != null) {
+            return file
+        }
+        null
+
     } catch (e: Exception) {
         e.printStackTrace()
         null
@@ -96,7 +102,11 @@ private fun readFromCsv(data: String): LoanApplicationFile? {
         val value = parts[1].trim()
         dataMap[key] = value
     }
-    return LoanApplicationFile(loanType = loanType, data = dataMap)
+    val file = LoanApplicationFile(loanType = loanType, data = dataMap)
+    if (findMatchingType(file) != null) {
+        return file
+    }
+    return null
 }
 
 

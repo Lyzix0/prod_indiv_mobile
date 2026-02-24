@@ -35,7 +35,7 @@ fun LoanHubApp(navController: NavHostController,
             },
         ) {
             // экран моих заявок
-            composable(Destinations.MY_REQUESTS) { ApplicationsNavigation() }
+            composable(Destinations.MY_REQUESTS) { ApplicationsNavigation(navController) }
 
             // перемещается к навигации кредитов а там уже сохраняется состояние backstack)))
             composable(Destinations.LOANS) { LoanNavigation() }
