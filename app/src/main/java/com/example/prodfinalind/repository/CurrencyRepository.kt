@@ -9,6 +9,7 @@ class CurrencyRepository(private val api: MoneyConverterApi) {
 
     /** Конвертирует любую валюту в рубли */
     suspend fun convertToRub(amount: Double, from: Currency): Double? {
+        // будет нужно, если api не работает
         val fallbackRatesToRub = mapOf(
             Currency.USD to 76.75f,
             Currency.EUR to 90f,
@@ -26,7 +27,6 @@ class CurrencyRepository(private val api: MoneyConverterApi) {
             if (response.isSuccessful) {
                 parseJson(response.body()?.string()!!)
             } else {
-                println(response.code())
                 // если api перегружен то конвертирую по вайбу
                 if (response.code() == 429) {
                     fallbackRatesToRub[from]?.let { rate ->
